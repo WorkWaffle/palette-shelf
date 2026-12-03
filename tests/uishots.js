@@ -23,6 +23,8 @@ const STEPS=[
  ['random-leg',"document.querySelector('[data-step=spread] [data-v=auto]').click();document.querySelector('[data-step=legible] [data-v=\"4.5\"]').click();document.querySelector('[data-step=legAim] [data-v=dark]').click()"],
  ['random-acc',"document.getElementById('rCvd').click();document.getElementById('rProj').click()"],
  ['random-gruv',"const p=document.getElementById('rPreset');p.value='gruvbox';p.dispatchEvent(new Event('input',{bubbles:true}))"],
+ ['collection',"document.getElementById('openColl').click()"],
+ ['collection-filter',"document.querySelector('[data-ccat=keycaps]').click();document.querySelector('[data-chue2=Red]').click();document.querySelector('[data-step=\"coll.sort\"] [data-v=light]').click()"],
  ['uss-gen',"document.getElementById('openUss').click()"],
  ['uss-gen-neutral',"document.querySelector('[data-step=\"ussg.pairing\"] [data-v=neutral]').click()"],
  ['uss-gen-pal',"document.getElementById('ussSrc').click()"],
