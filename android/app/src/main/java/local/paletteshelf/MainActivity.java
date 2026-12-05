@@ -102,10 +102,13 @@ public class MainActivity extends Activity {
         }
     }
 
+    // Android 11 and 12 only. On 13+ the OnBackInvokedCallback above handles Back (and predictive back gestures),
+    // so the lint check that asks for AndroidX's dispatcher does not apply to this app.
     @Override
     @SuppressWarnings("deprecation")
+    @android.annotation.SuppressLint("GestureBackNavigation")
     public void onBackPressed() {
-        handleBack(); // Android 11 and 12 only; 13+ uses the callback above
+        handleBack();
     }
 
     private void handleBack() {
