@@ -24,7 +24,10 @@ final class SelfTest {
         ran = true;
         String script;
         try (InputStream in = activity.getAssets().open("selftest.js")) {
-            script = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            java.io.ByteArrayOutputStream buf = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            for (int n; (n = in.read(chunk)) > 0; ) buf.write(chunk, 0, n);   // readAllBytes() needs API 33
+            script = buf.toString(StandardCharsets.UTF_8.name());
         } catch (Exception e) {
             MainActivity.debug("no selftest.js in assets: " + e);
             return;
