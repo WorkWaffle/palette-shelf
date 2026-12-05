@@ -13,8 +13,10 @@ A personal colour-palette manager for Linux and Android. Collect, analyse and ge
   - Contrast grid, and colour-blind and projector checks.
   - Dither test, hue/lightness and chroma maps in the style of Lospec and DawnBringer, and near-duplicate detection.
 - **Generate:**
-  - A seeded random generator with a harmony wheel. Styles include '90s computing, Gruvbox, '60s, '70s, '80s neon, Vaporwave, Cyberpunk, Pastel, Earthy, Autumn, Ocean and Mono screen. Your own palettes can be used as styles too.
-  - It can also fill in between colours, extend ramps and restyle a palette.
+  - A seeded random generator with a harmony wheel. Styles include '90s computing, Gruvbox, '60s, '70s, '80s neon, Vaporwave, Cyberpunk, Pastel, Earthy, Autumn, Ocean and Mono screen, plus 16 Mood, Era, Nature and Cultural styles ported from delphi.tools. Your own palettes and collection palettes can be used as styles too.
+  - Lock any slot, and Shuffle rerolls only the unlocked colours.
+  - It can also fill in between colours, extend ramps, restyle a palette, and make an 11-step Tailwind shade scale (50–950) from any colour.
+- **Palette collection:** 284 premade palettes from delphi.tools in 10 categories, with search. Copy one to your shelf, or use it as a generator style.
 - **Import:** GIMP `.gpl`, Paint.NET `.txt`, `.hex`, Adobe `.ase` and PNG palette strips. An image or screenshot gives its 16 main colours. You can drop or paste files.
 - **Export:** GIMP/Paint.NET/HEX files, a PNG strip for Aseprite and game engines (1, 8 or 32 px), a labelled PNG swatch sheet for slides, CSS variables, JSON, or a names-and-hex text list.
 - **Satisfactory:** builds Universal Swatch Slots sets (primary and secondary pairs) and exports the mod's `.json`.
@@ -95,4 +97,4 @@ See [CLAUDE.md](CLAUDE.md) for the code map, project rules and exact test comman
 
 ## License
 
-[MIT](LICENSE). The harmony wheel is adapted from Harmony Genny by delphitools (0BSD).
+[MIT](LICENSE). The harmony wheel, the ported styles and the palette collection come from [delphitools](https://github.com/1612elphi/delphitools) (0BSD).

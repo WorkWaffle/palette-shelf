@@ -15,6 +15,7 @@ const STEPS=[
  ['analysis',"document.getElementById('exportBtn').click();document.querySelector('[data-view=analysis]').click()"],
  ['gen-between',"document.querySelector('[data-view=generate]').click()"],
  ['gen-ramps',"const m=document.getElementById('gMode');m.value='ramps';m.dispatchEvent(new Event('change',{bubbles:true}))"],
+ ['gen-shades',"{const m=document.getElementById('gMode');m.value='shades';m.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('[data-step=\"gen.shMode\"] [data-v=hueshift]').click()}"],
  ['random',"document.getElementById('openRandom').click()"],
  ['random-triad',"document.querySelector('[data-step=spread] [data-v=triad]').click();document.querySelector('[data-step=baseHue] [data-v=\"235\"]').click()"],
  ['random-custom',"document.querySelector('[data-step=spread] [data-v=custom]').click();document.querySelector('[data-chue=\"75\"]').click()"],
@@ -22,6 +23,8 @@ const STEPS=[
  ['random-leg',"document.querySelector('[data-step=spread] [data-v=auto]').click();document.querySelector('[data-step=legible] [data-v=\"4.5\"]').click();document.querySelector('[data-step=legAim] [data-v=dark]').click()"],
  ['random-acc',"document.getElementById('rCvd').click();document.getElementById('rProj').click()"],
  ['random-gruv',"const p=document.getElementById('rPreset');p.value='gruvbox';p.dispatchEvent(new Event('input',{bubbles:true}))"],
+ ['collection',"document.getElementById('openColl').click()"],
+ ['collection-filter',"document.querySelector('[data-ccat=keycaps]').click();document.querySelector('[data-chue2=Red]').click();document.querySelector('[data-step=\"coll.sort\"] [data-v=light]').click()"],
  ['uss-gen',"document.getElementById('openUss').click()"],
  ['uss-gen-neutral',"document.querySelector('[data-step=\"ussg.pairing\"] [data-v=neutral]').click()"],
  ['uss-gen-pal',"document.getElementById('ussSrc').click()"],
@@ -31,6 +34,7 @@ const STEPS=[
  ['uss-export',"document.querySelector('[data-utab=export]').click()"],
  ['dark-swatches',"document.getElementById('ussClose').click();document.getElementById('themeBtn').click()"],
  ['dark-random',"document.getElementById('openRandom').click()"],
+ ['dark-random-draw-lock',"{const p=document.getElementById('rPreset');p.value='japanese';p.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('[data-lock=\"0\"]').click();document.querySelector('[data-lock=\"4\"]').click();document.getElementById('rShuffle').click()}"],
 ];
 app.whenReady().then(async()=>{const log={};
  for(const [W,H] of [[1300,2600],[380,2600]]){const w=new BrowserWindow({width:W,height:H,show:true,webPreferences:{backgroundThrottling:false}});const js=c=>w.webContents.executeJavaScript(c);

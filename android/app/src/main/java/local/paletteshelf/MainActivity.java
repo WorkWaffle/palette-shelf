@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.widget.FrameLayout;
 import android.window.OnBackInvokedDispatcher;
 
 import java.util.List;
@@ -31,9 +32,14 @@ public class MainActivity extends Activity {
         super.onCreate(saved);
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
 
+        // The WebView sits in a frame, and the frame takes the system-bar padding: a WebView ignores its own padding,
+        // so padding the WebView directly would leave the page under the status bar and camera cut-out.
+        FrameLayout frame = new FrameLayout(this);
         web = new WebView(this);
-        bars = new SystemBars(this, web);
-        setContentView(web);
+        frame.addView(web, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        bars = new SystemBars(this, frame, web);
+        setContentView(frame);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);

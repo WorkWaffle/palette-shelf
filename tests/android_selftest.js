@@ -14,6 +14,8 @@
   q('#openRandom').click();await W(200);R.random=lastRand.length;
   // Back button path: closeTop() closes the random view, then reports nothing left to close
   R.back=[closeTop(null),ui.view,closeTop(null)];
+  // Collection view (2.3.0): opens, and Back closes it
+  if(q('#openColl')){q('#openColl').click();await W(200);R.collection=[ui.view,closeTop(null),ui.view]}
   R.clipboard=!!(navigator.clipboard&&navigator.clipboard.writeText);
   R.fileInput=!!q('#gpl');
  }catch(e){R.threw=String(e&&e.stack||e)}

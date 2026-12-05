@@ -100,6 +100,7 @@ jobs:
           api-level: 35
           target: google_apis
           arch: x86_64
+          profile: pixel_7
           disable-animations: true
           script: sh android/ci/smoke.sh out/palette-shelf-debug.apk android-smoke
       - uses: actions/upload-artifact@v4
@@ -134,6 +135,7 @@ jobs:
           cp "$apk" out/Palette-Shelf-android.apk   # fixed name, so the website can link to the latest build
           (cd out && sha256sum "Palette-Shelf-$VERSION-android.apk" Palette-Shelf-android.apk > SHA256SUMS-android.txt)
           cp smoke/screen.png out/android-smoke.png 2>/dev/null || true
+          cp smoke/top.png out/android-top.png 2>/dev/null || true
           if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
             gh release upload "$GITHUB_REF_NAME" "$apk" out/SHA256SUMS-android.txt -R "$REPO" --clobber
           else
@@ -141,5 +143,5 @@ jobs:
             gh release delete android-latest -R "$REPO" --yes --cleanup-tag 2>/dev/null || true
             gh release create android-latest -R "$REPO" --prerelease --target "$GITHUB_SHA" \
               --title "Android test build $VERSION" --notes "$note" \
-              "$apk" out/Palette-Shelf-android.apk out/SHA256SUMS-android.txt out/android-smoke.png smoke/selftest.json
+              "$apk" out/Palette-Shelf-android.apk out/SHA256SUMS-android.txt out/android-smoke.png out/android-top.png smoke/selftest.json
           fi

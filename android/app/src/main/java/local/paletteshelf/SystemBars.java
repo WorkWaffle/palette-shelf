@@ -9,20 +9,23 @@ import android.view.WindowInsetsController;
 
 /**
  * Edge-to-edge layout (required from Android 15) and system-bar colours.
- * The WebView is padded so the page never sits under the status bar, the navigation bar,
+ * The frame around the WebView is padded so the page never sits under the status bar, the navigation bar,
  * a camera cut-out or the keyboard. The page reports its light/dark theme through
  * PaletteShelfAndroid.setTheme(dark), and the bar icons and background follow it.
  */
 class SystemBars {
     private final Activity activity;
-    private final View content;
+    private final View frame;
+    private final View web;
 
-    SystemBars(Activity activity, View content) {
+    /** frame: the view that holds the WebView and takes the padding. web: the WebView, coloured to match the page. */
+    SystemBars(Activity activity, View frame, View web) {
         this.activity = activity;
-        this.content = content;
+        this.frame = frame;
+        this.web = web;
         Window w = activity.getWindow();
         w.setDecorFitsSystemWindows(false);
-        content.setOnApplyWindowInsetsListener((v, insets) -> {
+        frame.setOnApplyWindowInsetsListener((v, insets) -> {
             Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
             Insets ime = insets.getInsets(WindowInsets.Type.ime());
             v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
@@ -33,7 +36,8 @@ class SystemBars {
     /** Main thread only. */
     void setDark(boolean dark) {
         int bg = activity.getColor(dark ? R.color.page_dark : R.color.page_light);
-        content.setBackgroundColor(bg);
+        frame.setBackgroundColor(bg);
+        web.setBackgroundColor(bg);
         activity.getWindow().getDecorView().setBackgroundColor(bg);
         WindowInsetsController c = activity.getWindow().getInsetsController();
         if (c != null) {

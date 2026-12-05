@@ -5,6 +5,11 @@ set -eu
 APK="$1"; OUT="${2:-android-smoke}"
 mkdir -p "$OUT"
 adb install -r "$APK"
+# First a plain launch: screenshot of the top of the page, to check it clears the status bar and camera cut-out
+adb shell am start -W -n local.paletteshelf.debug/local.paletteshelf.MainActivity
+sleep 8
+adb exec-out screencap -p > "$OUT/top.png" || true
+adb shell am force-stop local.paletteshelf.debug
 adb logcat -c
 adb shell am start -W -n local.paletteshelf.debug/local.paletteshelf.MainActivity --ez selftest true
 for i in $(seq 1 60); do
