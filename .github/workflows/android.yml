@@ -1,0 +1,143 @@
+# Builds the Android APK, runs it on an emulator, and publishes it.
+#   push to android or android/**  -> pre-release "android-latest" (replaced each time)
+#   push a tag v*                  -> APK added to that version's release
+# Release signing uses these repository secrets (Settings > Secrets and variables > Actions):
+#   ANDROID_KEYSTORE_B64 (base64 of the .jks), ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+# Without them the APK is signed with a throwaway debug key: it installs, but later builds can't update it.
+name: Android
+
+on:
+  push:
+    branches: [android, 'android/**']
+    tags: ['v*']
+    paths-ignore: ['docs/img/**', '**.md']
+  pull_request:
+    paths: ['android/**', 'palette-shelf.html', 'build.py', 'tests/android_selftest.js', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      signed: ${{ steps.sign.outputs.signed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Space Mono fonts for build.py (only this package, not Electron)
+        run: |
+          v=$(node -p "require('./app/package.json').devDependencies['@fontsource/space-mono']")
+          mkdir -p /tmp/f app/node_modules/@fontsource && cd /tmp/f && npm pack "@fontsource/space-mono@$v" && tar xzf *.tgz
+          cp -r /tmp/f/package "$GITHUB_WORKSPACE/app/node_modules/@fontsource/space-mono"
+      - name: Build the page
+        run: python3 build.py
+      - id: ver
+        run: echo "version=$(node -p "require('./tauri/src-tauri/tauri.conf.json').version")" >> "$GITHUB_OUTPUT"
+      - id: sign
+        name: Release key
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::No ANDROID_KEYSTORE_B64 secret: the release APK is signed with a throwaway debug key."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build APKs (release with lint, and debug for the smoke test)
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon assembleRelease assembleDebug lintRelease
+      - name: Collect
+        run: |
+          mkdir out
+          cp android/app/build/outputs/apk/release/app-release.apk "out/Palette-Shelf-${{ steps.ver.outputs.version }}-android.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/palette-shelf-debug.apk
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lint-report
+          path: android/app/build/reports/
+          if-no-files-found: ignore
+
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: out
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: sh android/ci/smoke.sh out/palette-shelf-debug.apk android-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-smoke
+          path: android-smoke/
+
+  publish:
+    needs: [build, smoke]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: out
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-smoke
+          path: smoke
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+          SIGNED: ${{ needs.build.outputs.signed }}
+        run: |
+          apk="out/Palette-Shelf-$VERSION-android.apk"
+          (cd out && sha256sum "Palette-Shelf-$VERSION-android.apk" > SHA256SUMS-android.txt)
+          cp smoke/screen.png out/android-smoke.png 2>/dev/null || true
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            gh release upload "$GITHUB_REF_NAME" "$apk" out/SHA256SUMS-android.txt -R "$REPO" --clobber
+          else
+            note="Android build of $GITHUB_REF_NAME at ${GITHUB_SHA::7}. Signed with the release key: $SIGNED."
+            gh release delete android-latest -R "$REPO" --yes --cleanup-tag 2>/dev/null || true
+            gh release create android-latest -R "$REPO" --prerelease --target "$GITHUB_SHA" \
+              --title "Android test build $VERSION" --notes "$note" \
+              "$apk" out/SHA256SUMS-android.txt out/android-smoke.png smoke/selftest.json
+          fi

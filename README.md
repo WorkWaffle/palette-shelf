@@ -1,6 +1,6 @@
 # Palette Shelf
 
-A personal colour-palette manager for Linux. Collect, analyse and generate palettes, then export them for pixel art, slides, code or Satisfactory.
+A personal colour-palette manager for Linux and Android. Collect, analyse and generate palettes, then export them for pixel art, slides, code or Satisfactory.
 
 **[Website](https://workwaffle.github.io/palette-shelf/)** · **[Download 2.1.0](https://github.com/WorkWaffle/palette-shelf/releases/tag/v2.1.0)** · **[Try it in your browser](https://workwaffle.github.io/palette-shelf/app/)**
 
@@ -28,6 +28,7 @@ A personal colour-palette manager for Linux. Collect, analyse and generate palet
 | `palette-shelf-2.1.0-1.x86_64.rpm` | Fedora, openSUSE. |
 | `Palette-Shelf-2.1.0-tauri-x86_64.AppImage` | Any distro, no install (80 MB). |
 | `Palette-Shelf-2.1.0-electron-x86_64.AppImage` | Any distro (120 MB). The only build with the screen eyedropper. |
+| `Palette-Shelf-2.1.0-android.apk` | Android 11 or newer. Small native app; see [android/README.md](android/README.md). |
 | `palette-shelf-2.1.0-standalone.html` | Any OS with a browser, including Windows and macOS. Works offline. |
 
 The [release page](https://github.com/WorkWaffle/palette-shelf/releases/tag/v2.1.0) lists `SHA256SUMS.txt` for checking downloads.

@@ -1272,6 +1272,11 @@ async function saveText(filename,data){
   // Tauri desktop build: native Save dialog through the save_file command in tauri/src-tauri/src/main.rs
   if(window.__TAURI__&&window.__TAURI__.core){try{const bytes=data instanceof Blob?new Uint8Array(await data.arrayBuffer()):new TextEncoder().encode(data);
       const r=await window.__TAURI__.core.invoke('save_file',{name:filename,data:Array.from(bytes)});toast(r==='saved'?'Saved':'Save cancelled')}catch(err){toast('Could not save: '+(err&&err.message||err))}return}
+  // Android build: the system Save dialog through the PaletteShelfAndroid bridge in android/app/src/main/java/local/paletteshelf/MainActivity.java
+  if(window.PaletteShelfAndroid){try{const blob=data instanceof Blob?data:new Blob([data],{type:'text/plain'});
+      const b64=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]||'');fr.onerror=()=>no(fr.error);fr.readAsDataURL(blob)});
+      const r=await new Promise(ok=>{window.__androidSaved=ok;PaletteShelfAndroid.saveFile(filename,blob.type||'application/octet-stream',b64)});
+      toast(r==='saved'?'Saved':r==='cancelled'?'Save cancelled':'Could not save: '+r)}catch(err){toast('Could not save: '+(err&&err.message||err))}return}
   let d=null;try{d=window.claude&&await window.claude.use('downloads')}catch(e){}
   if(d){try{await d.save({filename,data});toast('Saved')}catch(err){toast(err&&err.code==='declined'?'Save cancelled':'Could not save: '+((err&&err.message)||'not available'))}return}
   if(window.parent===window){const blob=data instanceof Blob?data:new Blob([data],{type:'application/octet-stream'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Saved');return}
@@ -1643,14 +1648,7 @@ function typing(t){return t&&(t.tagName==='INPUT'&&!['checkbox','radio','range',
 document.addEventListener('keydown',e=>{const t=e.target;
   if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='z'&&!typing(t)){if(doUndo()){e.preventDefault();$('toast').classList.remove('act')}return}
   if(e.key==='Enter'&&ui.edit&&(t.id==='cedHex')){e.preventDefault();t.blur();cedSave();return}
-  if(e.key==='Escape'){
-    if(ui.edit){const c=ui.edit.c;ui.edit=null;renderMain();document.querySelector(`.sw[data-c="${c}"] .chip`)?.focus();return}
-    if(ui.pendingRestore){ui.pendingRestore=null;$('restAsk').innerHTML='';return}
-    if($('confirm')&&$('confirm').innerHTML){$('confirm').innerHTML='';return}
-    if(ui.exp.open&&ui.view!=='random'&&ui.view!=='uss'){ui.exp.open=false;renderMain();$('exportBtn')?.focus();return}
-    if(ui.view==='random'||ui.view==='uss'){if(typing(t)&&t.id!=='rName')return;ui.view='swatches';renderMain();return}
-    if(t.id==='search'){t.blur();return}
-    return}
+  if(e.key==='Escape'){closeTop(t);return}
   if(e.ctrlKey||e.metaKey||e.altKey||typing(t))return;
   const k=e.key;
   if(k==='/'){e.preventDefault();$('search').focus();$('search').select();return}
@@ -1658,8 +1656,17 @@ document.addEventListener('keydown',e=>{const t=e.target;
   if(k==='r'||k==='R'){e.preventDefault();if(ui.view==='random')$('rShuffle')?.click();else $('openRandom').click();return}
   if((k==='e'||k==='E')&&$('exportBtn')){e.preventDefault();$('exportBtn').click();return}
   if(k==='?'){e.preventDefault();toast('Keys: / search · N new palette · R random or shuffle · E export · Ctrl+Z undo · Esc close · Alt+arrows move a swatch');return}});
+// Esc, and the Back button in the Android build: close the top-most open thing. Returns false when nothing was open.
+function closeTop(t){
+  if(ui.edit){const c=ui.edit.c;ui.edit=null;renderMain();document.querySelector(`.sw[data-c="${c}"] .chip`)?.focus();return true}
+  if(ui.pendingRestore){ui.pendingRestore=null;$('restAsk').innerHTML='';return true}
+  if($('confirm')&&$('confirm').innerHTML){$('confirm').innerHTML='';return true}
+  if(ui.exp.open&&ui.view!=='random'&&ui.view!=='uss'){ui.exp.open=false;renderMain();$('exportBtn')?.focus();return true}
+  if(ui.view==='random'||ui.view==='uss'){if(t&&typing(t)&&t.id!=='rName')return false;ui.view='swatches';renderMain();return true}
+  if(t&&t.id==='search'){t.blur();return true}
+  return false}
 function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
-function paintThemeBtn(){const b=$('themeBtn');if(!b)return;const l=isDark()?'Switch to light mode':'Switch to dark mode';b.textContent=isDark()?'☀ Light':'☾ Dark';b.title=l;b.setAttribute('aria-label',l)}
+function paintThemeBtn(){try{window.PaletteShelfAndroid&&PaletteShelfAndroid.setTheme(isDark())}catch(e){}const b=$('themeBtn');if(!b)return;const l=isDark()?'Switch to light mode':'Switch to dark mode';b.textContent=isDark()?'☀ Light':'☾ Dark';b.title=l;b.setAttribute('aria-label',l)}
 try{const t=localStorage.getItem('palette-shelf-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
 document.addEventListener('click',e=>{if(e.target.closest('#themeBtn')){const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('palette-shelf-theme',t)}catch(err){}paintThemeBtn();renderMain()}});
 render();paintThemeBtn();

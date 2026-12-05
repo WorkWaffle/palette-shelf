@@ -6,3 +6,11 @@ tests/out/
 tauri/www/
 tauri/src-tauri/target/
 tauri/src-tauri/gen/
+android/app/src/main/assets/
+android/app/src/debug/assets/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.jks
+*.keystore

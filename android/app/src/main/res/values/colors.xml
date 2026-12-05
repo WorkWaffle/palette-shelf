@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same as --bg in palette-shelf.html, so there is no white flash before the page draws -->
+    <color name="page_light">#FFF4E4</color>
+    <color name="page_dark">#140300</color>
+    <color name="icon_background">#140300</color>
+</resources>

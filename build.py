@@ -3,7 +3,8 @@
 
 Needs `npm install` inside app/ first (it reads the Space Mono fonts from node_modules).
 Writes app/index.html (loaded by Electron), dist/palette-shelf-windows.html (a single file that opens in any browser)
-and tauri/www/index.html (loaded by the Tauri build).
+tauri/www/index.html (loaded by the Tauri build), docs/app/index.html (GitHub Pages)
+and android/app/src/main/assets/index.html (loaded by the Android build; tests/android_selftest.js is copied to the debug assets).
 """
 import base64, pathlib, re, sys
 root = pathlib.Path(__file__).parent
@@ -36,4 +37,9 @@ assert tauri_out != out, 'CSP not found'
 # GitHub Pages: the standalone build, served at /app/ next to the landing page in docs/
 (root / 'docs/app').mkdir(parents=True, exist_ok=True)
 (root / 'docs/app/index.html').write_text(out)
-print('wrote app/index.html, dist/palette-shelf-windows.html, tauri/www/index.html and docs/app/index.html', len(out), 'bytes')
+# Android build: the same standalone page, served by the app at https://appassets.androidplatform.net/index.html
+(root / 'android/app/src/main/assets').mkdir(parents=True, exist_ok=True)
+(root / 'android/app/src/main/assets/index.html').write_text(out)
+(root / 'android/app/src/debug/assets').mkdir(parents=True, exist_ok=True)
+(root / 'android/app/src/debug/assets/selftest.js').write_text((root / 'tests/android_selftest.js').read_text())
+print('wrote app/index.html, dist/palette-shelf-windows.html, tauri/www/index.html, docs/app/index.html and android assets', len(out), 'bytes')
