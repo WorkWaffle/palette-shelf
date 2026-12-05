@@ -1,5 +1,6 @@
 # Builds the Android APK, runs it on an emulator, and publishes it.
-#   push to android or android/**  -> pre-release "android-latest" (replaced each time)
+#   push to master                 -> pre-release "android-latest" (replaced each time; the website links to it)
+#   push to android/**             -> build and test only
 #   push a tag v*                  -> APK added to that version's release
 # Release signing uses these repository secrets (Settings > Secrets and variables > Actions):
 #   ANDROID_KEYSTORE_B64 (base64 of the .jks), ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
@@ -8,7 +9,7 @@ name: Android
 
 on:
   push:
-    branches: [android, 'android/**']
+    branches: [master, 'android/**']
     tags: ['v*']
     paths-ignore: ['docs/img/**', '**.md']
   pull_request:
@@ -109,7 +110,7 @@ jobs:
 
   publish:
     needs: [build, smoke]
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref_type == 'tag')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -130,7 +131,8 @@ jobs:
           SIGNED: ${{ needs.build.outputs.signed }}
         run: |
           apk="out/Palette-Shelf-$VERSION-android.apk"
-          (cd out && sha256sum "Palette-Shelf-$VERSION-android.apk" > SHA256SUMS-android.txt)
+          cp "$apk" out/Palette-Shelf-android.apk   # fixed name, so the website can link to the latest build
+          (cd out && sha256sum "Palette-Shelf-$VERSION-android.apk" Palette-Shelf-android.apk > SHA256SUMS-android.txt)
           cp smoke/screen.png out/android-smoke.png 2>/dev/null || true
           if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
             gh release upload "$GITHUB_REF_NAME" "$apk" out/SHA256SUMS-android.txt -R "$REPO" --clobber
@@ -139,5 +141,5 @@ jobs:
             gh release delete android-latest -R "$REPO" --yes --cleanup-tag 2>/dev/null || true
             gh release create android-latest -R "$REPO" --prerelease --target "$GITHUB_SHA" \
               --title "Android test build $VERSION" --notes "$note" \
-              "$apk" out/SHA256SUMS-android.txt out/android-smoke.png smoke/selftest.json
+              "$apk" out/Palette-Shelf-android.apk out/SHA256SUMS-android.txt out/android-smoke.png smoke/selftest.json
           fi

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Palette Shelf</title>
-<meta name="description" content="A personal colour-palette manager for Linux: collect, analyse and generate palettes, export for GIMP, Aseprite, slides and code, and build Satisfactory swatch sets.">
+<meta name="description" content="A personal colour-palette manager for Linux and Android: collect, analyse and generate palettes, export for GIMP, Aseprite, slides and code, and build Satisfactory swatch sets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
@@ -61,13 +61,14 @@ footer{padding:40px 0 56px;font-size:12px;color:var(--muted)}
     <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="6" width="36" height="6" rx="2" fill="#8c2f1b"/><rect x="2" y="14" width="36" height="6" rx="2" fill="#c4551f"/><rect x="2" y="22" width="36" height="6" rx="2" fill="#e3923a"/><rect x="2" y="30" width="36" height="6" rx="2" fill="#f2c46d"/></svg>
     <h1>Palette Shelf</h1>
   </div>
-  <p class="tag">A personal colour-palette manager for Linux. Collect, analyse and generate palettes, then export them for pixel art, slides, code or Satisfactory.</p>
+  <p class="tag">A personal colour-palette manager for Linux and Android. Collect, analyse and generate palettes, then export them for pixel art, slides, code or Satisfactory.</p>
   <div class="btns">
     <a class="btn primary" href="https://github.com/WorkWaffle/palette-shelf/releases/download/v2.1.0/palette-shelf_2.1.0_amd64.deb">Download .deb <small>1.6 MB</small></a>
     <a class="btn" href="https://github.com/WorkWaffle/palette-shelf/releases/download/v2.1.0/Palette-Shelf-2.1.0-tauri-x86_64.AppImage">AppImage <small>80 MB</small></a>
+    <a class="btn" href="https://github.com/WorkWaffle/palette-shelf/releases/download/android-latest/Palette-Shelf-android.apk">Android APK <small>0.2 MB</small></a>
     <a class="btn" href="app/">Try it in your browser</a>
   </div>
-  <p class="meta">Version 2.1.0 · Linux x86_64 · <a href="https://github.com/WorkWaffle/palette-shelf/releases/tag/v2.1.0">release notes and all downloads</a> · <a href="https://github.com/WorkWaffle/palette-shelf">source</a></p>
+  <p class="meta">Version 2.1.0 · Linux x86_64 · Android 11+ · <a href="https://github.com/WorkWaffle/palette-shelf/releases/tag/v2.1.0">release notes and all downloads</a> · <a href="https://github.com/WorkWaffle/palette-shelf">source</a></p>
   <div class="stripe" aria-hidden="true"><span style="background:#48a56a"></span><span style="background:#eaaf41"></span><span style="background:#e0823a"></span><span style="background:#ce4a4a"></span><span style="background:#b25da6"></span><span style="background:#6688c3"></span><span style="background:#d6cfb8"></span></div>
 </header>
 
@@ -91,6 +92,7 @@ footer{padding:40px 0 56px;font-size:12px;color:var(--muted)}
     <figure><img src="img/analysis.webp" width="1300" height="820" alt="Analysis tab with summary statistics, section links and the accessibility check" loading="lazy"><figcaption>Analysis: accessibility, contrast and colour maps</figcaption></figure>
     <figure><img src="img/random.webp" width="1300" height="820" alt="Random palette generator with style, colour relation choices and the harmony wheel" loading="lazy"><figcaption>Random generator with the harmony wheel</figcaption></figure>
     <figure><img src="img/satisfactory.webp" width="1300" height="820" alt="Satisfactory swatch builder arranging primary and secondary swatch pairs into groups" loading="lazy"><figcaption>Satisfactory Universal Swatch Slots builder</figcaption></figure>
+    <figure><img src="img/android.webp" width="1300" height="820" alt="Three phone screens: swatches in dark mode, the random generator, and the Analysis tab in light mode" loading="lazy"><figcaption>On Android: the same app, sized for a phone</figcaption></figure>
     <figure><img src="img/select.webp" width="1300" height="820" alt="Light theme with swatches being selected to build a new sub-palette" loading="lazy"><figcaption>Light theme: selecting colours to build a sub-palette</figcaption></figure>
   </div>
 </section>
@@ -103,6 +105,7 @@ footer{padding:40px 0 56px;font-size:12px;color:var(--muted)}
     <tr><td><a href="https://github.com/WorkWaffle/palette-shelf/releases/download/v2.1.0/palette-shelf-2.1.0-1.x86_64.rpm">.rpm</a></td><td>Fedora, openSUSE. Same as the .deb.</td><td>1.6 MB</td></tr>
     <tr><td><a href="https://github.com/WorkWaffle/palette-shelf/releases/download/v2.1.0/Palette-Shelf-2.1.0-tauri-x86_64.AppImage">AppImage (Tauri)</a></td><td>Any distro, with no install needed. Carries its own WebKitGTK.</td><td>80 MB</td></tr>
     <tr><td><a href="https://github.com/WorkWaffle/palette-shelf/releases/download/v2.1.0/Palette-Shelf-2.1.0-electron-x86_64.AppImage">AppImage (Electron)</a></td><td>Any distro. The only build with the screen eyedropper (💧), because it runs on Chromium.</td><td>120 MB</td></tr>
+    <tr><td><a href="https://github.com/WorkWaffle/palette-shelf/releases/download/android-latest/Palette-Shelf-android.apk">Android .apk</a></td><td>Android 11 or newer. A small native app with the system Save and Open dialogs. Install it from the file (allow "Install unknown apps" for your browser or Files app when Android asks). <a href="https://github.com/WorkWaffle/palette-shelf/releases/tag/android-latest">Build notes</a>.</td><td>0.2 MB</td></tr>
     <tr><td><a href="https://github.com/WorkWaffle/palette-shelf/releases/download/v2.1.0/palette-shelf-2.1.0-standalone.html">Standalone .html</a></td><td>Windows, macOS or anywhere with a browser. Open the file; it needs no internet.</td><td>0.3 MB</td></tr>
   </table></div>
   <p style="font-size:13px;color:var(--muted)">To install the .deb, run:</p>

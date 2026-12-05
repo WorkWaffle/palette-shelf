@@ -42,7 +42,8 @@ Ideas that fit this pattern: share sheet ("Share palette"), receiving shared ima
 
 The build needs the Android SDK, so it runs on GitHub Actions (`.github/workflows/android.yml`): build, lint, emulator smoke test, then publish.
 
-- Push to the `android` branch → pre-release **android-latest**.
+- Push to `master` → pre-release **android-latest**, with the APK also as `Palette-Shelf-android.apk` (the website links there).
+- Push to an `android/...` branch → build and emulator test only.
 - Push a `v*` tag → the APK joins that version's release.
 
 Locally, with the Android SDK and JDK 17 installed:
