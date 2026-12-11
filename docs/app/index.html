@@ -331,7 +331,7 @@ select:disabled,input:disabled{opacity:.5}
     <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><h1>Palette Shelf</h1><p class="sub">Your colours, sorted and kept.</p></div><button id="themeBtn" class="ghost" aria-label="Switch between light and dark mode" title="Switch between light and dark mode"></button></div>
     <div class="row"><button class="primary" id="addPal" title="New palette (N)" style="flex:1;line-height:1.25">Add<br>palette</button><button id="openRandom" title="Random palette (R)" style="flex:1;line-height:1.25">Random<br>palette</button></div>
     <div class="row"><button id="openUss" style="flex:1;line-height:1.25">Satisfactory<br>swatches</button><button id="openColl" title="Palette collection (C)" style="flex:1;line-height:1.25">Palette<br>collection</button></div>
-    <div class="row"><button id="addUnit" title="New unit theme for slides and booklets" style="flex:1">New unit theme</button></div>
+    <div class="row"><button id="addUnit" title="Open the random generator set to make a unit theme for slides and booklets" style="flex:1">New unit theme</button></div>
     <div id="saveWarn" class="savewarn" role="alert" hidden><span>Couldn’t save to this browser’s storage, so your latest changes will be lost when you close or reload. Save a backup file now.</span><button id="expFile2">Save backup file</button></div>
     <label class="filebtn"><input type="file" id="gpl" accept=".gpl,.txt,.hex,.json,.ase,.css,.part,.png,.gif,.jpg,.jpeg,.webp,.bmp,text/plain,application/json,image/*" multiple>Import palette files…</label>
     <p class="note" style="margin:0">Opens GIMP .gpl, Paint.NET .txt, .hex, Adobe .ase and PNG palettes, Satisfactory .json files and backups. Other images and screenshots give their 16 main colours. You can also drop or paste files anywhere.</p>
@@ -383,7 +383,7 @@ function migratePal(p){const f=typeof p.folder==='string'?p.folder.trim():'';p.f
 state.palettes.forEach(migratePal);state.schema=SCHEMA;
 // palettes by folder, in first-seen order; the key null holds palettes with no folder
 function byFolder(pals){const m=new Map();pals.forEach(p=>{const k=p.folder||null;if(!m.has(k))m.set(k,[]);m.get(k).push(p)});return m}
-const ui={coll:{cat:'all',q:'',n:'all',hue:'all',sort:'source'},sortPal:'recent',q:'',view:'swatches',scope:'all',sw:{view:'groups',sort:'manual',size:'m',select:false},tg:{a:null,b:null},exp:{open:false,kind:'file',fmt:'gpl',px:'1',scope:'whole',group:null},sel:new Set(),ussa:{sort:'order'},gen:{mode:'between',steps:1,ext:2,ramp:7,shift:15,rot:180,chroma:100,shMode:'classic',shBase:null},rand:{preset:'none',temp:'any',spread:'auto',sat:'auto',mood:'auto',count:16,shift:15,ramps:true,neutral:true,seeds:'',name:'',sortL:true,legible:'off',legAim:'balanced',legHues:false,baseHue:'auto',baseLock:false,baseSeed:null,customHues:['25','145','265'],emissive:true,monoHue:'auto',satC:.12,monoDeg:72,nTint:'auto',nStrength:'auto',locks:[],seed:Math.floor(Math.random()*1e9)}};
+const ui={coll:{cat:'all',q:'',n:'all',hue:'all',sort:'source'},sortPal:'recent',q:'',view:'swatches',scope:'all',sw:{view:'groups',sort:'manual',size:'m',select:false},tg:{a:null,b:null},exp:{open:false,kind:'file',fmt:'gpl',px:'1',scope:'whole',group:null},sel:new Set(),ussa:{sort:'order'},gen:{mode:'between',steps:1,ext:2,ramp:7,shift:15,rot:180,chroma:100,shMode:'classic',shBase:null},rand:{preset:'none',temp:'any',spread:'auto',sat:'auto',mood:'auto',count:16,shift:15,ramps:true,neutral:true,seeds:'',name:'',sortL:true,legible:'off',legAim:'balanced',legHues:false,baseHue:'auto',baseLock:false,baseSeed:null,customHues:['25','145','265'],emissive:true,monoHue:'auto',satC:.12,monoDeg:72,nTint:'auto',nStrength:'auto',locks:[],make:'palette',seed:Math.floor(Math.random()*1e9)}};
 const save=()=>{let ok=true;state.palettes.forEach(migratePal);state.schema=SCHEMA;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){ok=false}const w=document.getElementById('saveWarn');if(w&&w.hidden!==ok)w.hidden=ok};
 // One-step undo: a copy of the saved state taken just before a destructive change
 const undo={snap:null};
@@ -940,7 +940,7 @@ function randomHTML(){const o=ui.rand,sp=resolvedSpread(o),pre=presetOf(o.preset
   const styleHue=pre.win?pre.win[0][0]:140;
   return `<div id="randPanel" style="display:flex;flex-direction:column;gap:16px">
   <div class="rhead"><div style="min-width:0;flex:1"><input id="rName" class="titlein" value="${esc(o.name||defName(o))}" aria-label="Palette name" title="Click to rename"><p class="note">Controls left on “Style” follow the chosen style; a dashed ring shows what the style is using. Shuffle for another variation with the same settings.</p></div>
-  <div class="row"><button id="rShuffle" title="Shuffle (R)">Shuffle</button><button class="primary" id="rSave">Save palette</button>${srcP?`<button id="rAddSrc">Add to “${esc(srcP.name)}”</button>`:''}<button class="ghost" id="rClose">Close</button></div></div>
+  <div class="row"><button id="rShuffle" title="Shuffle (R)">Shuffle</button><button class="primary" id="rSave">${o.make==='unit'?'Save unit theme':'Save palette'}</button>${o.make==='unit'?'<button id="rExport">Export theme</button>':''}${srcP?`<button id="rAddSrc">Add to “${esc(srcP.name)}”</button>`:''}<button class="ghost" id="rClose">Close</button></div></div>
   <div id="randPeek" class="peek" aria-live="polite"></div>
   ${randSettingsHTML()}
   <div id="randOut" style="display:flex;flex-direction:column;gap:14px"></div></div>`}
@@ -1035,6 +1035,8 @@ function randSettingsHTML(){const o=ui.rand,sp=resolvedSpread(o),pre=presetOf(o.
   const legOn=o.legible!=='off',styleHue=pre.win?pre.win[0][0]:140;
   return `<fieldset class="pnl wide">
     <div class="urows">
+      <div class="urow"><div class="urowh"><span class="label sect">Make</span><p class="note">What Save makes from these colours.</p></div><div class="urowc">
+        ${steps('make','Make',[['palette','Palette'],['unit','Unit theme']],o.make==='unit'?'unit':'palette',{note:o.make==='unit'?'The colours below fill the 16 roles of a unit style file. The first family gives the main accents, the family farthest from it gives the contrast accents, other families give the fills, and the neutrals give text and lines. Every setting here changes the theme.':'A plain palette. Pick Unit theme to build slide and booklet colours from the same settings.'})}</div></div>
       <div class="urow"><div class="urowh"><span class="label sect">Style</span><p class="note">Sets the starting hues, saturation and lightness for every control left on “Style”.</p></div><div class="urowc">
         <label class="ctl"><span class="label">Style</span><span></span><select id="rPreset" style="grid-column:1/-1">${[['Built-in styles',null],...DRAWGROUPS.map(g=>[g,g])].map(([lab,g])=>`<optgroup label="${lab}">${Object.entries(PRESETS).filter(([,v])=>(v.grp||null)===g).map(([k,v])=>`<option value="${k}" ${k===o.preset?'selected':''}>${v.name}</option>`).join('')}</optgroup>`).join('')}${o.preset.startsWith('coll:')&&collById(o.preset.slice(5))?`<optgroup label="From the collection"><option value="${o.preset}" selected>${esc(collById(o.preset.slice(5)).name)}</option></optgroup>`:''}${state.palettes.length?`<optgroup label="From your palettes">${state.palettes.map(p=>`<option value="pal:${p.id}" ${'pal:'+p.id===o.preset?'selected':''}>${esc(p.name)}</option>`).join('')}</optgroup>`:''}</select></label>
         ${pre.draw?`<p class="note">${pre.desc}. Each colour is drawn from weighted hue ranges (after delphitools, 0BSD).</p>`:''}
@@ -1065,7 +1067,12 @@ function randSettingsHTML(){const o=ui.rand,sp=resolvedSpread(o),pre=presetOf(o.
         ${tog('rCvd','Colour-blind safe',o.cvd,{note:'Keeps every colour distinguishable for red-, green- and blue-blind viewers by spreading out any that would merge. Works fully up to about 16–20 colours.'})}
         ${tog('rProj','Projector and smart board',o.proj,{note:'Stronger colours, no faint tints or near-blacks, and colours kept apart after a projector washes them out. With colour-blind safe on too, aim for about 12 colours.'})}</div></div>
       </div></fieldset>`}
-let lastRand=[];
+let lastRand=[],lastUnit=null;
+function unitPrevHTML(R){const iss=unitIssues(R);
+  return `<section class="group" id="unitPrev"><div class="row" style="justify-content:space-between"><h3>Unit theme</h3><span class="note">Accent for booklets: --leaf, ${ratio('#ffffff',R.leaf).toFixed(1)}:1 for white text on it</span></div>
+  <div class="strip big">${ROLES.map(([k])=>`<span style="background:${R[k]}" title="--${k} ${R[k]}"></span>`).join('')}</div>
+  <div class="troles">${ROLES.map(([k,use])=>{const c=unitCheck(R,k);return `<div class="trole"><span class="tsw" style="background:${R[k]}"></span><div class="tname"><code>--${k}</code><span class="note">${esc(use)}</span></div><code class="thex">${R[k]}</code><span class="tcheck">${c.kind==='fill'?'':`<b>${c.r.toFixed(1)}:1</b>`}<span class="pill ${c.kind==='fill'?'':c.ok?'ok':'bad'}">${c.tag}</span></span></div>`}).join('')}</div>
+  ${iss.length?iss.map(x=>`<p class="warnline">${esc(x)}</p>`).join(''):'<p class="note">Every role passes its contrast check, and the meaning pairs stay apart for colour-blind viewers and on a projector.</p>'}</section>`}
 /* Slot lock (like `dt palette --lock 0:#hex`): generate as usual, then put each locked colour back in its slot.
    A slot is a colour's place counted through all groups in order. Locks past the end of a smaller palette take the last
    free slots; locks that still do not fit wait until the palette is big enough. With no locks the output is unchanged. */
@@ -1092,7 +1099,8 @@ function updateRandom(){if(!$('randOut')&&!$('nTintWrap'))return;const o=ui.rand
   const seeds=new Set(o.seeds.split(/[\s,;]+/).map(norm).filter(Boolean)),flat=lastRand.flatMap(g=>g.colors);
   if(o.ramps||o.sortL)flat.sort((a,b)=>oklch(a).L-oklch(b).L);
   if($('randPeek'))$('randPeek').innerHTML=`<div class="strip big">${flat.map(c=>`<span style="background:${c}" title="${c}"></span>`).join('')}</div><span class="note">${flat.length} colours · ${lastRand.length} group${lastRand.length===1?'':'s'}${o.locks.length?` · ${o.locks.length} locked${lastRand.lockOut?` (${lastRand.lockOut} wait for more colours)`:''} <button type="button" class="ghost lockall" data-unlockall>Unlock all</button>`:''}</span>`;
-  $('randOut').innerHTML=(LEG[o.legible]?legReport(lastRand,LEG[o.legible],o):'')
+  lastUnit=o.make==='unit'?unitFromRandom(lastRand):null;
+  $('randOut').innerHTML=(lastUnit?unitPrevHTML(lastUnit):'')+(LEG[o.legible]?legReport(lastRand,LEG[o.legible],o):'')
     +(o.cvd||o.proj?`<section class="group"><h3>Accessibility check</h3><p class="note">How this palette holds up. Each strip shows the palette as that viewer or screen sees it.</p>${accessHTML(flat,{compact:true,hint:true,keys:[...(o.cvd?['p','d','t']:[]),...(o.proj?['proj']:[])]})}</section>`:'')
     +(()=>{let slot=0;return lastRand.map(g=>`<div class="group"><div class="row"><h3>${esc(g.name)}</h3><span class="label">${g.colors.length}</span></div><div class="gstrip">${g.colors.map(c=>{const s=slot++,lk=lastRand.lockAt.has(s);
       return `<span class="gsw${lk?' lk':''}"><button class="gs${seeds.has(c)?' orig':''}" style="background:${c}" data-copy="${c}" title="${esc(colorName(c))} · ${c}" aria-label="Copy ${c}"></button><button type="button" class="gslock" data-lock="${s}" aria-pressed="${lk}" aria-label="${lk?'Unlock':'Lock'} ${c}" title="${lk?'Locked: kept when you shuffle. Click to unlock.':'Lock this colour so a shuffle keeps it'}">${LOCKSVG}</button></span>`}).join('')}</div></div>`).join('')})()}
@@ -1280,6 +1288,36 @@ function unitStarter(a=UNIT_HUES.a,b=UNIT_HUES.b){const R={};ROLES.forEach(([k,,
 function unitRotate(R,a,b){const da=a-oklch(R.leaf).H,db=b-oklch(R.rust).H,N={};
   ROLES.forEach(([k,,,g])=>{const o=oklch(R[k]);N[k]=safe(o.L,o.C,((o.H+(g==='a'?da:db))%360+360)%360)});return unitFix(N)}
 function unitGroups(R){const g=x=>[...new Set(ROLES.filter(r=>r[3]===x).map(r=>R[r[0]]))];return[{id:uid(),name:'Main hue roles',colors:g('a')},{id:uid(),name:'Contrast hue roles',colors:g('b')}]}
+/* A unit theme from a random-generator result, with no hand tuning. The first hue family gives the main-hue roles (leaf, moss, fern),
+   the family farthest round the wheel from it gives the contrast-hue roles (rust, soil, amber), other families give the fills, and the
+   neutrals give text, lines, frame and background. Each role takes the hue and saturation of the generated colour nearest its lightness.
+   Text and line roles keep that lightness only inside a band just below the role's own, so the contrast checks hold; fills keep the
+   generated colour as it is. Then any role that still falls short is darkened. */
+function unitFromRandom(res){
+  const fams=res.filter(g=>!g.neutral&&g.colors.length).map(g=>g.colors.map(c=>({c,...oklch(c)})));
+  if(!fams.length)return unitStarter();
+  const hueOf=f=>{let x=0,y=0;f.forEach(o=>{x+=(o.C+.001)*Math.cos(o.H*Math.PI/180);y+=(o.C+.001)*Math.sin(o.H*Math.PI/180)});return(Math.atan2(y,x)*180/Math.PI+360)%360};
+  // how far apart two colours stay for red- and green-blind viewers and on a projector, as a multiple of the warning line (1 = just apart)
+  const apart=(a,b)=>Math.min(...['d','p','proj'].map(k=>{const x=accLab(k,a),y=accLab(k,b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])/accThr(k)}));
+  const at=(f,L)=>{let b=f[0];f.forEach(o=>{if(Math.abs(o.L-L)<Math.abs(b.L-L))b=o});return safe(L,b.C,b.H)};
+  // the contrast family: the one that stays most apart from the main family for colour-blind viewers, then the farthest round the wheel
+  const main=fams[0],mh=hueOf(main),score=f=>Math.min(1.5,apart(at(main,UNIT_SPEC.leaf[0]),at(f,UNIT_SPEC.rust[0])))*1000+Math.abs(hdiff(hueOf(f),mh));
+  let ci=-1;fams.forEach((f,i)=>{if(i&&(ci<0||score(f)>score(fams[ci])))ci=i});
+  const turn=(f,d)=>f.map(o=>({...o,H:(o.H+d)%360}));
+  const contrast=ci>0?fams[ci]:turn(main,180),rest=fams.filter((f,i)=>i&&i!==ci).flat();
+  let neut=res.filter(g=>g.neutral).flatMap(g=>g.colors).map(c=>({c,...oklch(c)}));
+  if(!neut.length)neut=main.map(o=>({...o,C:Math.min(o.C,.02)}));
+  const pools={a:main,b:contrast,fill:rest.length?rest:[...contrast,...main],n:neut},used=new Set();
+  const near=(pool,L,uniq)=>{let b=null;pool.forEach(o=>{if(uniq&&used.has(o.c))return;if(!b||Math.abs(o.L-L)<Math.abs(b.L-L))b=o});if(!b)b=near(pool,L,false);if(uniq)used.add(b.c);return b};
+  const R={},val=(k,o)=>{const L0=UNIT_SPEC[k][0];return roleOf(k)[2]==='bg'?safe(Math.max(o.L,.97),Math.min(o.C,.015),o.H):safe(Math.min(L0,Math.max(L0-.12,o.L)),o.C,o.H)};
+  ROLES.forEach(([k,,kind,g])=>{const L0=UNIT_SPEC[k][0];
+    if(kind==='fill'){R[k]=near(pools.fill,L0,true).c;return}
+    R[k]=val(k,near(['leaf','moss','fern'].includes(k)?pools.a:g==='b'?pools.b:pools.n,L0))});
+  // rust and amber may take another colour of the contrast family when the nearest one looks too like leaf or fern;
+  // a colour counts as far enough once it is a fifth past the warning line, and then the closest in lightness wins
+  const pick=(k,vs)=>{let best=R[k],bs=-1;pools.b.forEach(o=>{const c=val(k,o),sc=Math.min(1.2,...vs.map(v=>apart(c,R[v])))*10-Math.abs(o.L-UNIT_SPEC[k][0]);if(sc>bs){bs=sc;best=c}});R[k]=best};
+  pick('rust',['leaf']);pick('amber',['leaf','fern']);
+  return unitFix(R)}
 const newUnitPal=(name,R)=>migratePal({id:uid(),name:freeName(name),updated:Date.now(),folder:null,unit:{roles:R},groups:unitGroups(R)});
 // a unit style file (or any CSS): the first --role: #hex line for each role
 function parseUnitCSS(t,fname){const r={},re=/--([a-z]+)\s*:\s*(#[0-9a-fA-F]{3,6})\b/g;let m;while((m=re.exec(t)))if(UNIT_KEYS.includes(m[1])&&!r[m[1]])r[m[1]]=m[2];
@@ -1781,6 +1819,8 @@ document.addEventListener('click',e=>{
   if(t.id==='rShuffle'){ui.rand.seed=Math.floor(Math.random()*1e9);ui.rand.name='';renderMain();return}
   if(t.id==='rAddSrc'){const sp=state.palettes.find(x=>x.id===presetOf(ui.rand.preset).fromPalette);if(!sp)return;const ng=lastRand.map(g=>({id:uid(),name:g.name+' (generated)',colors:g.colors.slice()}));sp.groups.push(...ng);ui.landedG=ng.map(g=>g.id);state.open=sp.id;ui.view='swatches';ui.sw.view='groups';ui.rand.seed=Math.floor(Math.random()*1e9);ui.rand.locks=[];touch(sp);toast('Added '+lastRand.length+' sub-palettes to '+sp.name);return}
   if(t.id==='genToRand'&&p){ui.rand.preset='pal:'+p.id;ui.rand.srcGroups=ui.scope==='all'||!p.groups.some(g=>g.id===ui.scope)?null:[ui.scope];ui.rand.spread='auto';ui.rand.nTint='auto';ui.rand.neutral=true;ui.view='random';renderMain();return}
+  if(t.id==='rSave'&&ui.rand.make==='unit'&&lastUnit){readRand();const np=newUnitPal($('rName').value.trim()||defName(ui.rand),lastUnit);state.palettes.push(np);state.open=np.id;ui.view='theme';ui.tg={a:null,b:null};ui.rand.name='';ui.rand.locks=[];ui.rand.seed=Math.floor(Math.random()*1e9);save();render();toast('Saved '+np.name);return}
+  if(t.id==='rExport'&&lastUnit){readRand();const n=$('rName').value.trim()||defName(ui.rand);saveText(slug(n)+'-colours.css',unitCSS({name:n,unit:{roles:lastUnit}}));return}
   if(t.id==='rSave'){readRand();const np={id:uid(),name:$('rName').value.trim()||defName(ui.rand),updated:Date.now(),groups:lastRand.map(g=>({id:uid(),name:g.name,colors:g.colors.slice()}))};state.palettes.push(np);state.open=np.id;ui.view='swatches';ui.fresh=true;ui.rand.name='';ui.rand.locks=[];ui.rand.seed=Math.floor(Math.random()*1e9);save();render();toast('Saved '+np.name);return}
   const stp=t.closest('[data-step]');if(stp&&t.dataset.v!=null){if(t.disabled)return;const k=stp.dataset.step;if(k.includes('.')){const[a,b]=k.split('.');ui[a][b]=t.dataset.v;if(a==='ussg')save()}else ui.rand[k]=t.dataset.v;if(k==='monoHue'&&t.dataset.v!=='custom'&&t.dataset.v!=='auto')ui.rand.monoDeg=+t.dataset.v;renderMain();const nb=document.querySelector(`[data-step="${k}"] .st.on`);if(nb)nb.focus();return}
   if(t.dataset.chue){const d=t.dataset.chue,c=ui.rand.customHues=(ui.rand.customHues||[]).slice();const i=c.indexOf(d);i<0?c.push(d):c.splice(i,1);ui.rand.nTint='auto';renderMain();const nb=document.querySelector(`[data-chue="${d}"]`);if(nb)nb.focus();return}
@@ -1794,7 +1834,7 @@ document.addEventListener('click',e=>{
     const groups=p.groups.filter(g=>g.colors.length).map(g=>({name:g.name,colors:g.colors.slice()}));if(proj)accBoost(groups,lo,hi);const left=accRepair(groups,keys,{lo,hi});
     const np={id:uid(),name:p.name+(proj?' (projector-ready)':' (colour-blind safe)'),updated:Date.now(),groups:groups.map(g=>({id:uid(),name:g.name,colors:[...new Set(g.colors)]}))};state.palettes.push(np);state.open=np.id;ui.view='analysis';ui.scope='all';save();render();
     toast(left?'Saved '+np.name+'. '+left+' pair'+(left>1?'s':'')+' could not be separated':'Saved '+np.name);return}
-  if(t.id==='addUnit'){const np=newUnitPal('Unit theme',unitStarter());state.palettes.push(np);state.open=np.id;ui.view='theme';ui.tg={a:null,b:null};ui.sel.clear();ui.edit=null;save();render();inlineRename(np.name,v=>{np.name=v;touch(np)});revealMain();return}
+  if(t.id==='addUnit'){ui.rand.make='unit';ui.view='random';ui.rand.name='';renderMain();revealMain();return}
   if((t.id==='unitExport'||t.id==='tExport')&&p&&p.unit){saveText(slug(p.name)+'-colours.css',unitCSS(p));return}
   if(t.id==='tCopy'&&p&&p.unit){const tx=unitCSS(p);navigator.clipboard.writeText(tx).then(()=>toast('Copied the theme colours'),()=>toast('Select the text and copy it'));return}
   if(t.id==='tShuffle'){const a=Math.floor(Math.random()*360),b=(a+140+Math.floor(Math.random()*81))%360;ui.tg={a,b};[['tHueA',a],['tHueB',b]].forEach(([id,v])=>{$(id).value=v;$(id+'o').textContent=v+'°'});updateTheme();return}

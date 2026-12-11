@@ -1,5 +1,5 @@
 // Usage: node tests/unittheme.js <page.html>
-// Unit themes (2.4.0): the starter theme passes every check, generated themes keep passing their contrast checks,
+// Unit themes (2.4.0, generator in 2.5.0): the starter theme passes every check, generated themes keep passing their contrast checks,
 // the export reads back to the same roles, and migratePal keeps or drops the unit field as the saved-shape comment says.
 const fs=require('fs'),assert=require('assert');const page=process.argv[2];
 const html=fs.readFileSync(page,'utf8');let js=html.slice(html.indexOf('<script>')+8,html.lastIndexOf('</script>'));
@@ -35,5 +35,20 @@ ok(keep.unit.roles.white==='#ffffff'&&keep.unit.later===1,'migratePal normalises
 const drop=migratePal({id:'b',name:'b',groups:[],unit:{roles:{ink:'#000'}}});
 ok(!('unit' in drop),'migratePal drops an incomplete unit field');
 ok(!('unit' in migratePal({id:'c',name:'c',groups:[]})),'plain palettes stay plain');
+// a unit theme from the random generator (2.5.0): every style and seed gives 16 roles that pass their contrast checks
+const base=JSON.parse(JSON.stringify(ui.rand));let made=0,styles=0;const byStyle={};
+for(const key of Object.keys(PRESETS))for(let sd=1;sd<=4;sd++)for(const extra of [{},{neutral:false},{spread:'mono'},{ramps:false,count:6}]){
+  const o={...JSON.parse(JSON.stringify(base)),preset:key,seed:sd*7919,...extra};let res;try{res=genRandom(o)}catch(e){continue}
+  const R=unitFromRandom(res);made++;
+  assert(UNIT_KEYS.every(k=>/^#[0-9a-f]{6}$/.test(R[k])),'roles for '+key);
+  ROLES.forEach(([k])=>{const c=unitCheck(R,k);if(c.need)assert(c.ok,'role '+k+' fails for style '+key+' seed '+sd+' '+JSON.stringify(extra)+': '+c.r.toFixed(2))});
+  assert(ratio('#ffffff',R.leaf)>=4.5,'booklet accent for '+key);
+  assert(JSON.stringify(unitFromRandom(genRandom(o)))===JSON.stringify(R),'deterministic for '+key);
+  (byStyle[key]=byStyle[key]||new Set()).add(R.leaf)}
+styles=Object.keys(byStyle).length;
+ok(made>200,'random generator makes '+made+' unit themes over '+styles+' styles, all passing the role checks');
+ok(Object.values(byStyle).filter(s=>s.size>1).length>styles*.8,'seeds give different themes within a style');
+const fillKeep=(()=>{const o={...JSON.parse(JSON.stringify(base)),preset:Object.keys(PRESETS)[1],seed:4242},res=genRandom(o),flat=new Set(res.flatMap(g=>g.colors)),R=unitFromRandom(res);return ['clay','olive','khaki','sage'].filter(k=>flat.has(R[k])).length})();
+ok(fillKeep>=3,'fill roles keep the generated colours ('+fillKeep+' of 4)');
 `);
 console.log(out.join('\n'));console.log('unittheme: all passed');

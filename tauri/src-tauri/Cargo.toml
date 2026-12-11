@@ -1,6 +1,6 @@
 [package]
 name = "palette-shelf"
-version = "2.4.0"
+version = "2.5.0"
 description = "Personal colour palette manager"
 license = "MIT"
 edition = "2021"
