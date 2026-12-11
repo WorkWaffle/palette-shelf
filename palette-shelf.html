@@ -66,6 +66,17 @@ table.cg td.self{background:repeating-linear-gradient(45deg,var(--line) 0 3px,tr
 table.cg th{padding:2px}
 .dot{display:inline-block;width:16px;height:16px;border-radius:3px;border:1px solid var(--line);vertical-align:middle}
 .strip.big{height:34px;border-radius:5px}
+.troles{display:flex;flex-direction:column}
+.trole{display:grid;grid-template-columns:40px minmax(0,1fr) 10ch minmax(150px,auto);gap:6px 12px;align-items:center;padding-block:6px;border-top:1px solid var(--line)}
+.trole:first-child{border-top:0}
+.tsw{position:relative;width:40px;height:32px;border-radius:6px;border:1px solid var(--line);overflow:hidden;cursor:pointer}
+.tsw:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.tsw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer}
+.tname{display:flex;flex-direction:column;min-width:0}.tname code{font-family:var(--mono);font-weight:700}
+.thex{width:10ch;font-family:var(--mono)}
+.tcheck{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap;font-family:var(--mono);font-size:12px}
+.tcode{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-family:var(--mono);font-size:11px;line-height:1.5;overflow:auto;max-height:340px;white-space:pre}
+@media (max-width:600px){.trole{grid-template-columns:40px minmax(0,1fr) 10ch}.trole .tcheck{grid-column:2/-1;justify-content:flex-start}}
 .cb{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center}
 @media (max-width:500px){.cb{grid-template-columns:1fr;gap:4px}}
 canvas.px{image-rendering:pixelated;display:block}
@@ -319,8 +330,9 @@ select:disabled,input:disabled{opacity:.5}
     <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><h1>Palette Shelf</h1><p class="sub">Your colours, sorted and kept.</p></div><button id="themeBtn" class="ghost" aria-label="Switch between light and dark mode" title="Switch between light and dark mode"></button></div>
     <div class="row"><button class="primary" id="addPal" title="New palette (N)" style="flex:1;line-height:1.25">Add<br>palette</button><button id="openRandom" title="Random palette (R)" style="flex:1;line-height:1.25">Random<br>palette</button></div>
     <div class="row"><button id="openUss" style="flex:1;line-height:1.25">Satisfactory<br>swatches</button><button id="openColl" title="Palette collection (C)" style="flex:1;line-height:1.25">Palette<br>collection</button></div>
+    <div class="row"><button id="addUnit" title="New unit theme for slides and booklets" style="flex:1">New unit theme</button></div>
     <div id="saveWarn" class="savewarn" role="alert" hidden><span>Couldn’t save to this browser’s storage, so your latest changes will be lost when you close or reload. Save a backup file now.</span><button id="expFile2">Save backup file</button></div>
-    <label class="filebtn"><input type="file" id="gpl" accept=".gpl,.txt,.hex,.json,.ase,.png,.gif,.jpg,.jpeg,.webp,.bmp,text/plain,application/json,image/*" multiple>Import palette files…</label>
+    <label class="filebtn"><input type="file" id="gpl" accept=".gpl,.txt,.hex,.json,.ase,.css,.part,.png,.gif,.jpg,.jpeg,.webp,.bmp,text/plain,application/json,image/*" multiple>Import palette files…</label>
     <p class="note" style="margin:0">Opens GIMP .gpl, Paint.NET .txt, .hex, Adobe .ase and PNG palettes, Satisfactory .json files and backups. Other images and screenshots give their 16 main colours. You can also drop or paste files anywhere.</p>
     <div class="row"><input id="search" placeholder="Search name or hex" title="Search (/) · a full hex also finds palettes with a close colour" style="flex:1"></div>
     <div class="row"><span class="label">Sort</span><select id="sortPal" style="flex:1"><option value="recent">Recently edited</option><option value="name">Name A–Z</option><option value="count">Most colours</option><option value="fewest">Fewest colours</option></select></div>
@@ -356,15 +368,21 @@ if(!state.open&&state.palettes[0])state.open=state.palettes[0].id;
 /* Saved-data shape 2 adds two optional palette fields:
    folder  string|null              for a later folder view: palettes group by this value, null = no folder
    source  {kind:'delphi',id}       set on palettes copied from the collection, absent otherwise
+   unit    {roles:{ink:'#rrggbb',…}} unit theme (2.4.0): one hex for each of the 16 roles in UNIT_KEYS; the sub-palettes are
+                                    rebuilt from it (unitGroups), and a palette whose roles are incomplete loses the field
    migratePal makes any palette (old data, old or new backups, hand-edited files) fit this shape. Older versions keep unknown
    fields untouched, so data saved here still opens there. */
 const SCHEMA=2;
+// Unit theme roles, in the order of a unit style file's section 1 (themes/<unit>.css.part in the slide kit). ROLES has the details.
+const UNIT_KEYS=['ink','night','leaf','moss','fern','rust','soil','amber','clay','olive','khaki','sage','stone','pebble','ash','white'];
+function unitRoles(r){if(!r||typeof r!=='object')return null;const o={};for(const k of UNIT_KEYS){const h=typeof r[k]==='string'&&norm(r[k]);if(!h)return null;o[k]=h}return o}
 function migratePal(p){const f=typeof p.folder==='string'?p.folder.trim():'';p.folder=f||null;
+  if(p.unit!==undefined){const r=p.unit&&unitRoles(p.unit.roles);if(r)p.unit=Object.assign({},p.unit,{roles:r});else delete p.unit}
   const s=p.source;if(s&&typeof s==='object'&&typeof s.kind==='string'&&s.kind&&(typeof s.id==='string'||typeof s.id==='number'))p.source={kind:s.kind,id:String(s.id)};else delete p.source;return p}
 state.palettes.forEach(migratePal);state.schema=SCHEMA;
 // palettes by folder, in first-seen order; the key null holds palettes with no folder
 function byFolder(pals){const m=new Map();pals.forEach(p=>{const k=p.folder||null;if(!m.has(k))m.set(k,[]);m.get(k).push(p)});return m}
-const ui={coll:{cat:'all',q:'',n:'all',hue:'all',sort:'source'},sortPal:'recent',q:'',view:'swatches',scope:'all',sw:{view:'groups',sort:'manual',size:'m',select:false},exp:{open:false,kind:'file',fmt:'gpl',px:'1',scope:'whole',group:null},sel:new Set(),ussa:{sort:'order'},gen:{mode:'between',steps:1,ext:2,ramp:7,shift:15,rot:180,chroma:100,shMode:'classic',shBase:null},rand:{preset:'none',temp:'any',spread:'auto',sat:'auto',mood:'auto',count:16,shift:15,ramps:true,neutral:true,seeds:'',name:'',sortL:true,legible:'off',legAim:'balanced',legHues:false,baseHue:'auto',baseLock:false,baseSeed:null,customHues:['25','145','265'],emissive:true,monoHue:'auto',satC:.12,monoDeg:72,nTint:'auto',nStrength:'auto',locks:[],seed:Math.floor(Math.random()*1e9)}};
+const ui={coll:{cat:'all',q:'',n:'all',hue:'all',sort:'source'},sortPal:'recent',q:'',view:'swatches',scope:'all',sw:{view:'groups',sort:'manual',size:'m',select:false},tg:{a:null,b:null},exp:{open:false,kind:'file',fmt:'gpl',px:'1',scope:'whole',group:null},sel:new Set(),ussa:{sort:'order'},gen:{mode:'between',steps:1,ext:2,ramp:7,shift:15,rot:180,chroma:100,shMode:'classic',shBase:null},rand:{preset:'none',temp:'any',spread:'auto',sat:'auto',mood:'auto',count:16,shift:15,ramps:true,neutral:true,seeds:'',name:'',sortL:true,legible:'off',legAim:'balanced',legHues:false,baseHue:'auto',baseLock:false,baseSeed:null,customHues:['25','145','265'],emissive:true,monoHue:'auto',satC:.12,monoDeg:72,nTint:'auto',nStrength:'auto',locks:[],seed:Math.floor(Math.random()*1e9)}};
 const save=()=>{let ok=true;state.palettes.forEach(migratePal);state.schema=SCHEMA;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){ok=false}const w=document.getElementById('saveWarn');if(w&&w.hidden!==ok)w.hidden=ok};
 // One-step undo: a copy of the saved state taken just before a destructive change
 const undo={snap:null};
@@ -403,19 +421,21 @@ function renderMain(){
   if(ui.view==='collection'){$('main').innerHTML=collHTML();updateColl();return}
   const p=cur();
   if(!p){$('main').innerHTML='<p class="empty">Create a palette on the left to start collecting colours.</p>';return}
+  if(ui.view==='theme'&&!p.unit)ui.view='swatches';
   $('main').innerHTML=`
   <div class="row" style="justify-content:space-between">
     <div style="min-width:0"><h2>${esc(p.name)}</h2><p class="note">${all(p).length} colours · ${ui.sw.select?'click swatches to select them':'click a swatch to copy its hex'}</p></div>
-    <div class="row"><button id="rename">Rename</button><button id="dupPal" title="Make a copy of this palette">Duplicate</button><button id="copyAll">Copy all hex</button><button id="exportBtn" aria-expanded="${ui.exp.open}" title="Export (E)">Export</button><button class="danger" id="delPal">Delete palette</button></div>
+    <div class="row"><button id="rename">Rename</button><button id="dupPal" title="Make a copy of this palette">Duplicate</button><button id="copyAll">Copy all hex</button>${p.unit?'<button class="primary" id="unitExport" title="Save the role colours as section 1 of a unit style file">Export theme</button>':''}<button id="exportBtn" aria-expanded="${ui.exp.open}" title="Export (E)">Export</button><button class="danger" id="delPal">Delete palette</button></div>
   </div>
   <div id="confirm"></div>
   ${ui.exp.open?exportHTML(p):''}
   ${tabs()}
-  ${ui.view==='analysis'?analysisHTML(p):ui.view==='generate'?genHTML(p):swatchesHTML(p)}`;
+  ${ui.view==='theme'?themeHTML(p):ui.view==='analysis'?analysisHTML(p):ui.view==='generate'?genHTML(p):swatchesHTML(p)}`;
   if(ui.expEnter){const e=document.querySelector('.exp');if(e)e.classList.add('enter');ui.expEnter=false}
   if(ui.fresh){document.querySelectorAll('.sw').forEach((el,i)=>{if(i<16){el.style.setProperty('--i',i);el.classList.add('enter')}});ui.fresh=false}
   if(ui.view==='analysis'){drawAnalysis(p);analysisJump()}
   if(ui.view==='generate')updateGen();
+  if(ui.view==='theme')updateTheme();
   if(ui.view==='swatches'&&ui.edit)cedUpdate();
   if(ui.exp.open)expPreview(p);
   if(ui.landedG){const ids=ui.landedG;ui.landedG=null;const els=ids.map(id=>document.querySelector(`[data-gsec="${id}"]`)).filter(Boolean);
@@ -452,7 +472,7 @@ function gray(h){const L=luminance(h);return toHex([L,L,L])}
 function dist(a,b){const x=oklabM(a),y=oklabM(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])}
 
 /* ---------- analysis view ---------- */
-function tabs(){return `<div class="row tabs" role="tablist"><button class="tab ${ui.view==='swatches'?'on':''}" data-view="swatches" role="tab">Swatches</button><button class="tab ${ui.view==='analysis'?'on':''}" data-view="analysis" role="tab">Analysis</button><button class="tab ${ui.view==='generate'?'on':''}" data-view="generate" role="tab">Generate</button></div>`}
+function tabs(){return `<div class="row tabs" role="tablist">${cur()?.unit?`<button class="tab ${ui.view==='theme'?'on':''}" data-view="theme" role="tab">Theme</button>`:''}<button class="tab ${ui.view==='swatches'?'on':''}" data-view="swatches" role="tab">Swatches</button><button class="tab ${ui.view==='analysis'?'on':''}" data-view="analysis" role="tab">Analysis</button><button class="tab ${ui.view==='generate'?'on':''}" data-view="generate" role="tab">Generate</button></div>`}
 function scopeColors(p){const g=p.groups.find(g=>g.id===ui.scope);return g?g.colors:[...new Set(all(p))]}
 function analysisHTML(p){
   const cs=scopeColors(p),n=cs.length;
@@ -1223,6 +1243,78 @@ function exportHTML(p){const x=ui.exp;if(!EXPK[x.kind])x.kind='file';if(!EXPK[x.
   ${big?' Paint.NET only shows the first 96 colours of a palette.':''}</p>
   <div class="row"><button class="primary" id="expSave">Save ${zip?'.zip':'.'+files[0].name.split('.').pop()}</button>${img?'':'<button id="expCopy">Copy text</button>'}</div>
   ${img?`<img id="expImg" class="pngprev" alt="Preview of ${esc(files[0].name)}">${files.length>1?'<p class="note">Preview shows the first file.</p>':''}`:`<textarea readonly id="expText" aria-label="Export preview">${esc(files.map(f=>(files.length>1?'---- '+f.name+' ----\n':'')+f.text).join('\n'))}</textarea>`}</section>`}
+/* ---------- unit themes: the colour roles of a classroom slide kit ---------- */
+// One role per line of a unit style file's section 1: key, what it is for, check kind, hue group.
+// Check kinds, measured on the background role (white):
+//   text  body text, 4.5:1 or more (7:1 holds up on a projector)   large  large text and drawings only, 3:1
+//   line  lines, focus ring, underlines, never text, 3:1           fill   fills only, no contrast rule
+//   frame dark frame round the slide, background colour on it 7:1  bg     the background itself (ink on it)
+// Group a follows the main hue (leaf), group b the contrast hue (rust).
+const ROLES=[['ink','Text','text','a'],['night','Frame and rail round the slide','frame','a'],['leaf','Main accent: answers, buttons, title slide, booklet accent','text','a'],['moss','Second accent','text','a'],['fern','Bright accent for drawings, large text only','large','a'],['rust','Emphasis, warnings, tags','text','b'],['soil','Dark partner of rust','text','b'],['amber','Highlight fills and focus ring, never text','line','b'],['clay','Fill','fill','b'],['olive','Fill','fill','b'],['khaki','Fill, never text','fill','b'],['sage','Fill','fill','b'],['stone','Secondary text, labels, control borders','text','a'],['pebble','Rules and lines, never text','line','a'],['ash','Blank underlines','line','a'],['white','Background, and text on dark fills','bg','a']];
+// pairs that carry meaning on a slide (answer and warning, accent and highlight): they must stay apart for colour-blind viewers and on a projector
+const UNIT_PAIRS=[['leaf','rust'],['leaf','amber'],['fern','amber']];
+const UNIT_MIN={text:4.5,large:3,line:3,frame:7,bg:7};
+// a new theme: OKLCH lightness, chroma and hue offset per role; navy and orange by default, the pair that stays apart for most colour-blind viewers
+const UNIT_SPEC={ink:[.16,.02,0],night:[.15,.03,0],leaf:[.38,.11,0],moss:[.46,.07,0],fern:[.5,.15,0],rust:[.36,.1,0],soil:[.3,.07,0],amber:[.66,.14,0],clay:[.48,.08,-5],olive:[.5,.06,45],khaki:[.55,.07,40],sage:[.52,.05,55],stone:[.46,.04,0],pebble:[.6,.02,0],ash:[.64,.02,0],white:[.985,.008,0]};
+const UNIT_HUES={a:255,b:45};
+const roleOf=k=>ROLES.find(r=>r[0]===k);
+function unitCheck(R,k){const kind=roleOf(k)[2],need=UNIT_MIN[kind]||0;
+  const r=kind==='bg'?ratio(R.ink,R.white):kind==='frame'?ratio(R.white,R[k]):ratio(R[k],R.white),ok=r>=need;
+  const tag={text:r>=7?'Projector text':ok?'Text':'Too light for text',large:ok?'Large text':'Too light',line:ok?'Lines':'Too faint',fill:'Fill only',frame:ok?'Frame':'Too light',bg:ok?'Background':'Ink too faint'}[kind];
+  const on={bg:'--ink on it',frame:'--white on it'}[kind]||'on --white';
+  return{r,need,ok,tag,on,kind}}
+// everything that needs a look before the theme goes into a deck or booklet, as plain sentences
+function unitIssues(R){const out=[];
+  ROLES.forEach(([k,,kind])=>{const c=unitCheck(R,k);if(!c.ok)out.push(`--${k} is ${c.r.toFixed(1)}:1 ${c.on}; it needs ${c.need}:1.`)});
+  const wa=ratio('#ffffff',R.leaf);if(wa<4.5)out.push(`Booklet accent --leaf has ${wa.toFixed(1)}:1 for white text on it; booklets need 4.5:1.`);
+  UNIT_PAIRS.forEach(([a,b])=>{const who=['d','p','proj'].filter(k=>{const x=accLab(k,R[a]),y=accLab(k,R[b]);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])<accThr(k)});
+    if(who.length)out.push(`--${a} and --${b} look alike ${who.map(k=>k==='proj'?'on a projector':'for '+ACC[k].name.toLowerCase()+' viewers').join(' and ')}.`)});
+  return out}
+// darken each role that falls short until it passes (lightness only, the hue stays)
+function unitFix(R){R={...R};const dark=(k,test)=>{let o=oklch(R[k]);for(let i=0;i<90&&!test()&&o.L>.02;i++){o={...o,L:o.L-.01};R[k]=safe(o.L,o.C,o.H)}};
+  ROLES.forEach(([k,,kind])=>{const need=UNIT_MIN[kind];if(!need||kind==='bg')return;dark(k,()=>unitCheck(R,k).ok)});
+  dark('leaf',()=>ratio('#ffffff',R.leaf)>=4.5);return R}
+function unitStarter(a=UNIT_HUES.a,b=UNIT_HUES.b){const R={};ROLES.forEach(([k,,,g])=>{const[L,C,dh]=UNIT_SPEC[k];R[k]=safe(L,C,((g==='a'?a:b)+dh+360)%360)});return unitFix(R)}
+// a new theme from an old one: turn group a so leaf lands on hue a and group b so rust lands on hue b; lightness and chroma stay
+function unitRotate(R,a,b){const da=a-oklch(R.leaf).H,db=b-oklch(R.rust).H,N={};
+  ROLES.forEach(([k,,,g])=>{const o=oklch(R[k]);N[k]=safe(o.L,o.C,((o.H+(g==='a'?da:db))%360+360)%360)});return unitFix(N)}
+function unitGroups(R){const g=x=>[...new Set(ROLES.filter(r=>r[3]===x).map(r=>R[r[0]]))];return[{id:uid(),name:'Main hue roles',colors:g('a')},{id:uid(),name:'Contrast hue roles',colors:g('b')}]}
+const newUnitPal=(name,R)=>migratePal({id:uid(),name:freeName(name),updated:Date.now(),folder:null,unit:{roles:R},groups:unitGroups(R)});
+// a unit style file (or any CSS): the first --role: #hex line for each role
+function parseUnitCSS(t,fname){const r={},re=/--([a-z]+)\s*:\s*(#[0-9a-fA-F]{3,6})\b/g;let m;while((m=re.exec(t)))if(UNIT_KEYS.includes(m[1])&&!r[m[1]])r[m[1]]=m[2];
+  const R=unitRoles(r);return R?newUnitPal(fname.replace(/(\.css)?(\.part)?$/i,'')||'Unit theme',R):null}
+// the export: section 1 of a unit style file, with the booklet accent line and any failed checks in the header comment
+function unitCSS(p){const R=p.unit.roles,cm=t=>t.replace(/\*\//g,'* /'),iss=unitIssues(R);
+  const L=['/* Unit theme: '+cm(p.name),'   Made in Palette Shelf. Paste the :root block over section 1 COLOURS of the unit style file.','   Booklet manifest line:  accent: "'+R.leaf+'"'];
+  if(iss.length){L.push('   Check before use:');iss.forEach(x=>L.push('     - '+cm(x)))}else L.push('   Every role passes its contrast check, and the meaning pairs stay apart.');
+  L.push('*/','/* ===== 1. COLOURS ===== */',':root {');
+  ROLES.forEach(([k,use])=>{const c=unitCheck(R,k);L.push(('  --'+k+': '+R[k]+';').padEnd(24)+'/* '+cm(use.charAt(0).toLowerCase()+use.slice(1))+(c.kind==='fill'?'':', '+c.r.toFixed(1)+':1 '+c.on)+' */')});
+  L.push('  --paper: color-mix(in srgb, var(--moss) 7%, var(--white));','  --water: color-mix(in srgb, var(--fern) 14%, var(--white));','}');
+  return L.join('\n')+'\n'}
+let lastTheme=null;
+function themeHTML(p){const R=p.unit.roles,iss=unitIssues(R),tg=ui.tg,ha=tg.a??Math.round(oklch(R.leaf).H),hb=tg.b??Math.round(oklch(R.rust).H);
+  const rng=(id,label,val)=>`<label class="ctl"><span class="label">${label}</span><output id="${id}o">${val}°</output><input type="range" id="${id}" min="0" max="359" value="${val}"></label>`;
+  const rows=ROLES.map(([k,use])=>{const c=unitCheck(R,k);
+    return `<div class="trole"><label class="tsw" style="background:${R[k]}"><input type="color" data-role="${k}" value="${R[k]}" aria-label="Pick the --${k} colour"></label>
+    <div class="tname"><code>--${k}</code><span class="note">${esc(use)}</span></div>
+    <input class="thex" data-rolehex="${k}" value="${R[k]}" aria-label="Hex code for --${k}" spellcheck="false" autocomplete="off">
+    <span class="tcheck">${c.kind==='fill'?'':`<b>${c.r.toFixed(1)}:1</b>`}<span class="pill ${c.kind==='fill'?'':c.ok?'ok':'bad'}" title="${c.kind==='fill'?'No contrast rule for fills':`Contrast ${c.on}; needs ${c.need}:1`}">${c.tag}</span></span></div>`}).join('');
+  return `<section class="group"><div class="row" style="justify-content:space-between"><h3>Roles</h3><span class="note">Accent for booklets: --leaf, ${ratio('#ffffff',R.leaf).toFixed(1)}:1 for white text on it</span></div>
+  <p class="note">The 16 colour roles of a unit style file. Edit a colour here; the swatches follow this list. Contrast is measured on --white.</p>
+  <div class="troles">${rows}</div>
+  ${iss.length?iss.map(x=>`<p class="warnline">${esc(x)}</p>`).join(''):'<p class="note">Every role passes its contrast check, and the meaning pairs (leaf and rust, leaf and amber, fern and amber) stay apart for colour-blind viewers and on a projector.</p>'}</section>
+  <section class="group"><h3>New theme from this one</h3><p class="note">Turns the hues and keeps each role's lightness and strength, so the new theme has the same structure. A role that falls short of its contrast check is made darker until it passes.</p>
+  <div class="ctls">${rng('tHueA','Main hue (leaf and text roles)',ha)}${rng('tHueB','Contrast hue (rust and fill roles)',hb)}
+  <label class="ctl"><span class="label">Name</span><span></span><input id="tName" placeholder="New unit theme" autocomplete="off" style="grid-column:1/-1"></label></div>
+  <div class="strip big" id="tPrev"></div><p class="note" id="tPrevNote" aria-live="polite"></p>
+  <div class="row"><button class="primary" id="tMake">Save as new theme</button><button id="tShuffle">Try random hues</button></div></section>
+  <section class="group"><div class="row" style="justify-content:space-between"><h3>Theme file</h3><div class="row"><button id="tCopy">Copy</button><button id="tExport">Export theme</button></div></div>
+  <pre class="tcode" id="tCode">${esc(unitCSS(p))}</pre></section>`}
+function updateTheme(){const p=cur();if(!p||!p.unit||!$('tPrev'))return;const R=p.unit.roles,a=ui.tg.a??oklch(R.leaf).H,b=ui.tg.b??oklch(R.rust).H;
+  lastTheme=unitRotate(R,a,b);const n=unitIssues(lastTheme).length;
+  $('tPrev').innerHTML=ROLES.map(([k])=>`<span style="background:${lastTheme[k]}" title="--${k} ${lastTheme[k]}"></span>`).join('');
+  $('tPrevNote').textContent=n?n+' check'+(n>1?'s':'')+' to look at after saving':'Every check passes'}
+function setRole(p,k,v){p.unit.roles[k]=v;p.groups=unitGroups(p.unit.roles);touch(p)}
 /* ---------- accessibility: colour-vision and projector checks ---------- */
 // Projector / smart board model: raised black level, lost contrast and about 30% less saturation (applied in linear light)
 const projSim=memo(c=>{const v=linRgb(c),Y=.2126*v[0]+.7152*v[1]+.0722*v[2];return toHex(v.map(x=>.06+.82*(Y+(x-Y)*.7)))});
@@ -1674,7 +1766,7 @@ document.addEventListener('click',e=>{
   const jl=e.target.closest('a[data-jump]');if(jl){e.preventDefault();const h=$(jl.dataset.jump);if(h)h.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   const t=e.target.closest('button');if(!t)return;const p=cur();
   if(t.id==='undoBtn'){$('toast').classList.remove('show','act');doUndo();return}
-  if(t.dataset.open){state.open=t.dataset.open;ui.sel.clear();ui.edit=null;if(ui.view==='random'||ui.view==='uss'||ui.view==='collection')ui.view='swatches';save();render();revealMain();return}
+  if(t.dataset.open){state.open=t.dataset.open;ui.sel.clear();ui.edit=null;ui.tg={a:null,b:null};if(ui.view==='random'||ui.view==='uss'||ui.view==='collection')ui.view='swatches';save();render();revealMain();return}
   if(t.id==='expFile'||t.id==='expFile2'){saveText('palette-shelf-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'palette-shelf',version:SCHEMA,palettes:state.palettes,uss:state.uss||[]},null,1));return}
   if(t.dataset.rest){const d=ui.pendingRestore;ui.pendingRestore=null;$('restAsk').innerHTML='';if(!d||t.dataset.rest==='no')return;restoreBackup(d,t.dataset.rest==='replace');return}
   if(t.id==='openUss'){ui.view='uss';ui.ussTab=null;ui.ussSel=null;renderMain();revealMain();return}
@@ -1701,6 +1793,11 @@ document.addEventListener('click',e=>{
     const groups=p.groups.filter(g=>g.colors.length).map(g=>({name:g.name,colors:g.colors.slice()}));if(proj)accBoost(groups,lo,hi);const left=accRepair(groups,keys,{lo,hi});
     const np={id:uid(),name:p.name+(proj?' (projector-ready)':' (colour-blind safe)'),updated:Date.now(),groups:groups.map(g=>({id:uid(),name:g.name,colors:[...new Set(g.colors)]}))};state.palettes.push(np);state.open=np.id;ui.view='analysis';ui.scope='all';save();render();
     toast(left?'Saved '+np.name+'. '+left+' pair'+(left>1?'s':'')+' could not be separated':'Saved '+np.name);return}
+  if(t.id==='addUnit'){const np=newUnitPal('Unit theme',unitStarter());state.palettes.push(np);state.open=np.id;ui.view='theme';ui.tg={a:null,b:null};ui.sel.clear();ui.edit=null;save();render();inlineRename(np.name,v=>{np.name=v;touch(np)});revealMain();return}
+  if((t.id==='unitExport'||t.id==='tExport')&&p&&p.unit){saveText(slug(p.name)+'-colours.css',unitCSS(p));return}
+  if(t.id==='tCopy'&&p&&p.unit){const tx=unitCSS(p);navigator.clipboard.writeText(tx).then(()=>toast('Copied the theme colours'),()=>toast('Select the text and copy it'));return}
+  if(t.id==='tShuffle'){const a=Math.floor(Math.random()*360),b=(a+140+Math.floor(Math.random()*81))%360;ui.tg={a,b};[['tHueA',a],['tHueB',b]].forEach(([id,v])=>{$(id).value=v;$(id+'o').textContent=v+'°'});updateTheme();return}
+  if(t.id==='tMake'&&p&&p.unit&&lastTheme){snapshot();const np=newUnitPal($('tName').value.trim()||'New unit theme',lastTheme);state.palettes.push(np);state.open=np.id;ui.tg={a:null,b:null};save();render();toast('Saved '+np.name,{undoable:true});return}
   if(t.id==='exportBtn'){ui.exp.open=!ui.exp.open;ui.expEnter=ui.exp.open;renderMain();return}
   if(t.id==='expClose'){ui.exp.open=false;renderMain();return}
   if(t.id==='expCopy'){const ta=$('expText');navigator.clipboard.writeText(ta.value).then(()=>toast('Copied'),()=>{ta.focus();ta.select();toast('Select all and copy')});return}
@@ -1800,13 +1897,17 @@ function importFiles(files){
   Promise.all([...files].map(f=>{
     if(isImage(f))return loadImage(f).then(im=>{const p=imagePalette(im,f.name||'Pasted image');if(p){state.palettes.push(p);state.open=p.id;ok++}else bad++},()=>{bad++});
     if(/\.ase$/i.test(f.name))return f.arrayBuffer().then(b=>{const p=parseASE(b,f.name);if(p){state.palettes.push(p);state.open=p.id;ok++}else bad++});
-    return f.text().then(t=>{if(/\.json$/i.test(f.name)||/^\s*[\[{]/.test(t)){const bk=readBackup(t);if(bk){backup=bk;return}const bs=parseUSS(t);if(bs){state.uss=state.uss||[];bs.forEach(x=>state.uss.push(x));state.ussOpen=bs[0].id;sets+=bs.length;return}bad++;return}const p=parsePalette(t,f.name);if(p){state.palettes.push(p);state.open=p.id;ok++}else bad++})}))
+    return f.text().then(t=>{if(/\.(css|part)$/i.test(f.name)||/--leaf\s*:/.test(t)){const u=parseUnitCSS(t,f.name);if(u){state.palettes.push(u);state.open=u.id;ok++;return}}if(/\.json$/i.test(f.name)||/^\s*[\[{]/.test(t)){const bk=readBackup(t);if(bk){backup=bk;return}const bs=parseUSS(t);if(bs){state.uss=state.uss||[];bs.forEach(x=>state.uss.push(x));state.ussOpen=bs[0].id;sets+=bs.length;return}bad++;return}const p=parsePalette(t,f.name);if(p){state.palettes.push(p);state.open=p.id;ok++}else bad++})}))
   .then(()=>{if(backup)askRestore(backup);
     if(sets){ui.view='uss';ui.ussTab='arrange';ui.ussSel=null;save();render();toast('Imported '+sets+' swatch set'+(sets>1?'s':''));return}
-    if(ok){ui.view='swatches';ui.fresh=true;ui.edit=null}save();render();if(ok)revealMain();
+    if(ok){ui.view=cur()&&cur().unit?'theme':'swatches';ui.fresh=true;ui.edit=null;ui.tg={a:null,b:null}}save();render();if(ok)revealMain();
     if(backup&&!ok&&!bad)return;
-    toast(ok?`Imported ${ok} palette${ok>1?'s':''}`+(bad?`, skipped ${bad} unreadable file${bad>1?'s':''}`:''):'Those files are not palettes Palette Shelf can read (.gpl, .txt, .hex, .ase, images, Universal Swatch Slots .json, backups)')});
+    toast(ok?`Imported ${ok} palette${ok>1?'s':''}`+(bad?`, skipped ${bad} unreadable file${bad>1?'s':''}`:''):'Those files are not palettes Palette Shelf can read (.gpl, .txt, .hex, .ase, images, Universal Swatch Slots .json, unit style files .css, backups)')});
 }
+document.addEventListener('input',e=>{const t=e.target;if(t.id!=='tHueA'&&t.id!=='tHueB')return;ui.tg[t.id==='tHueA'?'a':'b']=+t.value;$(t.id+'o').textContent=t.value+'°';updateTheme()});
+document.addEventListener('change',e=>{const t=e.target,p=cur();if(!p||!p.unit)return;
+  if(t.dataset.role){const v=norm(t.value);if(v)setRole(p,t.dataset.role,v);return}
+  if(t.dataset.rolehex){const k=t.dataset.rolehex,v=norm(t.value);if(!v){t.value=p.unit.roles[k];toast('Use a hex code like #203a6d');return}if(v!==p.unit.roles[k])setRole(p,k,v);else t.value=v}});
 document.addEventListener('paste',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;const fs=[...(e.clipboardData?.files||[])].filter(isImage);if(fs.length){e.preventDefault();importFiles(fs)}});
 document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length)importFiles(e.dataTransfer.files)});
