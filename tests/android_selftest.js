@@ -11,8 +11,8 @@
   q('[data-view=analysis]').click();await W(300);R.analysisCanvases=[...document.querySelectorAll('canvas')].filter(c=>c.width>0).length;
   q('[data-view=swatches]').click();q('#exportBtn').click();await W(30);q('[data-step="exp.kind"] [data-v=image]').click();await W(80);
   const f=exportFiles(cur())[0];R.png=(await pngBytes(f)).length;q('#expClose').click();
-  q('#openRandom').click();await W(200);R.random=lastRand.length;
-  // Back button path: closeTop() closes the random view, then reports nothing left to close
+  q('#newPal').click();q('[data-fo="p:general"]').click();q('[data-fo="y:ocean"]').click();await W(200);R.random=flMake().cols.length;
+  // Back button path: closeTop() closes the New palette view and keeps the palette, then reports nothing left to close
   R.back=[closeTop(null),ui.view,closeTop(null)];
   // Collection view (2.3.0): opens, and Back closes it
   if(q('#openColl')){q('#openColl').click();await W(200);R.collection=[ui.view,closeTop(null),ui.view]}

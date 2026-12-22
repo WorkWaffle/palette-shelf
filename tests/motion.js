@@ -11,19 +11,17 @@ app.whenReady().then(async()=>{const w=new BrowserWindow({width:1300,height:1200
  // 2 press
  await js("document.getElementById('addPal')&&0");
  console.log('P chip',await js("(()=>{const b=document.querySelector('.sw .chip');b.classList.add('x');return getComputedStyle(b).transitionDuration})()"));
- // 3 details
- await js("document.querySelector('details summary').click()");await wait(60);const mid=await js("getComputedStyle(document.querySelector('details'),'::details-content').opacity");await wait(300);const end=await js("getComputedStyle(document.querySelector('details'),'::details-content').opacity");console.log('D opacity mid/end',mid,end);
  // 6 export + 5 confirm + save entrance
  await js("document.getElementById('exportBtn').click()");await wait(40);console.log('E enter',await js("(()=>{const e=document.querySelector('.exp');return e.className+' '+getComputedStyle(e).animationName+' '+ui.expEnter})()"));
  await js("document.querySelector('[data-fmt]')&&0");
  await js("document.getElementById('exportBtn').click()");
  await js("document.getElementById('rename').click()");await wait(40);console.log('C confirm',await js("getComputedStyle(document.querySelector('#confirm>*')).animationName"));
  await js("document.getElementById('noRen')&&document.getElementById('noRen').click()");
- await js("document.getElementById('openRandom').click()");await js("document.getElementById('rSave').click()");await wait(40);
+ await js("document.getElementById('dupPal').click()");await wait(40);
  console.log('S fresh',await js("JSON.stringify({n:document.querySelectorAll('.sw.enter').length,anim:getComputedStyle(document.querySelector('.sw.enter')).animationName,delay:getComputedStyle(document.querySelectorAll('.sw.enter')[3]).animationDelay,flag:ui.fresh})"));
  await wait(400);await js("renderMain()");console.log('S rerender no replay',await js("document.querySelectorAll('.sw.enter').length"));
  // 4 landed
- await js("document.getElementById('openUss').click()");await js("document.getElementById('ussGo').click()");await wait(200);
+ await js("document.getElementById('newPal').click();document.querySelector('[data-fo=\"p:uss\"]').click();document.querySelector('[data-fo=\"y:bauhaus\"]').click();document.querySelector('.fact [data-fa=skip]').click();document.querySelector('[data-fa=save]').click();");await wait(200);
  console.log('U landed',await js("(()=>{const b=ussCur(),g=b.groups.find(x=>x.swatches.length>1);const sid=g.swatches[0].id;ussMoveTo(b,sid,g.id,g.swatches.length);ussCommit(b);const t=document.querySelector('.utile.landed');return t?(t.dataset.usw===sid)+' '+getComputedStyle(t).animationName+' flag '+ui.landed:'none'})()"));
  await wait(300);await js("renderMain()");console.log('U rerender',await js("document.querySelectorAll('.utile.landed').length"));
  console.log('ERRS',JSON.stringify(errs));app.quit()});

@@ -7,8 +7,8 @@ app.whenReady().then(async()=>{const w=new BrowserWindow({width:1300,height:1600
  const t=async(name,code,n=5)=>{try{const r=await js(`(()=>{const ts=[];for(let i=0;i<${n};i++){const a=performance.now();${code};document.body.offsetHeight;ts.push(performance.now()-a)}ts.sort((a,b)=>a-b);return ts[Math.floor(ts.length/2)]})()`);console.log("PERF",name,r.toFixed(1)+"ms")}catch(e){console.log("PERF",name,"ERR",e.message.split("\n")[0])}};
  await t('swatches',"ui.view='swatches';renderMain()");
  await t('analysis',"ui.view='analysis';renderMain()");
- await t('random',"ui.view='random';ui.rand.seed++;renderMain()");
- await t('random-cvd-proj',"ui.view='random';ui.rand.cvd=true;ui.rand.proj=true;ui.rand.count=16;ui.rand.seed++;renderMain()",3);
- await js("document.getElementById('openUss').click()");await t('uss-gen-60',"const b=ussCur();b.gen.count='60';b.gen.pairing='neutral';ussGenerate(b,false)",3);
+ await js("document.getElementById('newPal').click();document.querySelector('[data-fo=\"p:general\"]').click();document.querySelector('[data-fo=\"y:ocean\"]').click();");await t('new-rules',"ui.rand.seed++;renderMain()");await t('new-style',"ui.rand.seed++;fl.step=1;renderMain()",3);await js("fl.step=2;fl.part='feel';renderMain()");await t('new-feel',"ui.rand.seed++;renderMain()",3);
+ await t('new-feel-cvd-proj',"ui.rand.cvd=true;ui.rand.proj=true;ui.rand.count=16;ui.rand.seed++;renderMain()",3);
+ await js("document.getElementById('newPal').click();document.querySelector('[data-fo=\"p:uss\"]').click();document.querySelector('[data-fo=\"y:bauhaus\"]').click();document.querySelector('.fact [data-fa=skip]').click();document.querySelector('[data-fa=save]').click();");await t('uss-gen-60',"const b=ussCur();b.gen.count='60';b.gen.pairing='neutral';ussGenerate(b,false)",3);
  await t('uss-analysis',"ui.ussTab='analysis';renderMain()");
  app.quit()});

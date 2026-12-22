@@ -6,21 +6,20 @@
 /* Layout: library rail on the left, open palette as a big swatch board on the right; stacks on phones */
 :root{
   --ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);
-  --bg:#fff4e4;--panel:#ffe6c2;--fg:#140300;--muted:#582c00;--line:#ffca86;--accent:#613400;--danger:#b3261e;
+  --bg:#fff4e4;--panel:#ffe6c2;--fg:#140300;--muted:#582c00;--line:#ffca86;--edge:#a7754f;--accent:#613400;--danger:#b3261e;
   --display:"Space Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--body:"Space Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--mono:"Space Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140300;--panel:#331600;--fg:#ffca86;--muted:#d1883d;--line:#582c00;--accent:#f29e00;--danger:#ff7f5c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#140300;--panel:#331600;--fg:#ffca86;--muted:#d1883d;--line:#582c00;--accent:#f29e00;--danger:#ff7f5c;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140300;--panel:#331600;--fg:#ffca86;--muted:#d1883d;--line:#582c00;--edge:#9f5b00;--accent:#f29e00;--danger:#ff7f5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#140300;--panel:#331600;--fg:#ffca86;--muted:#d1883d;--line:#582c00;--edge:#9f5b00;--accent:#f29e00;--danger:#ff7f5c;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px}
-.wrap{display:grid;grid-template-columns:280px 1fr;gap:24px;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1300px;margin:0 auto}
-@media (max-width:760px){.wrap{grid-template-columns:1fr}}
+.wrap{display:grid;grid-template-columns:288px minmax(0,1fr);gap:24px;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1300px;margin:0 auto}
 h1{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
 h2{font-family:var(--display);font-weight:700;font-size:30px;margin:0;text-wrap:balance;letter-spacing:-.01em}
 h3{font-family:var(--display);font-weight:500;font-size:18px;margin:0}
 .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
 input,select,button{font:inherit;color:var(--fg)}
-input,select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 9px;min-width:0}
-button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 11px;cursor:pointer;transition:transform 160ms var(--ease-out)}
+input,select{background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:7px 9px;min-width:0}
+button{background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:7px 11px;cursor:pointer;transition:transform 160ms var(--ease-out)}
 @media (hover:hover) and (pointer:fine){button:hover{border-color:var(--accent)}}
 button:not(:disabled):active{transform:scale(.97)}
 .sw .chip:not(:disabled):active{transform:scale(.98)}
@@ -45,9 +44,9 @@ button.danger{color:var(--danger)}
 .sw .info{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:1px;min-width:0;padding:6px 8px;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
 .sw .x{position:absolute;top:4px;right:4px;padding:0 6px;font-size:13px;background:var(--panel);opacity:0}
 .sw:hover .x,.sw:focus-within .x{opacity:1}
-.label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .empty{color:var(--muted);font-size:14px}
-textarea{width:100%;min-height:120px;font-family:var(--mono);font-size:12px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
+textarea{width:100%;min-height:120px;font-family:var(--mono);font-size:12px;background:var(--panel);color:var(--fg);border:1px solid var(--edge);border-radius:6px;padding:8px;box-sizing:border-box}
 .toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,100%);opacity:0;visibility:hidden;pointer-events:none;background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:14px;transition:transform 150ms var(--ease-out),opacity 150ms var(--ease-out),visibility 0s 150ms}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform 200ms var(--ease-out),opacity 200ms var(--ease-out),visibility 0s}
 .note{font-size:12px;color:var(--muted)}
@@ -55,7 +54,7 @@ textarea{width:100%;min-height:120px;font-family:var(--mono);font-size:12px;back
 .tab{border:0;border-radius:6px 6px 0 0;background:none;color:var(--muted);font-weight:600;padding:8px 14px;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tab.on{color:var(--fg);border-bottom-color:var(--accent)}
 .scroll{overflow-x:auto;max-width:100%}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .stats div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .stats b{font-family:var(--display);font-size:24px;font-variant-numeric:tabular-nums}
 .stats span{font-size:12px;color:var(--muted)}
@@ -92,15 +91,6 @@ figcaption{font-size:12px;color:var(--muted)}
 .bar i{display:block;height:100%;background:var(--muted)}
 .gstrip{display:flex;flex-wrap:wrap;gap:4px}
 .gs{width:44px;height:44px;padding:0;border-radius:4px;border:1px solid var(--line);position:relative;cursor:copy}
-.gsw{position:relative;display:inline-flex}
-.gslock{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;padding:3px;border-radius:50%;display:grid;place-items:center;color:var(--fg);background:var(--panel);opacity:0;transition:opacity 120ms var(--ease-out)}
-.gslock svg{width:12px;height:12px}
-.gsw:hover .gslock,.gslock:focus-visible{opacity:.85}
-.gsw.lk .gslock{opacity:1;background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.gsw.lk .gs{outline:2px solid var(--accent);outline-offset:1px}
-@media (hover:none){.gslock{opacity:.6}}
-@media (prefers-reduced-motion:reduce){.gslock{transition:none}}
-.lockall{padding:2px 8px;font-size:12px;margin-left:6px}
 .gs.lbl{font-size:10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .ccard{border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--bg)}
@@ -112,7 +102,6 @@ figcaption{font-size:12px;color:var(--muted)}
 .ctls{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px 20px}
 .ctl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}
 .ctl input{grid-column:1/-1;padding:0;border:0;background:none;accent-color:var(--accent)}
-.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .sign{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:6px;border:1px solid var(--line)}
 .sign b{font-family:var(--display);font-size:22px;font-weight:700}
 .sign span{font-family:var(--mono);font-size:11px}
@@ -143,16 +132,14 @@ figcaption{font-size:12px;color:var(--muted)}
 .titlein{width:100%;box-sizing:border-box;font-family:var(--display);font-size:26px;font-weight:700;color:var(--fg);background:transparent;border:1px dashed transparent;border-radius:6px;padding:2px 6px;margin:0 0 4px -7px}
 .titlein:hover{border-color:var(--line)}
 .titlein:focus{border-color:var(--accent);border-style:solid;background:var(--panel)}
-.numin{width:80px;justify-self:end;border-color:var(--muted)!important;text-align:right;font-variant-numeric:tabular-nums}
 .warnline{margin:0;padding:8px 10px;border:1px solid var(--danger);border-radius:6px;color:var(--danger);font-size:12px}
-.ussgen label.ctl:has(#rCount){display:none}
 .ughead{gap:8px}
 .handle{cursor:grab;font-size:18px;color:var(--muted);padding:0 4px;user-select:none}
 .gname{font-family:var(--display);font-weight:700;font-size:15px;background:transparent;border:1px dashed transparent;min-width:0;max-width:260px}
 .gname:hover{border-color:var(--line)}.gname:focus{border-style:solid;border-color:var(--accent);background:var(--panel)}
 .ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;min-height:56px;padding:6px;border:2px dashed transparent;border-radius:8px}
 .ugrid.over{border-color:var(--accent)}
-.utile{display:flex;flex-direction:column;gap:4px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:grab;position:relative;min-width:0}
+.utile{display:flex;flex-direction:column;gap:4px;padding:4px;border:1px solid var(--edge);border-radius:8px;background:var(--panel);cursor:grab;position:relative;min-width:0}
 .utile:focus-visible,.utile.on{outline:2px solid var(--accent);outline-offset:1px}
 .utile.dragging{opacity:.4}
 .utile.dropL{box-shadow:-5px 0 0 var(--accent)}.utile.dropR{box-shadow:5px 0 0 var(--accent)}
@@ -164,14 +151,14 @@ figcaption{font-size:12px;color:var(--muted)}
 .ued{display:flex;gap:16px;align-items:flex-start;padding:12px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--panel);flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:4}
 .uedf{display:flex;flex-direction:column;gap:8px;flex:1;min-width:240px}.uedf .ctl{min-width:0}
 .hexin{width:110px;font-family:var(--mono)}
-input[type=color]{width:40px;height:34px;padding:2px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+input[type=color]{width:40px;height:34px;padding:2px;border:1px solid var(--edge);border-radius:6px;background:var(--panel)}
 .upick{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:3px}.upick .uchip{border-radius:3px}
 .utab{border-collapse:collapse;font-size:12px;width:100%;font-variant-numeric:tabular-nums}
 .utab th{text-align:left;font-weight:400;color:var(--muted);padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .utab td{padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .utab tr.flag td{background:color-mix(in srgb,var(--danger) 10%,transparent)}
 .rowchip{width:34px;padding:0;cursor:pointer}.cbs{white-space:nowrap}
-.pill{display:inline-block;font-size:10px;padding:1px 6px;border-radius:9px;border:1px solid var(--line);color:var(--muted)}
+.pill{display:inline-block;font-size:12px;padding:1px 6px;border-radius:9px;border:1px solid var(--line);color:var(--muted)}
 .pill.bad{border-color:var(--danger);color:var(--danger)}
 .urows{display:flex;flex-direction:column}
 .urow{display:grid;grid-template-columns:minmax(160px,200px) 1fr;gap:10px 24px;padding-block:14px;border-top:1px solid var(--line)}
@@ -185,7 +172,7 @@ input[type=color]{width:40px;height:34px;padding:2px;border:1px solid var(--line
 .togw{display:flex;flex-direction:column;gap:6px}.togw .note{margin:0}
 .tog{display:flex;gap:10px;align-items:center;cursor:pointer;font-size:13px;position:relative}
 .tog input{position:absolute;opacity:0;width:1px;height:1px}
-.tog .tk{flex:none;width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;transition:background .15s}
+.tog .tk{flex:none;width:38px;height:22px;border-radius:11px;background:var(--edge);position:relative;transition:background .15s}
 .tog .tk::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1px var(--muted);transition:transform .15s}
 .tog input:checked+.tk{background:var(--accent)}.tog input:checked+.tk::after{transform:translateX(16px);box-shadow:none}
 .tog input:focus-visible+.tk{outline:2px solid var(--accent);outline-offset:2px}
@@ -219,25 +206,21 @@ details[open]::details-content{block-size:auto;opacity:1}
 /* code and backup text keep their shape and scroll instead of wrapping into fragments */
 textarea{tab-size:2;-moz-tab-size:2;white-space:pre;overflow:auto}
 /* tables scroll sideways rather than squeezing their columns */
-.utab{min-width:720px}.utab .tn{min-width:250px}
+.utab{min-width:720px}.utab .tn{min-width:250px}.utab td:not(.tn){white-space:nowrap}
 .simrow{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding-block:6px;border-bottom:1px solid var(--line)}
 .simrow>span{display:flex;align-items:center;gap:6px;min-width:0}
 .simrow>.note{margin:0}
-/* many-stop sliders get slightly smaller labels */
-.steps[style*="--n:7"] .st,.steps[style*="--n:8"] .st,.steps[style*="--n:9"] .st{font-size:10px;letter-spacing:-.04em}
+/* many-stop sliders get slightly tighter labels */
+.steps[style*="--n:7"] .st,.steps[style*="--n:8"] .st,.steps[style*="--n:9"] .st{letter-spacing:-.04em}
 /* row layout follows the width of the main area, not the window */
 #main{container-type:inline-size}
 @container (max-width:620px){.urow{grid-template-columns:1fr}.urowc{grid-template-columns:1fr}}
-@media (max-width:480px){.st{font-size:10.5px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:20px}}
-.relprev{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.relprev .note{margin:0;flex-basis:100%}
-.rdot{width:22px;height:22px;border-radius:50%;border:2px solid var(--panel);outline:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}
+@media (max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:20px}}
 .chues{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
 .chue{display:flex;align-items:center;gap:6px;padding:5px 8px;font-size:12px;text-align:left;border-radius:16px}
 .chue span{width:14px;height:14px;border-radius:50%;flex:none;outline:1px solid var(--line)}
 .chue.on{border-color:var(--accent);background:var(--accent);color:var(--bg);font-weight:600}
 .chue.on span{outline-color:var(--bg)}
-.relchips{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .hwrap{grid-column:1/-1;display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:18px 24px;align-items:center}
 .hwheel{position:relative;width:100%;aspect-ratio:1;touch-action:none}
 .hwheel>*{position:absolute;inset:0;width:100%;height:100%}
@@ -253,8 +236,7 @@ textarea{tab-size:2;-moz-tab-size:2;white-space:pre;overflow:auto}
 .hwread{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}.hwread .label{grid-column:1/-1}
 .hwread output{font-variant-numeric:tabular-nums}.hwbig{font-size:26px;font-weight:700;line-height:1.1}
 .hwread button{grid-column:1/-1;justify-self:start;margin-top:4px}
-@container (max-width:620px){.hwrap{grid-template-columns:1fr}.hwheel{max-width:300px;justify-self:center}.relchips{grid-template-columns:1fr 1fr}.relchips .chue{font-size:11px;padding:5px 6px;border-radius:12px}}
-.peek{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:4px;border-bottom:1px solid var(--line)}.peek .note{margin:0}.relchips .chue{justify-content:center;text-align:center}
+@container (max-width:620px){.hwrap{grid-template-columns:1fr}.hwheel{max-width:300px;justify-self:center}}
 .acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .acard{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 .acard b{font-size:13px;min-width:0}.acard .strip{height:22px}
@@ -276,18 +258,17 @@ textarea{tab-size:2;-moz-tab-size:2;white-space:pre;overflow:auto}
 select:disabled,input:disabled{opacity:.5}
 .stepctl output{font-size:12px;color:var(--fg)}
 .stepctl.off .label{opacity:.5}
-.steps{grid-column:1/-1;display:flex;position:relative;padding-top:16px}
-.steps::before{content:"";position:absolute;top:8px;left:calc(50% / var(--n));right:calc(50% / var(--n));height:2px;background:var(--line);border-radius:1px}
-.st{flex:1;min-width:0;background:none;border:0;border-radius:4px;padding:4px 1px 2px;font-size:11px;letter-spacing:-.02em;overflow-wrap:normal;hyphens:manual;line-height:1.2;color:var(--muted);position:relative;text-align:center;cursor:pointer}
-.st::before{content:"";position:absolute;top:-13px;left:50%;width:10px;height:10px;margin-left:-7px;border-radius:50%;background:var(--dot,var(--panel));border:2px solid var(--line);box-sizing:content-box}
+.steps{grid-column:1/-1;display:flex;position:relative}
+.steps::before{content:"";position:absolute;top:8px;left:calc(50% / var(--n));right:calc(50% / var(--n));height:2px;background:var(--edge);border-radius:1px}
+.st{flex:1;min-width:0;background:none;border:0;border-radius:4px;padding:21px 1px 4px;min-height:40px;font-size:12px;letter-spacing:-.02em;overflow-wrap:normal;hyphens:manual;line-height:1.2;color:var(--muted);position:relative;text-align:center;cursor:pointer}
+.st::before{content:"";position:absolute;top:3px;left:50%;width:10px;height:10px;margin-left:-7px;border-radius:50%;background:var(--dot,var(--panel));border:2px solid var(--edge);box-sizing:content-box}
 .st:hover:not(.dis)::before{border-color:var(--accent)}
 .st.on{color:var(--fg);font-weight:600}
-.st.on::before{background:var(--dot,var(--accent));border-color:var(--accent);width:14px;height:14px;margin-left:-9px;top:-15px}
+.st.on::before{background:var(--dot,var(--accent));border-color:var(--accent);width:14px;height:14px;margin-left:-9px;top:1px}
 .st.implied::before{border-color:var(--accent);border-style:dashed}
 .st.dis{opacity:.35;cursor:not-allowed}
 .st.dis span{text-decoration:line-through}
 .steps.dots .st span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.steps.dots .st{height:8px}
 .steps.dots .st::before{border-color:var(--panel);outline:1px solid var(--line)}
 .steps.dots .st.on::before{border-color:var(--panel);outline:2px solid var(--fg)}
 .ctl.off .label{opacity:.5}
@@ -319,37 +300,144 @@ select:disabled,input:disabled{opacity:.5}
 .pairbtn{background:transparent;border:0;padding:0;display:flex;align-items:center;gap:6px;text-align:left;text-decoration:underline dotted;text-underline-offset:3px}
 /* analysis jump list and export preview */
 .jump{display:flex;flex-wrap:wrap;gap:6px}
-.jump a{font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none}
+.jump a{font-size:12px;padding:4px 8px;border:1px solid var(--edge);border-radius:999px;color:var(--fg);text-decoration:none}
 .jump a:hover,.jump a:focus-visible{border-color:var(--accent)}
 .exp .pngprev{max-width:100%;max-height:320px;align-self:flex-start;border:1px solid var(--line);border-radius:4px;image-rendering:pixelated;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/12px 12px}
 .kbd{font-family:var(--mono);font-size:11px;padding:0 4px;border:1px solid var(--line);border-radius:3px}
 @media (prefers-reduced-motion:reduce){.sw.landed,.group.landed{animation:fade 120ms linear backwards}}
+input[type=range]{height:24px}.tog{min-height:24px}.stepctl{align-content:start}
+@media (hover:none),(max-width:760px){.st{min-height:44px}input[type=range]{height:44px}.tog{min-height:44px}}
+/* ---- Side bar: 288 px, folds to a 60 px column of icons and colour tiles; on phones an icon row and a tile row ---- */
+.ic{width:22px;height:22px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+#side{background:var(--bg);z-index:8;box-sizing:border-box}
+.sbhead{display:flex;gap:8px;align-items:center}.sbhead h1{font-size:22px;margin:0;white-space:nowrap}
+#sbFold{justify-content:center;padding:0;border-color:transparent;color:var(--fg)}
+#sbFold,.sbnav>*,.sbfoot button{min-width:44px;min-height:44px;display:flex;align-items:center;gap:10px;box-sizing:border-box}
+.sbnav{display:flex;flex-direction:column;gap:6px}.sbnav>*{padding:7px 10px;text-align:left}
+.ibl{border:1px solid var(--edge);border-radius:6px;background:var(--panel);cursor:pointer}.ibl input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.ibl:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.sbnav .on:not(.primary){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sbpanel,.psec{display:flex;flex-direction:column;gap:8px}.sbpanel{gap:18px}.psec h3{font-size:15px;font-weight:700}.psec .empty{margin:0;font-size:13px}
+.fslot{display:flex;flex-direction:column;gap:6px}.fslot>*{min-height:40px;box-sizing:border-box}.psec .note{margin:0}
+.item .name{overflow-wrap:anywhere}
+.sbopen .sbtab{display:none}.sbopen .sbnav{display:grid;grid-template-columns:1fr 1fr;font-size:13px}.sbopen .sbnav>*{gap:6px;padding:5px;justify-content:center}.sbopen .sbnav>.primary{grid-column:1/3;font-size:14px}
+.sbfoot{border-top:1px solid var(--line);padding-top:8px;display:flex;flex:none}.sbfoot button{flex:1;background:none;border-color:transparent}
+.sbfold{grid-template-columns:60px minmax(0,1fr)}
+.sbfold .sbhead h1,.sbfold .lb,.sbfold .psec:not(.tiles),.sbfold .psec h3,.sbfold .psec .empty{display:none}
+.sbfold #side{align-items:center;padding-inline:4px}.sbfold .sbnav>*{justify-content:center;padding:0}
+.sbfold .sbpanel{border-top:1px solid var(--line);padding-top:10px;gap:10px}.sbfold .psec+.tiles{border-top:1px solid var(--line);padding-top:10px}.sbfold .psec:not(.tiles)+.tiles{border-top:0;padding-top:0}
+.sbfold .item{width:44px;height:44px;padding:4px;box-sizing:border-box;flex:none}.sbfold .item .name,.sbfold .item .meta{display:none}.sbfold .item .strip{height:100%;width:100%}
+.sbfold .set .strip{display:grid;grid-template-columns:1fr 1fr}.sbfold .set .strip span:nth-child(n+5){display:none}
+@media (min-width:761px){
+  #side{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;margin-block:-20px;padding:20px 4px 8px;overflow:hidden auto;scrollbar-width:thin}
+  .sbpanel{flex:1 1 0;min-height:140px;overflow:auto;scrollbar-width:thin;padding:0 2px 4px}
+  .sbfold .sbpanel{padding:10px 2px 4px;scrollbar-width:none}.sbfold .sbfoot button{justify-content:center;padding:0}}
+@media (max-width:760px){
+  .wrap,.wrap.sbfold{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:10px}
+  .sbopen #side{padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .sbfold #side{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 4px;align-items:center;padding:0}.sbfold #saveWarn,.sbfold .sbpanel{grid-column:1/3}
+  .sbfold .sbnav{flex-flow:row wrap;justify-content:space-between;gap:4px;min-width:0}.sbfold .sbnav>*{flex:1 1 44px;max-width:64px}
+  .sbfold .sbpanel{flex-direction:row;overflow-x:auto;padding:8px 0 6px;border-bottom:1px solid var(--line);scrollbar-width:none}.sbfold .list{flex-direction:row}.sbfold .psec+.tiles+.tiles{border-top:0;border-left:1px solid var(--line);padding:0 0 0 10px}
+  .sbfold .sbfoot{display:none}}
+#sbTip{position:fixed;left:0;top:0;z-index:60;background:var(--fg);color:var(--bg);padding:5px 9px;border-radius:4px;font-size:13px;pointer-events:none;visibility:hidden;max-width:220px}#sbTip.show{visibility:visible}
+/* ---- Theme menu ---- */
+#thPop{position:fixed;z-index:50;width:264px;max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box;background:var(--bg);border:1px solid var(--accent);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 24px rgb(0 0 0/.25)}#thPop[hidden]{display:none}
+#thPop h3{font-size:14px;font-weight:700}#thPop button{min-height:44px}#thPop .on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.thm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}.thm button{padding:6px 2px}.ths{display:flex;flex-direction:column;gap:6px}.ths button{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;text-align:left}.ths .strip{height:22px;border:1px solid var(--muted)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:200ms}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation-duration:120ms}}
+/* ---- New palette workflow: purpose, style, tweaks, result ---- */
+.flow{display:flex;flex-direction:column;gap:20px;min-width:0}
+.fhead{display:flex;gap:8px 20px;align-items:center;justify-content:space-between}.fhead button,.fleft button,.ptabs button{min-height:44px}
+.fsec{display:flex;flex-direction:column;gap:12px;min-width:0}.fsec h3{font-weight:700}.fsec>p.note{margin:0;max-width:62ch}.frow,.fsec{scroll-margin-top:160px}
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:14px}.fcards.big{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}.fcards.vs{grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr))}
+.fcard{display:flex;flex-direction:column;gap:9px;text-align:left;padding:12px;min-height:76px;border-radius:8px;scroll-margin:240px 0 60px}.fcard b{font-weight:700}.fcard .note{line-height:1.45}.fcard .strip{height:26px}
+.fcard.on,.ptabs .on,.tlist .on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.fcard.pv,.hist .pv{outline:2px dashed var(--accent);outline-offset:3px}.fcard .tick{float:right;font-weight:400;font-size:12px;color:var(--muted)}
+.strip.prs{gap:3px;background:none;border-radius:0}.strip.prs>span{border-radius:4px}
+/* the pinned palette, its main button and its checks: one height, so options never move under the pointer */
+.ftop{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding:10px 0 12px}
+.fpv{position:relative;display:flex;flex-direction:column;gap:8px}.fpv .strip.pal{height:52px;border-radius:6px}
+.fpv .cap{height:44px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;padding-right:330px;box-sizing:border-box}.fpv .cap span{color:var(--muted)}.fpv .cap>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.strip.pal.empty{border:2px dashed var(--edge);background:none;box-sizing:border-box}
+.fact{position:absolute;right:0;top:10px;height:44px;display:flex;gap:8px;z-index:2}.fact button{min-height:44px;padding-inline:16px}.fact .narrow{display:none}
+.shuf{display:flex;align-items:center;gap:8px;justify-content:center}.shuf .ic{width:20px;height:20px}
+.lcheck{margin-top:8px;height:20px;line-height:20px;font-size:13px;position:relative}.lcheck p{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lcheck summary{cursor:pointer}
+.lcheck ul{margin:4px 0 0;position:absolute;left:0;right:0;top:100%;background:var(--bg);border:1px solid var(--edge);border-radius:6px;padding:10px 14px 10px 30px}
+.fleft{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;border:1px solid var(--edge);border-radius:8px;padding:12px 16px}.fleft>span:first-child{flex:1 1 220px;display:flex;flex-direction:column;gap:8px;min-width:0}.fleft .strip{height:20px}
+.frow{border:1px solid var(--edge);border-radius:8px;background:var(--bg)}
+.frow>button{width:100%;display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:14px 16px;border-color:transparent;border-radius:8px}.frow.on>button{border-radius:8px 8px 0 0}.frow>button span{color:var(--muted);overflow:hidden;text-overflow:ellipsis}.frow>button:disabled{opacity:.55;cursor:default}
+.frow .in{padding:18px 16px 20px;display:flex;flex-direction:column;gap:22px}
+.fjump{display:flex;flex-wrap:wrap;gap:8px}.fjump button{min-height:36px;font-size:13px}.ptabs{display:flex;flex-wrap:wrap;gap:8px}.ptabs button{padding-inline:16px}.ptabs .on{font-weight:700}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 36px;align-items:start}.ctls2{display:flex;flex-direction:column;gap:24px;min-width:0}.fside{display:flex;flex-direction:column;gap:14px;min-width:0;position:sticky;top:180px}
+.huec{display:grid;grid-template-columns:1fr auto;gap:6px;position:relative}.huec output{font-size:13px}.huec input{grid-column:1/-1;width:100%;margin:0;padding:0;border:0;box-sizing:border-box;background:none;accent-color:var(--accent)}
+.hbar{grid-column:1/-1;display:flex;height:14px;border-radius:4px;overflow:hidden;margin-inline:9px}.hbar i{flex:1}.huec .mark{position:absolute;bottom:-9px;width:2px;height:8px;background:var(--fg)}
+.fother{max-width:460px;padding:16px;border:1px solid var(--line);border-radius:8px}
+.hist{display:flex;flex-direction:column;gap:6px}.hist button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center;text-align:left;font-size:13px;padding:7px 10px}.hist .strip{height:18px}
+.lfam{display:flex;flex-direction:column;gap:6px;height:290px;overflow:hidden}.lfam:has(.prs){height:auto}.famrow{flex:1 1 0;min-height:0;max-height:52px;display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:stretch;font-size:12px;color:var(--muted)}.famrow>span:first-child{align-self:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.famrow .strip{height:auto;min-height:22px;border-radius:5px}
+/* a small slide in the 16 roles */
+.slide{aspect-ratio:16/9;box-sizing:border-box;border-radius:6px;display:grid;grid-template-rows:auto 1fr auto;gap:4%;padding:4.5%;border:6px solid;font-size:15px;line-height:1.3;overflow:hidden}.slide h5{margin:0;font-size:1.55em;line-height:1.1}
+.slide .sl2{display:grid;grid-template-columns:1.35fr 1fr;gap:5%;min-height:0}.slide .slt{display:grid;gap:6%}.slide .ans{align-self:end;justify-self:start;padding:5px 9px;border-radius:4px}.slide .bl{display:grid;grid-template-columns:1fr 1fr;gap:5px}.slide .bl i{border-radius:3px}.slide .slf{display:flex;gap:10px;align-items:center}.slide .slf i{flex:1;height:2px}
+/* copies of a colour strip while it moves */
+.mghost{pointer-events:none;z-index:70;overflow:hidden;border-radius:6px}.mghost.strip{display:flex}#fpv .mghost{z-index:1}
+/* Fine-tune: a list of topics, one open at a time */
+.ft{gap:22px 28px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))!important}.ft .full{grid-column:1/-1}.ft .self{justify-self:start;align-self:start}.ft .hwside>.note,.ft .hwside .togw .note{display:none}.ft .huec{grid-column:1/-1;max-width:520px}
+.rels{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.rel{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;font-size:12px;line-height:1.2;min-height:74px}.rel svg{width:30px;height:30px;flex:none}.rel.on{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.keeps{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}.keepb{height:46px;padding:0;border-radius:6px;border-color:transparent;display:grid;place-items:center}.keepb svg{width:16px;height:16px}.keepb.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.ftune{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px 28px;align-items:start}.ftune .fside{grid-column:2;position:static}.ftune .lfam{height:auto}.ftune .famrow{flex:none;height:34px}
+.tlist{display:flex;flex-direction:column;gap:6px;grid-row:1/3}.tlist button{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;min-height:52px}.tlist span{font-size:12px;color:var(--muted)}.tpanel{display:flex;flex-direction:column;gap:18px;min-width:0}.tback,.tnext{display:none}
+/* Result */
+.fnamew{position:relative;display:block;max-width:560px}.fname{width:100%;box-sizing:border-box;font-size:20px;font-weight:700;padding:8px 48px 8px 12px}.fnamew .ic{position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;pointer-events:none}
+.froles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px 24px}.froles>div{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center}.froles i{height:44px;border-radius:6px;border:1px solid var(--line)}
+.utiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}.ut{display:flex;flex-direction:column;gap:5px;font-size:12px;line-height:1.35;color:var(--muted);min-width:0;overflow-wrap:anywhere}.ut i{height:56px;border-radius:6px;border:1px solid var(--line)}
+@media (hover:none),(max-width:760px){.fjump button,.hist button,.chue,.flow .row button{min-height:44px}}
+@media (max-width:760px){
+  .flow{gap:16px}.ftop{padding:8px 0 10px}.fpv .strip.pal{height:44px}.fpv .cap{padding-right:172px}
+  .fact{top:8px}.fact .wide{display:none}.fact .narrow{display:inline}.fact button{padding-inline:14px}.fact .shuf{width:44px;padding:0}.fact .primary{min-width:84px}
+  .lcheck{height:34px;line-height:17px;font-size:12px}.lcheck p,.lcheck summary{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .frow>button{grid-template-columns:78px minmax(0,1fr) auto}.frow>button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.split{grid-template-columns:minmax(0,1fr);gap:22px}.fside{position:static}.slide{font-size:12px}.lfam{height:220px}
+  .ptabs button{flex:1;padding-inline:6px;font-size:13px}
+  .ftune{grid-template-columns:minmax(0,1fr)}.ftune .fside{display:none}.tlist{grid-row:auto}.tlist button{flex-direction:row;justify-content:space-between;align-items:center;gap:12px}.tlist span{text-align:right}
+  .ftune.open .tlist{display:none}.tback,.tnext{display:flex}.tback button,.tnext button{min-height:44px}.tback button::before{content:"\2039";margin-right:8px}.tnext button{flex:1}
+  .rels{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rel{padding:6px 2px;min-height:68px}.rel svg{width:24px;height:24px}
+  .ft .hwrap{grid-template-columns:minmax(0,1fr);justify-items:center}.ft .hwheel{max-width:230px}.ft .hwside{width:100%}
+  /* the message after Save carries the colours and leaves by the edge it came from */
+  .toast{transition:transform 250ms var(--ease-out),opacity 250ms var(--ease-out),visibility 0s 250ms}.toast.show{transition:transform 250ms var(--ease-out),opacity 250ms var(--ease-out),visibility 0s}
+  .toast.sv{display:flex;flex-direction:column;gap:8px;width:min(320px,calc(100vw - 32px));box-sizing:border-box;padding:12px 14px}.toast.sv .strip{height:28px}}
+.toast.act span{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.toast,.toast.show{transition-duration:120ms}}
 </style>
 
-<div class="wrap">
-  <aside class="rail">
-    <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><h1>Palette Shelf</h1><p class="sub">Your colours, sorted and kept.</p></div><button id="themeBtn" class="ghost" aria-label="Switch between light and dark mode" title="Switch between light and dark mode"></button></div>
-    <div class="row"><button class="primary" id="addPal" title="New palette (N)" style="flex:1;line-height:1.25">Add<br>palette</button><button id="openRandom" title="Random palette (R)" style="flex:1;line-height:1.25">Random<br>palette</button></div>
-    <div class="row"><button id="openUss" style="flex:1;line-height:1.25">Satisfactory<br>swatches</button><button id="openColl" title="Palette collection (C)" style="flex:1;line-height:1.25">Palette<br>collection</button></div>
-    <div class="row"><button id="addUnit" title="Open the random generator set to make a unit theme for slides and booklets" style="flex:1">New unit theme</button></div>
+<svg class="sprite" aria-hidden="true"><symbol id="i-fold" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol><symbol id="i-coll" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol><symbol id="i-imp" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 16v4h16v-4"/></symbol><symbol id="i-backup" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></symbol><symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h4l9 10h5M3 17h4l2.5-2.8M13.5 9.8L16 7h5M18.5 4L21 7l-2.5 3M18.5 14l2.5 3-2.5 3"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3"/></symbol></svg>
+<div class="wrap sbopen">
+  <aside class="rail" id="side" aria-label="Shelf">
     <div id="saveWarn" class="savewarn" role="alert" hidden><span>Couldn’t save to this browser’s storage, so your latest changes will be lost when you close or reload. Save a backup file now.</span><button id="expFile2">Save backup file</button></div>
-    <label class="filebtn"><input type="file" id="gpl" accept=".gpl,.txt,.hex,.json,.ase,.css,.part,.png,.gif,.jpg,.jpeg,.webp,.bmp,text/plain,application/json,image/*" multiple>Import palette files…</label>
-    <p class="note" style="margin:0">Opens GIMP .gpl, Paint.NET .txt, .hex, Adobe .ase and PNG palettes, Satisfactory .json files and backups. Other images and screenshots give their 16 main colours. You can also drop or paste files anywhere.</p>
-    <div class="row"><input id="search" placeholder="Search name or hex" title="Search (/) · a full hex also finds palettes with a close colour" style="flex:1"></div>
-    <div class="row"><span class="label">Sort</span><select id="sortPal" style="flex:1"><option value="recent">Recently edited</option><option value="name">Name A–Z</option><option value="count">Most colours</option><option value="fewest">Fewest colours</option></select></div>
-    <div class="list" id="list"></div>
-    <details><summary class="note">Back up or restore</summary>
-      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
-        <textarea id="io" placeholder="Paste a backup here, or press Copy backup"></textarea>
-        <div class="row"><button id="expFile">Save backup file</button><label class="filebtn" style="flex:1"><input type="file" id="impFile" accept=".json,application/json">Open backup file…</label></div>
-        <div class="row"><button id="exp">Copy backup</button><button id="imp">Restore from text</button></div>
-        <div id="restAsk"></div>
-        <p class="note">Palettes save in this browser only. Save a backup file to keep them safe or move them to another device.</p>
+    <div class="sbhead"><button id="sbFold" class="ghost"><svg class="ic" aria-hidden="true"><use href="#i-fold"/></svg></button><h1>Palette Shelf</h1></div>
+    <nav class="sbnav" aria-label="Shelf actions">
+      <button class="primary" id="newPal" aria-label="New palette" title="New palette (N)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lb">New palette</span></button>
+      <button class="sbtab" data-sbtab="find" aria-label="Search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="lb">Search</span></button>
+      <button id="openColl" aria-label="Collection"><svg class="ic" aria-hidden="true"><use href="#i-coll"/></svg><span class="lb">Collection</span></button>
+      <label class="ibl" title="Opens GIMP .gpl, Paint.NET .txt, .hex, Adobe .ase and PNG palettes, Satisfactory .json files and backups. Other images and screenshots give their 16 main colours. You can also drop or paste files anywhere."><input type="file" id="gpl" aria-label="Import palette files" accept=".gpl,.txt,.hex,.json,.ase,.css,.part,.png,.gif,.jpg,.jpeg,.webp,.bmp,text/plain,application/json,image/*" multiple><svg class="ic" aria-hidden="true"><use href="#i-imp"/></svg><span class="lb">Import</span></label>
+      <button class="sbtab" data-sbtab="backup" aria-label="Backup"><svg class="ic" aria-hidden="true"><use href="#i-backup"/></svg><span class="lb">Backup</span></button>
+    </nav>
+    <div class="sbpanel" id="sbPanel">
+      <div class="psec" id="secFind"><div class="fslot"><input id="search" placeholder="Search name or hex" aria-label="Search name or hex" title="Search (/) · a full hex also finds palettes with a close colour"><select id="sortPal" aria-label="Sort"><option value="recent">Recently edited</option><option value="name">Name A–Z</option><option value="count">Most colours</option><option value="fewest">Fewest colours</option></select></div></div>
+      <div class="psec tiles"><h3>Palettes</h3><div class="list" id="list"></div></div>
+      <div class="psec tiles"><h3>Swatch sets</h3><div class="list" id="setList"></div></div>
+      <div class="psec" id="secBackup"><h3>Back up or restore</h3>
+    <textarea id="io" placeholder="Paste a backup here, or press Copy backup"></textarea>
+      <div class="row"><button id="expFile">Save backup file</button><label class="filebtn" style="flex:1"><input type="file" id="impFile" accept=".json,application/json">Open backup file…</label></div>
+      <div class="row"><button id="exp">Copy backup</button><button id="imp">Restore from text</button></div>
+      <div id="restAsk"></div>
+      <p class="note">Palettes save in this browser only. Save a backup file to keep them safe or move them to another device.</p>
       </div>
-    </details>
+    </div>
+    <div class="sbfoot"><button id="themeBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Theme"><svg class="ic" aria-hidden="true"><use href="#i-theme"/></svg><span class="lb">Theme</span></button></div>
   </aside>
   <main class="main" id="main"></main>
 </div>
+<div id="thPop" role="dialog" aria-label="Theme" hidden></div>
+<div id="sbTip" role="presentation"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -388,7 +476,7 @@ const save=()=>{let ok=true;state.palettes.forEach(migratePal);state.schema=SCHE
 // One-step undo: a copy of the saved state taken just before a destructive change
 const undo={snap:null};
 function snapshot(){undo.snap=JSON.stringify(state)}
-function doUndo(){if(!undo.snap)return false;state=JSON.parse(undo.snap);undo.snap=null;ui.sel.clear();ui.edit=null;ui.ussSel=null;if(ui.view==='uss'&&!(state.uss||[]).length)ui.view='swatches';save();render();toast('Undone');return true}
+function doUndo(){if(toast.undo&&$('toast').classList.contains('act')){toast.undo();return true}if(!undo.snap)return false;state=JSON.parse(undo.snap);undo.snap=null;ui.sel.clear();ui.edit=null;ui.ussSel=null;if(ui.view==='uss'&&!(state.uss||[]).length)ui.view='swatches';save();render();toast('Undone');return true}
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function norm(h){h=h.trim().replace(/^#/,'').toLowerCase();if(/^[0-9a-f]{3}$/.test(h))h=h.split('').map(c=>c+c).join('');return /^[0-9a-f]{6}$/.test(h)?'#'+h:null}
@@ -396,7 +484,8 @@ function hsl(h){const r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16
 const textOn=h=>hsl(h).l>.55?'#111':'#fff';
 const all=p=>p.groups.flatMap(g=>g.colors);
 const cur=()=>state.palettes.find(p=>p.id===state.open);
-function toast(t,{undoable=false}={}){const el=$('toast');
+// undoable shows the Undo button; undo is what it runs, in place of the saved copy
+function toast(t,{undoable=false,undo=null}={}){const el=$('toast');toast.undo=undo;el.classList.remove('sv');
   if(undoable){el.innerHTML=`<span>${esc(t)}</span><button id="undoBtn" title="Undo (Ctrl+Z)">Undo</button>`;el.classList.add('act')}else{el.textContent=t;el.classList.remove('act')}
   el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show','act'),undoable?6000:1400)}
 function copy(t){navigator.clipboard.writeText(t).then(()=>toast('Copied '+t),()=>toast(t))}
@@ -413,15 +502,52 @@ function renderList(){
     <span class="name">${esc(p.name)}</span>
     <span class="strip">${all(p).map(c=>`<span style="background:${c}"></span>`).join('')||'<span style="background:var(--line)"></span>'}</span>
     <span class="meta">${all(p).length} colours · ${p.groups.length} sub-palette${p.groups.length===1?'':'s'}</span></button>`).join(''):'<p class="empty">No palettes match.</p>';
+  const ss=(state.uss||[]).filter(b=>!q||b.name.toLowerCase().includes(q)||ussAll(b).some(s=>s.p.includes(q)||s.s.includes(q)));
+  $('setList').innerHTML=ss.length?ss.map(b=>{const a=ussAll(b);return `<button class="item set" data-set="${b.id}">
+    <span class="name">${esc(b.name)}</span>
+    <span class="strip">${a.slice(0,14).map(s=>`<span style="background:linear-gradient(135deg,${s.p} 0 50%,${s.s} 50%)"></span>`).join('')||'<span style="background:var(--line)"></span>'}</span>
+    <span class="meta">${a.length} swatches · ${b.groups.length} group${b.groups.length===1?'':'s'}</span></button>`}).join(''):`<p class="empty">${q?'No swatch sets match.':'No swatch sets yet. Make one with New palette.'}</p>`;
+  markSide();
 }
+/* ---------- Side bar ----------
+   Open: names, search, sort and backup. Folded: icons and one colour tile for each palette and swatch set. */
+const side={open:true,touch:false,named:null};
+const isPhone=()=>matchMedia('(max-width:760px)').matches;
+const icon=k=>`<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+function paintSide(){const w=document.querySelector('.wrap'),f=$('sbFold'),t=side.open?'Fold the side bar':'Open the side bar';
+  w.classList.toggle('sbopen',side.open);w.classList.toggle('sbfold',!side.open);
+  f.setAttribute('aria-label',t);f.dataset.tip=t+' (B)';f.setAttribute('aria-expanded',side.open);f.setAttribute('aria-controls','sbPanel');markSide()}
+// marks the open palette, swatch set or view; a folded tile needs its name as a label
+function markSide(){const v=ui.view;document.querySelectorAll('#side .item').forEach(b=>{const n=b.querySelector('.name').textContent,on=b.dataset.set?v==='uss'&&state.ussOpen===b.dataset.set:!['uss','flow','collection'].includes(v)&&state.open===b.dataset.open;
+    b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.dataset.tip=n;if(side.open)b.removeAttribute('aria-label');else b.setAttribute('aria-label',n)});
+  [['openColl','collection'],['newPal','flow']].forEach(([id,view])=>{const b=$(id);if(b)b.classList.toggle('on',v===view)})}
+function openSide(v){side.open=v;hideTip();paintSide()}
+// Search and Backup in the folded bar open it at their part
+function unfoldTo(sec){const y=scrollY;openSide(true);if(isPhone())$('side').scrollIntoView({block:'start'});else scrollTo(0,y);
+  const s=$(sec);s.scrollIntoView({block:'nearest'});s.querySelector('input,textarea').focus({preventScroll:true})}
+const hideTip=()=>{const t=$('sbTip');if(t)t.classList.remove('show')};
+function showTip(b,text){const t=$('sbTip'),r=b.getBoundingClientRect(),below=isPhone();t.textContent=text;t.classList.add('show');
+  t.style.left=(below?Math.max(8,Math.min(innerWidth-t.offsetWidth-8,r.left)):r.right+8)+'px';t.style.top=(below?r.bottom+6:r.top+r.height/2-t.offsetHeight/2)+'px'}
+// the name beside an icon or tile, when the bar shows no text
+function tipFor(e){const b=e.target.closest&&e.target.closest('#side button,#side label.ibl');if(!b||e.pointerType==='touch')return hideTip();
+  const l=b.querySelector('.lb'),t=b.id==='sbFold'?b.dataset.tip:side.open?'':b.dataset.tip||(l&&l.textContent);if(t)showTip(b,t);else hideTip()}
+document.addEventListener('pointerover',tipFor);
+document.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))tipFor(e);else hideTip()});
+document.addEventListener('scroll',hideTip,true);
+document.addEventListener('pointerdown',e=>{side.touch=e.pointerType==='touch'},true);
+// On touch the first tap on a folded tile shows its name, the second opens it
+function nameFirst(b){if(!side.touch||side.open||side.named===b){side.named=null;return false}side.named=b;showTip(b,b.dataset.tip);return true}
 function sortColors(cs,mode){const c=cs.slice();if(mode==='hue')c.sort((a,b)=>hsl(a).h-hsl(b).h);else if(mode==='light')c.sort((a,b)=>hsl(a).l-hsl(b).l);else if(mode==='sat')c.sort((a,b)=>hsl(b).s-hsl(a).s);return c}
-function renderMain(){
-  if(ui.view==='uss'){$('main').innerHTML=ussHTML();if($('randPanel'))updateRandom();
+// Draws the main area for the open view, then marks the open item in the side bar
+function renderMain(){if(ui.view!=='flow')flLeave();drawMain();markSide()}
+function drawMain(){
+  if(ui.view==='uss'&&!ussCur())ui.view='swatches';
+  if(ui.view==='flow'){fl.on=true;$('main').innerHTML=flowHTML();updateRandom();return}
+  if(ui.view==='uss'){$('main').innerHTML=ussHTML();
     if(ui.landed){const el=document.querySelector(`.utile[data-usw="${ui.landed}"]`);if(el)el.classList.add('landed');ui.landed=null}return}
-  if(ui.view==='random'){$('main').innerHTML=randomHTML();updateRandom();return}
   if(ui.view==='collection'){$('main').innerHTML=collHTML();updateColl();return}
   const p=cur();
-  if(!p){$('main').innerHTML='<p class="empty">Create a palette on the left to start collecting colours.</p>';return}
+  if(!p){$('main').innerHTML='<p class="empty">Use New palette to start collecting colours.</p>';return}
   if(ui.view==='theme'&&!p.unit)ui.view='swatches';
   $('main').innerHTML=`
   <div class="row" style="justify-content:space-between">
@@ -670,7 +796,7 @@ function genHTML(p){const g=ui.gen;
   return `<div class="row"><span class="label">Source</span><select id="scope" aria-label="Source colours"><option value="all">All sub-palettes</option>${p.groups.map(x=>`<option value="${x.id}" ${ui.scope===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
     <span class="label">Method</span><select id="gMode" aria-label="Method">${Object.entries(GEN).map(([k,v])=>`<option value="${k}" ${k===g.mode?'selected':''}>${v[0]}</option>`).join('')}</select></div>
   <p class="note">${GEN[g.mode][1]}</p>
-  <div class="row callout"><span class="note" style="flex:1;min-width:200px">Want looser variations? Use this palette's sub-palettes as a style in the random generator, then add the results back here.</span><button id="genToRand">Open in random generator</button></div>
+  <div class="row callout"><span class="note" style="flex:1;min-width:200px">Want looser variations? Use this palette's sub-palettes as a style in New palette, then add the result back here.</span><button id="genToRand">Open in New palette</button></div>
   ${g.mode==='shades'?(()=>{const cs=[...new Set(genSource(p).flatMap(x=>x.colors))],b=twBase(genSource(p));return `<div class="ctls"><label class="ctl" style="grid-column:1/-1"><span class="label">Start colour</span><span></span><select id="gShBase" style="grid-column:1/-1">${cs.length>1?`<option value="all" ${b==='all'?'selected':''}>Every colour (one scale each, up to 24)</option>`:''}${cs.map(c=>`<option value="${c}" ${c===b?'selected':''}>${c} · ${esc(colorName(c))}</option>`).join('')}</select></label>
     ${steps('gen.shMode','Mode',TWMODE,g.shMode)}</div>`})():''}
   <div class="ctls">${opt('gSteps','Steps between',1,5,g.steps,'',['between'])}${opt('gExt','Colours added each end',1,4,g.ext,'',['extend'])}${opt('gRamp','Ramp length',3,12,g.ramp,'',['ramps'])}${opt('gShift','Hue shift',0,40,g.shift,'°',['ramps','extend'])}${opt('gRot','Rotate hues',0,359,g.rot,'°',['restyle'])}${opt('gChroma','Saturation',0,200,g.chroma,'%',['restyle','ramps'])}</div>
@@ -741,7 +867,6 @@ const SAT={muted:[.02,.06],balanced:[.05,.12],vivid:[.11,.26]},SATMUL={auto:1,mu
 const MOOD={dark:[.08,.6],full:[.12,.96],light:[.55,.97]},MOODSHIFT={auto:0,dark:-.15,full:0,light:.15};
 const MONOHUES=[['auto','Style default'],['140','Green phosphor'],['118','Handheld pea green'],['72','Amber'],['50','Orange plasma'],['200','Cyan'],['255','Blue'],['custom','Custom hue']];
 const NSTR={auto:null,none:0,subtle:.012,tinted:.028,strong:.05};
-const LEG={off:0,'3':3,'4.5':4.5,'7':7},LEGNAME={'3':'AA lg (3:1)','4.5':'AA (4.5:1)','7':'AAA (7:1)'};
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 /* ---------- saved palettes as generator styles ---------- */
 function circHue(list){let x=0,y=0;list.forEach(o=>{const w=Math.max(o.C,.001);x+=w*Math.cos(o.H*Math.PI/180);y+=w*Math.sin(o.H*Math.PI/180)});return(Math.atan2(y,x)*180/Math.PI+360)%360}
@@ -774,9 +899,8 @@ function presetOf(key){
 // Lightness where a hue reaches its strongest in-gamut chroma (the gamut cusp), cached per whole degree
 const cuspL=memo(h=>{h=(Math.round(h)%360+360)%360;let best=.5,bc=-1;for(let L=.3;L<=.95;L+=.01){const c=oklch(safe(L,.5,h)).C;if(c>bc){bc=c;best=L}}return best});
 const REL={mono:[0],analogous:[-30,0,30],accent:[-30,0,30,180],comp:[0,180],near:[0,165],split:[0,150,210],dcomp:[0,60,180,240],compound:[0,30,180,210],triad:[0,120,240],tetrad:[0,90,180,270],penta:[0,72,144,216,288],golden:[0,137.5,275]};
-const RELS=[['auto','Style'],['mono','Mono'],['analogous','Analogous'],['accent','Analogous + accent'],['comp','Complementary'],['near','Near-complementary'],['split','Split complementary'],['dcomp','Double complementary'],['compound','Compound'],['triad','Triadic'],['tetrad','Tetradic (square)'],['penta','Pentadic'],['golden','Golden ratio'],['custom','Custom']],REL_UI=RELS.map(r=>r[0]);
+const RELS=[['auto','Style'],['mono','One hue'],['analogous','Neighbours'],['accent','Neighbours + accent'],['comp','Opposites'],['near','Near opposites'],['split','Split opposites'],['dcomp','Two pairs'],['compound','Compound'],['triad','Three even'],['tetrad','Four even'],['penta','Five even'],['golden','Golden ratio'],['custom','My own']],REL_UI=RELS.map(r=>r[0]);
 const WHEEL12=[['25','Red'],['55','Orange'],['75','Amber'],['100','Yellow'],['125','Lime'],['145','Green'],['175','Teal'],['200','Cyan'],['235','Azure'],['265','Blue'],['295','Violet'],['330','Magenta']];
-const RELNOTE={style:'Uses the style’s own choice of families.',draw:'Each colour is drawn from the style’s weighted hue ranges.',mono:'One family.',analogous:'Three neighbouring families, 30° apart.',comp:'Two opposite families.',split:'A base family and the two either side of its opposite.',triad:'Three families evenly spaced around the wheel.',accent:'Three neighbouring families plus one opposite accent.',near:'Two families slightly off opposite (165°), for softer contrast.',dcomp:'Four families: two complementary pairs forming a rectangle.',compound:'Two neighbouring families and their two opposites.',tetrad:'Four families evenly spaced, 90° apart.',penta:'Five families evenly spaced, 72° apart.',golden:'Three families spaced by the golden angle (137.5°).',custom:'Exactly the families you place on the wheel or pick below.'};
 // The base hue in force: a locked one always, one set by dragging only until the next shuffle
 const baseOf=o=>o.baseHue!=null&&o.baseHue!=='auto'&&(o.baseLock||o.baseSeed===o.seed)?o.baseHue:'auto';
 const satMul=o=>o.sat==='custom'?o.satC/.11:SATMUL[o.sat];
@@ -878,7 +1002,7 @@ function genRandom(o){
   res.fams=fams.map(f=>f.tpl||f.drawn?f.name:hueName(f.h));res.famH=fams.map(f=>f.h);res.baseH=relBase==null?null:(relBase%360+360)%360;res.styleNH=pre.tpl?pre.tpl.neut[0].h:(pre.nh??(fams[0]?.h||0));return res;
 }
 // Legibility: pick the anchor colours (palette extremes or the neutrals), push them apart, then move other colours until they reach the target against them
-const LEGAIM=[['dark','Dark mode'],['balanced','Balanced'],['light','Light mode'],['none','No target']];
+const LEG={off:0,'3':3,'4.5':4.5,'7':7};
 const legAimOf=o=>o.legAim||'balanced';
 const legHuesOf=o=>!o.neutral||!!o.legHues;
 // The two backgrounds: the darkest and lightest neutral, or the darkest and lightest colour of any family
@@ -904,18 +1028,6 @@ function makeLegible(out,t,keep,aim,hues){
     for(let k=0;k<22;k++){const m=(lo+hi)/2,ok=ratio(safe(m,o.C,o.H),ref)>=t;if(up)ok?hi=m:lo=m;else ok?lo=m:hi=m}
     return safe(up?hi:lo,o.C,o.H)}));
 }
-function legReport(groups,t,o){const aim=legAimOf(o),A=legAnchors(groups,legHuesOf(o));if(!A.dk)return'';
-  const targets=legTargets(groups,A),side=legSides(targets,aim,A),grade=v=>v>=7?'AAA':v>=4.5?'AA':v>=3?'AA lg':'below 3:1';
-  const okOn=c=>ratio(c,side.get(c)==='dk'?A.dk:A.lt)>=t,pass=targets.filter(okOn).length,nd=targets.filter(c=>side.get(c)==='dk').length;
-  const what=A.hues?'the darkest and lightest colours':'the darkest and lightest neutrals';
-  const sum={dark:`${pass} of ${targets.length} colours read as light text on the dark background.`,light:`${pass} of ${targets.length} colours read as dark text on the light background.`,
-    balanced:`${pass} of ${targets.length} colours reach the target: ${nd} on the dark background and ${targets.length-nd} on the light one.`,none:`${pass} of ${targets.length} colours reach the target on whichever background suits them.`}[aim];
-  const picks=groups.filter(g=>!g.neutral||A.hues).map(g=>g.colors.filter(c=>side.has(c)).reduce((a,b)=>!a||oklch(b).C>oklch(a).C?b:a,null)).filter(Boolean).slice(0,8);
-  const bgs=aim==='dark'?[A.dk]:aim==='light'?[A.lt]:null;
-  return `<section class="group"><div class="row"><h3>Legibility</h3><span class="label">target ${LEGNAME[o.legible]} · ${LEGAIM.find(x=>x[0]===aim)[1]}</span></div>
-  <p class="note">${sum} Backgrounds are ${what}${!o.neutral?' (neutrals are off)':''}.</p>
-  <div class="signs">${picks.map(c=>{const bg=bgs?bgs[0]:(side.get(c)==='dk'?A.dk:A.lt),v=ratio(c,bg);return `<div class="sign" style="background:${bg};color:${c}"><b>Platform 4</b><span>${v.toFixed(1)}:1 · ${grade(v)}</span></div>`}).join('')}</div></section>`;
-}
 // Stepped slider: a rail of stops. dis = unavailable stops, implied = what "Style" resolves to, colors = optional dot colours
 function steps(key,label,opts,val,{dis=[],implied=null,off=false,shown=null,note='',dots=false}={}){
   const cur=shown??val,curLabel=(opts.find(o=>o[0]===cur)||opts[0])[1];
@@ -928,34 +1040,9 @@ const classify={
   sat:p=>{const m=(p.C[0]+p.C[1])/2;return m<.06?'muted':m<.12?'balanced':'vivid'},
   mood:p=>p.L[0]>.5?'light':p.L[1]<.65?'dark':'full',
   nStrength:p=>{const c=p.nc??.014;return c<.006?'none':c<.02?'subtle':c<.04?'tinted':'strong'}};
-const LEGNOTE={dark:'Built like a dark theme: the darkest background becomes properly dark and every colour lightens until it reads on it.',balanced:'Half the colours are aimed at the dark background and half at the light one, so the palette works for both.',light:'Built like a light theme: the lightest background becomes properly light and every colour darkens until it reads on it.',none:'Each colour only has to read on whichever background it is already closest to.'};
-const defName=o=>presetOf(o.preset).name+' '+(o.seed%10000);
 // On narrow screens the sidebar sits above the main area, so bring the newly opened screen into view
-function revealMain(){try{if(matchMedia('(max-width:760px)').matches){const m=$('main');if(m)m.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}catch(e){}}
+function revealMain(){try{if(isPhone()){if(side.open)openSide(false);const m=$('main');if(m)m.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}catch(e){}}
 function tog(id,label,on,{dis=false,note=''}={}){return `<div class="togw"><label class="tog${dis?' off':''}"><input type="checkbox" role="switch" id="${id}" ${on?'checked':''} ${dis?'disabled':''}><span class="tk" aria-hidden="true"></span><span>${label}</span></label>${note?`<p class="note">${note}</p>`:''}</div>`}
-function randomHTML(){const o=ui.rand,sp=resolvedSpread(o),pre=presetOf(o.preset),tpl=!!pre.tpl,srcP=pre.fromPalette?state.palettes.find(x=>x.id===pre.fromPalette):null;
-  const chk=(id,label,on,dis)=>tog(id,label,on,{dis});
-  const rng=(id,label,min,max,val,unit,extra='',off=false)=>`<label class="ctl${off?' off':''}"><span class="label">${label}</span><output id="${id}o">${val}${unit}</output><input type="range" id="${id}" min="${min}" max="${max}" value="${val}" ${extra} ${off?'disabled':''}></label>`;
-  const legOn=o.legible!=='off';
-  const styleHue=pre.win?pre.win[0][0]:140;
-  return `<div id="randPanel" style="display:flex;flex-direction:column;gap:16px">
-  <div class="rhead"><div style="min-width:0;flex:1"><input id="rName" class="titlein" value="${esc(o.name||defName(o))}" aria-label="Palette name" title="Click to rename"><p class="note">Controls left on “Style” follow the chosen style; a dashed ring shows what the style is using. Shuffle for another variation with the same settings.</p></div>
-  <div class="row"><button id="rShuffle" title="Shuffle (R)">Shuffle</button><button class="primary" id="rSave">${o.make==='unit'?'Save unit theme':'Save palette'}</button>${o.make==='unit'?'<button id="rExport">Export theme</button>':''}${srcP?`<button id="rAddSrc">Add to “${esc(srcP.name)}”</button>`:''}<button class="ghost" id="rClose">Close</button></div></div>
-  <div id="randPeek" class="peek" aria-live="polite"></div>
-  ${randSettingsHTML()}
-  <div id="randOut" style="display:flex;flex-direction:column;gap:14px"></div></div>`}
-function relHTML(o,sp,pre,tpl,styleHue){const cur=REL_UI.includes(o.spread)?o.spread:'auto',S=hwState();
-  return `<div class="ctl" style="grid-column:1/-1"><span class="label">Colour relation</span><span></span>
-    <div class="chues relchips" data-step="spread" role="radiogroup" aria-label="Colour relation" style="grid-column:1/-1">${RELS.map(([v,t])=>`<button type="button" class="chue${v===cur?' on':''}" data-v="${v}" role="radio" aria-checked="${v===cur}">${t}</button>`).join('')}</div>
-    <p class="note" style="grid-column:1/-1">${cur==='auto'?RELNOTE.style+(pre.spread&&RELNOTE[pre.spread]?' Here: '+RELNOTE[pre.spread].toLowerCase():''):RELNOTE[cur]}${pre.draw&&S.kind!=='style'?' This style has fixed hue ranges, so each hue is pulled into the nearest range.':tpl&&S.kind!=='style'?' This style has fixed families, so the nearest ones are used.':''}</p></div>
-  <div class="hwrap"><div class="hwheel"><canvas id="hwPlane" aria-hidden="true"></canvas><svg id="hwOver" viewBox="-1 -1 2 2" aria-hidden="true"></svg>
-    <div id="hwCtl" class="hwctl${S.kind==='style'?' ro':''}" role="slider" tabindex="0" aria-label="${S.kind==='mono'?'Screen hue':S.kind==='custom'?'Turn all families':'Base hue'}" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div></div>
-    <div id="hwSide" class="hwside"></div></div>
-  ${sp==='custom'?`<div class="ctl" style="grid-column:1/-1"><span class="label">Quick picks</span><span class="note" style="justify-self:end">${(o.customHues||[]).length} chosen</span>
-    <div class="chues" style="grid-column:1/-1">${WHEEL12.map(([d,n])=>`<button type="button" class="chue${(o.customHues||[]).includes(d)?' on':''}" data-chue="${d}" aria-pressed="${(o.customHues||[]).includes(d)}" title="${n}"><span style="background:${safe(.72,.14,+d)}"></span>${n}</button>`).join('')}</div></div>`:''}
-  ${sp==='mono'?`<div class="sub"><span class="label">Mono-hue options</span>
-    ${steps('monoHue','Screen hue',[['auto','Style default',safe(.72,.14,styleHue)],...MONOHUES.slice(1,-1).map(([v,t])=>[v,t,safe(.72,.14,+v)]),['custom','Wheel',safe(.72,.14,o.monoDeg)]],o.monoHue,{dots:true})}
-    ${tog('rEmissive','Emissive display (CRT, VFD, LED): mostly dark shades, few bright ones',o.emissive)}</div>`:''}`}
 /* ---------- harmony wheel, after Harmony Genny from delphitools (0BSD licence) ----------
    An OKLCH plane at the palette's middle lightness, hue around and chroma outwards, with a hue ring.
    Large dots are the families the relation asks for; small dots are the colours actually generated. */
@@ -1029,53 +1116,7 @@ const hwEnd=e=>{if(!hwDrag)return;const o=ui.rand;if(hwDrag.out){o.customHues=o.
 document.addEventListener('pointerup',hwEnd);document.addEventListener('pointercancel',hwEnd);
 document.addEventListener('keydown',e=>{if(e.target.id!=='hwCtl')return;const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:15,PageDown:-15}[e.key];if(!d)return;e.preventDefault();hwTurn(d);updateRandom()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hw]');if(!b)return;if(b.dataset.hw==='chroma'){ui.rand.sat='auto';renderMain()}});
-function randSettingsHTML(){const o=ui.rand,sp=resolvedSpread(o),pre=presetOf(o.preset),tpl=!!(pre.tpl||pre.draw),srcP=pre.fromPalette?state.palettes.find(x=>x.id===pre.fromPalette):null;
-  const chk=(id,label,on,dis)=>tog(id,label,on,{dis});
-  const rng=(id,label,min,max,val,unit,extra='',off=false)=>`<label class="ctl${off?' off':''}"><span class="label">${label}</span><output id="${id}o">${val}${unit}</output><input type="range" id="${id}" min="${min}" max="${max}" value="${val}" ${extra} ${off?'disabled':''}></label>`;
-  const legOn=o.legible!=='off',styleHue=pre.win?pre.win[0][0]:140;
-  return `<fieldset class="pnl wide">
-    <div class="urows">
-      <div class="urow"><div class="urowh"><span class="label sect">Make</span><p class="note">What Save makes from these colours.</p></div><div class="urowc">
-        ${steps('make','Make',[['palette','Palette'],['unit','Unit theme']],o.make==='unit'?'unit':'palette',{note:o.make==='unit'?'The colours below fill the 16 roles of a unit style file. The first family gives the main accents, the family farthest from it gives the contrast accents, other families give the fills, and the neutrals give text and lines. Every setting here changes the theme.':'A plain palette. Pick Unit theme to build slide and booklet colours from the same settings.'})}</div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Style</span><p class="note">Sets the starting hues, saturation and lightness for every control left on “Style”.</p></div><div class="urowc">
-        <label class="ctl"><span class="label">Style</span><span></span><select id="rPreset" style="grid-column:1/-1">${[['Built-in styles',null],...DRAWGROUPS.map(g=>[g,g])].map(([lab,g])=>`<optgroup label="${lab}">${Object.entries(PRESETS).filter(([,v])=>(v.grp||null)===g).map(([k,v])=>`<option value="${k}" ${k===o.preset?'selected':''}>${v.name}</option>`).join('')}</optgroup>`).join('')}${o.preset.startsWith('coll:')&&collById(o.preset.slice(5))?`<optgroup label="From the collection"><option value="${o.preset}" selected>${esc(collById(o.preset.slice(5)).name)}</option></optgroup>`:''}${state.palettes.length?`<optgroup label="From your palettes">${state.palettes.map(p=>`<option value="pal:${p.id}" ${'pal:'+p.id===o.preset?'selected':''}>${esc(p.name)}</option>`).join('')}</optgroup>`:''}</select></label>
-        ${pre.draw?`<p class="note">${pre.desc}. Each colour is drawn from weighted hue ranges (after delphitools, 0BSD).</p>`:''}
-        ${srcP?`<div class="sub"><span class="label">Source sub-palettes</span><p class="note">Each becomes a family with its own hue drift and saturation curve. Sub-palettes that are mostly grey become neutrals; ones that span many hues are split.</p>${srcP.groups.filter(g=>g.colors.length).map(g=>`<label class="tog"><input type="checkbox" role="switch" class="srcg" data-g="${g.id}" ${!o.srcGroups||o.srcGroups.includes(g.id)?'checked':''}><span class="tk" aria-hidden="true"></span><span style="flex:1;min-width:0">${esc(g.name)}<span class="strip" style="margin-top:3px">${g.colors.map(c=>`<span style="background:${c}"></span>`).join('')}</span></span></label>`).join('')}</div>`:''}
-        <label class="ctl"><span class="label">Seed colours</span><span></span><input id="rSeeds" value="${esc(o.seeds)}" placeholder="#c4551f #1f6f78" style="grid-column:1/-1"></label>
-        <p class="note">Seeds are kept exactly and pull the nearest hue family onto them.</p></div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Hue families</span><p class="note">Which colour families appear and how they relate.</p></div><div class="urowc">
-
-          ${relHTML(o,sp,pre,tpl,styleHue)}
-          ${steps('temp','Temperature',[['cool','Cool'],['any','Neutral'],['warm','Warm']],o.temp)}
-          ${steps('sat','Saturation',[['auto','Style'],['muted','Muted'],['balanced','Balanced'],['vivid','Vivid'],...(o.sat==='custom'?[['custom','Wheel']]:[])],o.sat,{implied:classify.sat(pre),note:o.sat==='custom'?'Set by dragging a dot on the wheel. Pick another stop to go back.':''})}
-        </div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Within each family</span><p class="note">How each family runs from dark to light.</p></div><div class="urowc">
-          ${steps('mood','Lightness',[['auto','Style'],['dark','Dark'],['full','Full range'],['light','Light']],o.mood,{implied:classify.mood(pre)})}
-          ${rng('rCount','Colours in total (about)',4,48,o.count,'')}
-          ${chk('rRamps','Build as ramps',o.ramps)}
-          ${rng('rShift','Hue shift along ramps',0,40,o.shift,'°','',!o.ramps)}
-          ${chk('rSortL','Sort by lightness'+(o.ramps?' (always on for ramps)':''),o.sortL||o.ramps,o.ramps)}
-        </div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Neutrals</span><p class="note">Greys and near-greys. They can also act as the backgrounds for legibility.</p></div><div class="urowc">
-        ${chk('rNeutral','Include neutrals',o.neutral)}
-        <div id="nTintWrap"></div>
-        ${steps('nStrength','Tint strength',[['auto','Style'],['none','Grey'],['subtle','Subtle'],['tinted','Tinted'],['strong','Strong']],o.nStrength,{implied:classify.nStrength(pre),off:!o.neutral})}</div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Legibility &amp; access</span><p class="note">Adjusts colours so they read clearly for everyone and on any screen. Leave off for freer, more artistic palettes.</p></div><div class="urowc">
-        ${steps('legible','Target',[['off','Off'],['3','AA lg 3:1'],['4.5','AA 4.5:1'],['7','AAA 7:1']],o.legible)}
-        ${steps('legAim','Aim for dark or light mode',LEGAIM,legAimOf(o),{off:!legOn,note:legOn?LEGNOTE[legAimOf(o)]:'Pick a target to turn legibility on.'})}
-        ${tog('rLegHues','Measure against hues instead of neutrals',legHuesOf(o),{dis:!legOn||!o.neutral,note:!o.neutral?'Neutrals are off, so the darkest and lightest hues act as the backgrounds.':legHuesOf(o)?'The darkest and lightest colours of any family act as the backgrounds.':'The darkest and lightest neutrals act as the backgrounds, like the page colours of a theme.'})}
-        ${tog('rCvd','Colour-blind safe',o.cvd,{note:'Keeps every colour distinguishable for red-, green- and blue-blind viewers by spreading out any that would merge. Works fully up to about 16–20 colours.'})}
-        ${tog('rProj','Projector and smart board',o.proj,{note:'Stronger colours, no faint tints or near-blacks, and colours kept apart after a projector washes them out. With colour-blind safe on too, aim for about 12 colours.'})}</div></div>
-      </div></fieldset>`}
-let lastRand=[],lastUnit=null;
-function unitPrevHTML(R){const iss=unitIssues(R);
-  return `<section class="group" id="unitPrev"><div class="row" style="justify-content:space-between"><h3>Unit theme</h3><span class="note">Accent for booklets: --leaf, ${ratio('#ffffff',R.leaf).toFixed(1)}:1 for white text on it</span></div>
-  <div class="strip big">${ROLES.map(([k])=>`<span style="background:${R[k]}" title="--${k} ${R[k]}"></span>`).join('')}</div>
-  <div class="troles">${ROLES.map(([k,use])=>{const c=unitCheck(R,k);return `<div class="trole"><span class="tsw" style="background:${R[k]}"></span><div class="tname"><code>--${k}</code><span class="note">${esc(use)}</span></div><code class="thex">${R[k]}</code><span class="tcheck">${c.kind==='fill'?'':`<b>${c.r.toFixed(1)}:1</b>`}<span class="pill ${c.kind==='fill'?'':c.ok?'ok':'bad'}">${c.tag}</span></span></div>`}).join('')}</div>
-  ${iss.length?iss.map(x=>`<p class="warnline">${esc(x)}</p>`).join(''):'<p class="note">Every role passes its contrast check, and the meaning pairs stay apart for colour-blind viewers and on a projector.</p>'}</section>`}
-/* Slot lock (like `dt palette --lock 0:#hex`): generate as usual, then put each locked colour back in its slot.
-   A slot is a colour's place counted through all groups in order. Locks past the end of a smaller palette take the last
-   free slots; locks that still do not fit wait until the palette is big enough. With no locks the output is unchanged. */
+let lastRand=[];
 function applyLocks(res,locks){res.lockAt=new Map();res.lockOut=0;if(!locks||!locks.length)return res;
   const slots=[];res.forEach((g,gi)=>g.colors.forEach((_,ci)=>slots.push([gi,ci])));const T=slots.length;
   const L=locks.map((l,i)=>({...l,i})).sort((a,b)=>a.slot-b.slot),taken=new Set(L.filter(l=>l.slot<T).map(l=>l.slot));let free=T-1;
@@ -1083,27 +1124,11 @@ function applyLocks(res,locks){res.lockAt=new Map();res.lockOut=0;if(!locks||!lo
     const[gi,ci]=slots[s];res[gi].colors[ci]=l.c;res.lockAt.set(s,l.i)});
   return res}
 const LOCKSVG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/></svg>';
-function readRand(){const o=ui.rand,v=id=>$(id)?$(id).value:'';
-  Object.assign(o,{count:+v('rCount'),shift:+v('rShift'),ramps:$('rRamps').checked,neutral:$('rNeutral').checked,seeds:v('rSeeds'),name:$('rName')?(v('rName').trim()===defName(o)?'':v('rName')):o.name});
-  if(!o.ramps)o.sortL=$('rSortL').checked;
-  if($('rEmissive'))o.emissive=$('rEmissive').checked;if($('rCvd'))o.cvd=$('rCvd').checked;if($('rLegHues')&&!$('rLegHues').disabled)o.legHues=$('rLegHues').checked;if($('rProj'))o.proj=$('rProj').checked;if($('hwRand')){o.baseHue=String(Math.round(hwWrap(hwState().base)));o.baseSeed=o.seed;o.baseLock=!$('hwRand').checked}
-  if($('rMonoDeg')){o.monoDeg=+v('rMonoDeg');$('rMonoDego').textContent=o.monoDeg+'°';$('rMonoDeg').style.accentColor=safe(.7,.13,o.monoDeg)}
-  $('rCounto').textContent=o.count;$('rShifto').textContent=o.shift+'°'}
-function updateRandom(){if(!$('randOut')&&!$('nTintWrap'))return;const o=ui.rand;
-  lastRand=genRandom(o);
+// the generator output behind the wheel and the tint choices of Fine-tune
+function updateRandom(){if(!$('nTintWrap')&&!$('hwOver'))return;const o=ui.rand;lastRand=genRandom(o);
   if($('nTintWrap')){if(o.nTint!=='auto'&&+o.nTint>=lastRand.fams.length){o.nTint='auto';lastRand=genRandom(o)}
-    $('nTintWrap').innerHTML=steps('nTint','Tint from',[['auto','Style default',safe(.72,.1,lastRand.styleNH)],...lastRand.fams.map((n,i)=>[String(i),n+' family',safe(.72,.14,lastRand.famH[i])])],o.nTint,{dots:true,off:!o.neutral});}
-  if($('randOut'))applyLocks(lastRand,o.locks);
-  hwRefresh();
-  if(!$('randOut'))return;
-  const seeds=new Set(o.seeds.split(/[\s,;]+/).map(norm).filter(Boolean)),flat=lastRand.flatMap(g=>g.colors);
-  if(o.ramps||o.sortL)flat.sort((a,b)=>oklch(a).L-oklch(b).L);
-  if($('randPeek'))$('randPeek').innerHTML=`<div class="strip big">${flat.map(c=>`<span style="background:${c}" title="${c}"></span>`).join('')}</div><span class="note">${flat.length} colours · ${lastRand.length} group${lastRand.length===1?'':'s'}${o.locks.length?` · ${o.locks.length} locked${lastRand.lockOut?` (${lastRand.lockOut} wait for more colours)`:''} <button type="button" class="ghost lockall" data-unlockall>Unlock all</button>`:''}</span>`;
-  lastUnit=o.make==='unit'?unitFromRandom(lastRand):null;
-  $('randOut').innerHTML=(lastUnit?unitPrevHTML(lastUnit):'')+(LEG[o.legible]?legReport(lastRand,LEG[o.legible],o):'')
-    +(o.cvd||o.proj?`<section class="group"><h3>Accessibility check</h3><p class="note">How this palette holds up. Each strip shows the palette as that viewer or screen sees it.</p>${accessHTML(flat,{compact:true,hint:true,keys:[...(o.cvd?['p','d','t']:[]),...(o.proj?['proj']:[])]})}</section>`:'')
-    +(()=>{let slot=0;return lastRand.map(g=>`<div class="group"><div class="row"><h3>${esc(g.name)}</h3><span class="label">${g.colors.length}</span></div><div class="gstrip">${g.colors.map(c=>{const s=slot++,lk=lastRand.lockAt.has(s);
-      return `<span class="gsw${lk?' lk':''}"><button class="gs${seeds.has(c)?' orig':''}" style="background:${c}" data-copy="${c}" title="${esc(colorName(c))} · ${c}" aria-label="Copy ${c}"></button><button type="button" class="gslock" data-lock="${s}" aria-pressed="${lk}" aria-label="${lk?'Unlock':'Lock'} ${c}" title="${lk?'Locked: kept when you shuffle. Click to unlock.':'Lock this colour so a shuffle keeps it'}">${LOCKSVG}</button></span>`}).join('')}</div></div>`).join('')})()}
+    $('nTintWrap').innerHTML=steps('nTint','Tint from',[['auto','Style default',safe(.72,.1,lastRand.styleNH)],...lastRand.fams.map((n,i)=>[String(i),n+' family',safe(.72,.14,lastRand.famH[i])])],o.nTint,{dots:true,off:!o.neutral})}
+  hwRefresh();flPaint()}
 /* ---------- colour names: CSS named colours plus common art and design names ---------- */
 const NAMEDATA="f0f8ffAlice blue;faebd7Antique white;00ffffAqua;7fffd4Aquamarine;f0ffffAzure mist;f5f5dcBeige;ffe4c4Bisque;000000Black;ffebcdBlanched almond;0000ffBlue;8a2be2Blue violet;a52a2aBrown;deb887Burlywood;5f9ea0Cadet blue;7fff00Chartreuse;d2691eChocolate;ff7f50Coral;6495edCornflower blue;fff8dcCornsilk;dc143cCrimson;00008bDark blue;008b8bDark cyan;b8860bDark goldenrod;a9a9a9Dark grey;006400Dark green;bdb76bDark khaki;8b008bDark magenta;556b2fDark olive green;ff8c00Dark orange;9932ccDark orchid;8b0000Dark red;e9967aDark salmon;8fbc8fDark sea green;483d8bDark slate blue;2f4f4fDark slate grey;00ced1Dark turquoise;9400d3Dark violet;ff1493Deep pink;00bfffDeep sky blue;696969Dim grey;1e90ffDodger blue;b22222Firebrick;fffaf0Floral white;228b22Forest green;ff00ffFuchsia;dcdcdcGainsboro;f8f8ffGhost white;ffd700Gold;daa520Goldenrod;808080Grey;008000Green;adff2fGreen yellow;f0fff0Honeydew;ff69b4Hot pink;cd5c5cIndian red;4b0082Indigo;fffff0Ivory;f0e68cKhaki;e6e6faLavender;fff0f5Lavender blush;7cfc00Lawn green;fffacdLemon chiffon;add8e6Light blue;f08080Light coral;e0ffffLight cyan;fafad2Light goldenrod;d3d3d3Light grey;90ee90Light green;ffb6c1Light pink;ffa07aLight salmon;20b2aaLight sea green;87cefaLight sky blue;778899Light slate grey;b0c4deLight steel blue;ffffe0Light yellow;00ff00Lime;32cd32Lime green;faf0e6Linen;800000Maroon;66cdaaMedium aquamarine;0000cdMedium blue;ba55d3Medium orchid;9370dbMedium purple;3cb371Medium sea green;7b68eeMedium slate blue;00fa9aSpring green;48d1ccMedium turquoise;c71585Medium violet red;191970Midnight blue;f5fffaMint cream;ffe4e1Misty rose;ffe4b5Moccasin;ffdeadNavajo white;000080Navy;fdf5e6Old lace;808000Olive;6b8e23Olive drab;ffa500Orange;ff4500Orange red;da70d6Orchid;eee8aaPale goldenrod;98fb98Pale green;afeeeePale turquoise;db7093Pale violet red;ffefd5Papaya whip;ffdab9Peach puff;cd853fPeru;ffc0cbPink;dda0ddPlum;b0e0e6Powder blue;800080Purple;663399Rebecca purple;ff0000Red;bc8f8fRosy brown;4169e1Royal blue;8b4513Saddle brown;fa8072Salmon;f4a460Sandy brown;2e8b57Sea green;fff5eeSeashell;a0522dSienna;c0c0c0Silver;87ceebSky blue;6a5acdSlate blue;708090Slate grey;fffafaSnow;4682b4Steel blue;d2b48cTan;008080Teal;d8bfd8Thistle;ff6347Tomato;40e0d0Turquoise;ee82eeViolet;f5deb3Wheat;ffffffWhite;f5f5f5White smoke;ffff00Yellow;9acd32Yellow green;36454fCharcoal;343434Jet;353839Onyx;483c32Taupe;e0b0ffMauve;800020Burgundy;722f37Wine;b7410eRust;e2725bTerracotta;cc7722Ochre;ffdb58Mustard;bcb88aSage;8a9a5bMoss;3eb489Mint;00a86bJade;50c878Emerald;007ba7Cerulean;0047abCobalt;3f00ffUltramarine;003153Prussian blue;1560bdDenim;ccccffPeriwinkle;c8a2c8Lilac;3d0734Aubergine;c04000Mahogany;635147Umber;704214Sepia;fffdd0Cream;c2b280Ecru;f0dc82Buff;ffe5b4Peach;fbceb1Apricot;e34234Vermilion;ff2400Scarlet;ffbf00Amber;f4c430Saffron;93c572Pistachio;ace1afCeladon;005f6aPetrol;614051Eggplant;c54b8cMulberry;ff007fRose;de5d83Blush;c19a6bCamel;6f4e37Coffee;954535Chestnut;cd7f32Bronze;b87333Copper;b5a642Brass;899499Pewter;2a3439Gunmetal;b2beb5Ash;e3dac9Bone;f1e9d2Parchment;93e9beSea foam;c0808aDusty rose;4f5d6aSlate;738276Smoke;928e85Stone;b66a50Clay;9c4a3aBrick;4a0000Oxblood;1b1f3bInk;4e3a3aPlum brown;a89a8bDriftwood;bba99aMushroom;d6c8b0Oatmeal;c9b99aPutty;6f6d55Olive grey;4e5481Dusk;9c8aa5Heather;d4d6dbFog;41424cGraphite;2a2627Soot;2e2428Raisin;645452Wenge;01796fPine;006a4eBottle green;568203Avocado;da9100Harvest gold;cc5500Burnt orange;f28500Tangerine;33ff66Phosphor green;ffb000Amber phosphor;0048baAbsolute Zero;b0bf1aAcid green;7cb9e8Aero;b284beAfrican violet;72a0c1Air superiority blue;db2d43Alizarin;c46210Alloy orange;eed9c4Almond;9f2b68Amaranth deep purple;f19cbbAmaranth pink;ab274fAmaranth purple;3b7a57Amazon;9966ccAmethyst;3ddc84Android green;c88a65Antique brass;665d1eAntique bronze;915c83Antique fuchsia;841b2dAntique ruby;d0ff14Arctic lime;4b6f44Artichoke green;e9d66bArylide yellow;ff9966Atomic tangerine;fdee00Aureolin;007fffAzure;89cff0Baby blue;a1caf1Baby blue eyes;f4c2c2Baby pink;fefefaBaby powder;ff91afBaker-Miller pink;fae7b5Banana Mania;da1884Barbie Pink;7c0a02Barn red;848482Battleship grey;bcd4e6Beau blue;9f8170Beaver;2e5894B'dazzled blue;9c2542Big dip o'ruby;3d2b1fBistre;967117Bistre brown;cae00dBitter lemon;fe6f5eBittersweet;3d0c02Black bean;54626fBlack coral;3b3c36Black olive;bfafb2Black Shadows;a57164Blast-off bronze;318ce7Bleu de France;ace5eeBlizzard blue;660000Blood red;1f75feBlue (Crayola);0093afBlue (Munsell);0087bdBlue (NCS);0018a8Blue (Pantone);333399Blue (pigment);a2a2d0Blue bell;6699ccBlue-gray (Crayola);5dadecBlue jeans;126180Blue sapphire;5072a7Blue yonder;3c69e7Bluetiful;79443bBole;cb4154Brick red;d891efBright lilac;ffaa1dBright yellow (Crayola);004225British racing green;af6e4dBrown sugar;7bb661Bud green;a17a74Burnished brown;e97451Burnt sienna;8a3324Burnt umber;bd33a4Byzantine;702963Byzantium;91a3b0Cadet grey;006b3cCadmium green;ed872dCadmium orange;a67b5bCafé au lait;4b3621Café noir;a3c1adCambridge blue;efbbccCameo pink;ffff99Canary;ffef00Canary yellow;e4717aCandy pink;c41e3aCardinal;00cc99Caribbean green;960018Carmine;d70040Carmine (M&P);ffa6c9Carnation pink;b31b1bCarnelian;56a0d3Carolina blue;ed9121Carrot orange;703642Catawba;c95a49Cedar Chest;b2ffffCeleste;de3163Cerise;2a52beCerulean blue;6d9bc3Cerulean frost;1dacd6Cerulean (Crayola);0040ffCerulean (RGB);f7e7ceChampagne;f1ddcfChampagne pink;e68facCharm pink;80ff00Chartreuse (web);ffb7c5Cherry blossom pink;e23d28Chili red;de6fa1China pink;aa381eChinese red;856088Chinese violet;ffb200Chinese yellow;7b3f00Chocolate (traditional);98817bCinereous;cd607eCinnamon Satin;e4d00aCitrine;9fa91fCitron;7f1734Claret;b9d9ebColumbia Blue;f88379Congo pink;175a6cConnor's Lakefront;8c92acCool grey;da8a67Copper (Crayola);ad6f69Copper penny;cb6d51Copper red;996666Copper rose;ff3800Coquelicot;893f45Cordovan;fbec5dCorn;2e2d88Cosmic cobalt;fff8e7Cosmic latte;81613cCoyote brown;ffbcd9Cotton candy;9e1b32Crimson (UA);00b7ebCyan (process);58427cCyber grape;ffd300Cyber yellow;f56fa1Cyclamen;fed85dDandelion;654321Dark brown;5d3954Dark byzantium;536878Dark electric blue;1a2421Dark jungle green;543d37Dark liver (horses);301934Dark purple;3c1414Dark sienna;8cbed6Dark sky blue;177245Dark spring green;555555Davy's grey;da3287Deep cerise;fad6a5Deep champagne;b94e48Deep chestnut;004b49Deep jungle green;ff9933Deep saffron;4a646cDeep Space Sparkle;7e5e60Deep taupe;2243b6Denim blue;edc9afDesert sand;4a412aDrab dark brown;00009cDuke blue;efdfbbDutch white;555d50Ebony;1b1b1bEerie black;f0ead6Eggshell;ccff00Electric lime;bf00ffElectric purple;8f00ffElectric violet;6c3082Eminence;b48395English lavender;ab4b52English red;cc474bEnglish vermillion;563c5cEnglish violet;00ff40Erin;96c8a2Eton blue;801818Falu red;b53389Fandango;de5285Fandango pink;e5aa70Fawn;4f7942Fern green;6c541eField drab;ff5470Fiery rose;683068Finn;ce2029Fire engine red;e25822Flame;eedc82Flax;a2006dFlirt;856d4dFrench bistre;0072bbFrench blue;fd3f92French fuchsia;86608eFrench lilac;9efd38French lime;d473d4French mauve;fd6c9eFrench pink;c72c48French raspberry;77b5feFrench sky blue;8806ceFrench violet;e936a7Frostbite;c154c1Fuchsia (Crayola);e48400Fulvous;87421fFuzzy Wuzzy;e49b0fGamboge;007f66Generic viridian;6082b6Glaucous;ab92b3Glossy grape;00ab66GO green;d4af37Gold (metallic);e6be8aGold (Crayola);85754eGold Fusion;996515Golden brown;fcc200Golden poppy;ffdf00Golden yellow;00573fGotham green;676767Granite gray;a8e4a0Granny Smith apple;bebebeGray (X11 gray);1cac78Green (Crayola);00a877Green (Munsell);009f6bGreen (NCS);00ad43Green (Pantone);00a550Green (pigment);1164b4Green-blue;a7f432Green Lizard;6eaea1Green Sheen;3fff00Harlequin;ff7a00Heat Wave;df73ffHeliotrope;aa98a9Heliotrope gray;f400a1Hollywood cerise;006db0Honolulu blue;49796bHooker's green;ff1dceHot magenta;355e3bHunter green;71a6d2Iceberg;319177Illuminating emerald;ed2939Imperial red;b2ec5dInchworm;4c516dIndependence;138808India green;e3a857Indian yellow;00416aIndigo dye;130a8fInternational Klein Blue;ba160cInternational orange (engineering);c0362cInternational orange (Golden Gate Bridge);b3446cIrresistible;f4f0ecIsabelline;9d2933Japanese carmine;5b3256Japanese violet;f8de7eJasmine;a50b5eJazzberry jam;f4ca16Jonquil;bdda57June bud;29ab87Jungle green;4cbb17Kelly green;3ab09eKeppel;e8f48cKey lime;c3b091Khaki (web);882d17Kobe;e79fc4Kobi;6b4423Kobicha;512888KSU purple;d6caddLanguid lavender;26619cLapis lazuli;ffff66Laser lemon;a9ba9dLaurel green;cf1020Lava;b57edcLavender (floral);c4c3d0Lavender gray;fff700Lemon;cca01dLemon curry;fdff00Lemon glacier;f6eabeLemon meringue;fff44fLemon yellow;ffff9fLemon yellow (Crayola);545aa7Liberty;93cceaLight cornflower blue;c8ad7fLight French beige;fed8b1Light orange;c5cbe1Light periwinkle;ae98aaLilac Luster;bfff00Lime (color wheel);195905Lincoln green;decc9cLion;6ca0dcLittle boy blue;674c47Liver;b86d29Liver (dogs);6c2e1fLiver (organ);987456Liver chestnut;ffbd88Macaroni and Cheese;cc3336Madder Lake;f653a6Magenta (Crayola);ca1f7bMagenta (dye);d0417eMagenta (Pantone);ff0090Magenta (process);9f4576Magenta haze;aaf0d1Magic mint;f2e8d7Magnolia;f2c649Maize (Crayola);6050dcMajorelle blue;0bda51Malachite;979aaaManatee;f37a48Mandarin;fdbe02Mango;ff8243Mango Tango;74c365Mantis;880085Mardi Gras;eaa221Marigold;00488bMarian blue;c32148Maroon (Crayola);b03060Maroon (X11);915f6dMauve taupe;ef98aaMauvelous;47abccMaximum blue;30bfbfMaximum blue green;acace6Maximum blue purple;5e8c31Maximum green;d9e650Maximum green yellow;733380Maximum purple;d92121Maximum red;a63a79Maximum red purple;fafa37Maximum yellow;f2ba49Maximum yellow red;4c9141May green;73c2fbMaya blue;e2062cMedium candy apple red;af4035Medium carmine;f3e5abMedium champagne;f8b878Mellow apricot;febaadMelon;d3af37Metallic gold;0a7e8cMetallic Seaweed;9c7c38Metallic Sunburst;e4007cMexican pink;7ed4e6Middle blue;8dd9ccMiddle blue green;8b72beMiddle blue purple;8b8680Middle grey;4d8c57Middle green;acbf60Middle green yellow;d982b5Middle purple;e58e73Middle red;a55353Middle red purple;ffeb00Middle yellow;ecb176Middle yellow red;702670Midnight;004953Midnight green (eagle green);ffc40cMikado yellow;ffdae9Mimi pink;e3f988Mindaro;36747dMing;f5e050Minion yellow;98ff98Mint green;bbb477Misty moss;ff948eMona Lisa;8da399Morning blue;30ba8fMountain Meadow;997a8dMountbatten pink;18453bMSU green;c8509bMulberry (Crayola);317873Myrtle green;d65282Mystic;ad4379Mystic maroon;f6adc6Nadeshiko pink;fada5eNaples yellow;1974d2Navy blue (Crayola);4666ffNeon blue;39ff14Neon green;fe4164Neon fuchsia;214fc6New Car;d7837fNew York pink;727472Nickel;a4ddedNon-photo blue;e9ffdbNyanza;43302eOld burgundy;cfb53bOld gold;796878Old lavender;673147Old mauve;c08081Old rose;3c341fOlive Drab #7;b5b35cOlive green;9ab973Olivine;a8c3bcOpal;b784a7Opera mauve;ff7538Orange (Crayola);ff5800Orange (Pantone);ff9f00Orange peel;ff681fOrange-red;ff5349Orange-red (Crayola);fa5b3dOrange soda;f5bd1fOrange-yellow;f8d568Orange-yellow (Crayola);f2bdcdOrchid pink;e29cd2Orchid (Crayola);2d383aOuter space (Crayola);ff6e4aOutrageous Orange;002147Oxford blue;841617OU Crimson red;1ca9c9Pacific blue;006600Pakistan green;682860Palatinate purple;bed3e5Pale aqua;9bc4e2Pale cerulean;ed7a9bPale Dogwood;fadaddPale pink;fae6faPale purple (Pantone);ecebbdPale spring bud;78184aPansy purple;009b7dPaolo Veronese green;e63e62Paradise pink;dea5a4Pastel pink;1f005ePaua;ffcba4Peach (Crayola);d1e231Pear;b768a2Pearly purple;c3cde6Periwinkle (Crayola);e12c2cPermanent Geranium Lake;1c39bbPersian blue;00a693Persian green;32127aPersian indigo;d99058Persian orange;f77fbePersian pink;701c1cPersian plum;cc3333Persian red;fe28a2Persian rose;ec5800Persimmon;470659Petunia;8ba8b7Pewter Blue;df00ffPhlox;000f89Phthalo blue;123524Phthalo green;2e2787Picotee blue;c30b4ePictorial carmine;fddde6Piggy pink;2a2f23Pine green (dark);d74894Pink (Pantone);ffddf4Pink lace;d8b2d1Pink lavender;f78fa7Pink Sherbet;e5e4e2Platinum;5946b2Plump Purple;5da493Polished Pine;be4f62Popstar;ff5a36Portland Orange;e1ca7aPrairie gold;f58025Princeton orange;00b9f2Process Cyan;cc8899Puce;644117Pullman Brown (UPS Brown);ff7518Pumpkin;9f00c5Purple (Munsell);a020f0Purple (X11);9678b6Purple mountain majesty;4e5180Purple navy;fe4edaPurple pizzazz;9c51b6Purple Plum;436b95Queen blue;e8ccd7Queen pink;a6a6a6Quick Silver;8e3a59Quinacridone magenta;ff355eRadical Red;242124Raisin black;fbab60Rajah;e30b5dRaspberry;d68a59Raw sienna;826644Raw umber;ff33ccRazzle dazzle rose;e3256bRazzmatazz;8d4e85Razzmic Berry;ee204dRed (Crayola);f2003cRed (Munsell);c40233Red (NCS);ed1c24Red (pigment);fe2712Red (RYB);913831Red ocher (Red ochre);e40078Red-purple;fd3a4aRed Salsa;c0448fRed-violet (Crayola);922b3eRed-violet (Color wheel);a45a52Redwood;002387Resolution blue;777696Rhythm;004040Rich black;010b13Rich black (FOGRA29);010203Rich black (FOGRA39);444c38Rifle green;00ccccRobin egg blue;8a7f80Rocket metallic;a91101Rojo Spanish red;838996Roman silver;f9429eRose bonbon;9e5e6fRose Dust;674846Rose ebony;e32636Rose madder;ff66ccRose pink;c21e56Rose red;905d5dRose taupe;ab4e52Rose vale;65000bRosewood;d40000Rosso corsa;002366Royal blue (dark);7851a9Royal purple;ce4676Ruber;d10056Rubine red;e0115fRuby;9b111eRuby red;a81c07Rufous;80461bRusset;679267Russian green;32174dRussian violet;da2c43Rusty red;043927Sacramento State green;ff7800Safety orange;ff6700Safety orange (blaze orange);eed202Safety yellow;23297aSt. Patrick's blue;ff91a4Salmon pink;507d2aSap green;0f52baSapphire;0067a5Sapphire blue;2d5da1Sapphire (Crayola);cba135Satin sheen gold;ffd800School bus yellow;66ff66Screamin' Green;00ffcdSea green (Crayola);612086Seance;59260bSeal brown;764374Secret;ffba00Selective yellow;8a795dShadow;778ba5Shadow blue;009e60Shamrock green;8fd400Sheen green;d98695Shimmering Blush;5fa778Shiny Shamrock;fc0fc0Shocking pink;ff6fffShocking pink (Crayola);c9c0bbSilver (Crayola);aaa9adSilver (Metallic);acacacSilver chalice;c4aeadSilver pink;bfc1c2Silver sand;cb410bSinopia;ff3855Sizzling Red;ffdb00Sizzling Sunrise;007474Skobeloff;76d7eaSky blue (Crayola);cf71afSky magenta;299617Slimy green;c84186Smitten;100c08Smoky black;893843Solid pink;757575Sonic silver;1d2951Space cadet;807532Spanish bistre;0070b8Spanish blue;d10047Spanish carmine;989898Spanish gray;009150Spanish green;e86100Spanish orange;f7bfbeSpanish pink;e60026Spanish red;00fffeSpanish sky blue;4c2882Spanish violet;007f5cSpanish viridian;a7fc00Spring bud;87ff2aSpring Frost;007bb8Star command blue;cc33ccSteel pink;e4d96fStraw;fa5053Strawberry;ff9361Strawberry Blonde;33cc33Strong Lime Green;914e75Sugar Plum;ffcc33Sunglow;e3ab57Sunray;cf6ba9Super pink;a83731Sweet Brown;d44500Syracuse Orange;d99a6cTan (Crayola);fb4d46Tart Orange;8b8589Taupe gray;d0f0c0Tea green;367588Teal blue;00ffbfTechnobotanica;cf3476Telemagenta;cd5700Tenné (tawny);fc89acTickle Me Pink;0abab5Tiffany Blue;dbd7d2Timberwolf;eee600Titanium yellow;86a1a9Tourmaline;00755eTropical rainforest;2d68c4True Blue;1c05b3Trypan Blue;3e8edeTufts blue;deaa88Tumbleweed;00ffefTurquoise blue;a0d6b4Turquoise green;7c4848Tuscan red;c09999Tuscany;8a496bTwilight lavender;66023cTyrian purple;0033aaUA blue;d9004cUA red;4166f5Ultramarine blue;fc6c85Ultra red;ffddcaUnbleached silk;009edbUnited Nations blue;a50021University of Pennsylvania red;014421UP Forest green;7b1113UP maroon;ae2029Upsdell red;afdbf5Uranian blue;004f98USAFA blue;664228Van Dyke brown;f38fa9Vanilla ice;5271ffVantg blue;c5b358Vegas gold;c80815Venetian red;43b3aeVerdigris;d9381eVermilion (Plochere);963d7fViolet (crayola);8601afViolet (RYB);324ab2Violet-blue;766ec8Violet-blue (Crayola);f75394Violet-red;f0599cViolet-red (PerBang);40826dViridian;009698Viridian green;9f1d35Vivid burgundy;00ccffVivid sky blue;ffa089Vivid tangerine;9f00ffVivid violet;ceff00Volt;004242Warm black;189bccWeezy Blue;a2add0Wild blue yonder;d470a2Wild orchid;ff43a4Wild Strawberry;fd5800Willpower orange;a75502Windsor tan;b11226Wine Red;ff007cWinter Sky;56887dWintergreen Dream;c9a0dcWisteria;738678Xanadu;44500cXander;eeed09Xanthic;f1b42fXanthous;0e7a0dXbox green;fd4900Xiaomi orange;413639Xumo;00356bYale Blue;fce883Yellow (Crayola);efcc00Yellow (Munsell);fedf00Yellow (Pantone);fefe33Yellow (RYB);c5e384Yellow-green (Crayola);30b21aYellow-green (Color Wheel);ffae42Yellow Orange;ff9505Yellow Orange (Color Wheel);fff000Yellow Rose;2e5090YInMn Blue;0014a8Zaffer (Zaffre);91e0b7Zeal;655b55Zinc gray;fdf8ffZinc white;2c1608Zinnwaldite brown;6c0277Zinzolin;807473Zircon gray;39a78eZomp;20483fZydeco".split(';').map(x=>[x.slice(6),x.slice(0,6)]);
 // @collection-begin
@@ -1138,7 +1163,7 @@ function collFiltered(){const U=ui.coll,q=U.q.trim().toLowerCase();
 function collHTML(){const C=collection(),U=ui.coll,cat=C.cats.find(c=>c.key===U.cat),inCat=C.pals.filter(p=>U.cat==='all'||p.cat===U.cat);
   const chip=(attr,v,label,on,{dot=null,title='',n=null}={})=>`<button type="button" class="chue${on?' on':''}" ${attr}="${v}" aria-pressed="${on}" ${title?`title="${esc(title)}"`:''}>${dot?`<span style="background:${dot}"></span>`:''}${label}${n!=null?` <small>${n}</small>`:''}</button>`;
   return `<div id="collPanel" style="display:flex;flex-direction:column;gap:16px">
-  <div class="rhead"><div style="min-width:0;flex:1"><h2>Palette collection</h2><p class="note">${C.pals.length} curated palettes to start from. Add one to your shelf, or use it as a style in the random generator.</p></div>
+  <div class="rhead"><div style="min-width:0;flex:1"><h2>Palette collection</h2><p class="note">${C.pals.length} curated palettes to start from. Add one to your shelf, or use it as a style in New palette.</p></div>
   <div class="row"><button class="ghost" id="cClose">Close</button></div></div>
   <fieldset class="pnl wide"><div class="urows">
     <div class="urow"><div class="urowh"><span class="label sect">Category</span><p class="note">${cat?esc(cat.desc)+'.':'All ten categories.'}</p></div><div class="urowc">
@@ -1159,16 +1184,16 @@ function updateColl(){if(!$('collOut'))return;const list=collFiltered(),C=collec
     return `<article class="ccard" aria-label="${esc(p.name)}"><div class="strip big">${p.raw.map(c=>`<span style="background:${c}" title="${c}"></span>`).join('')}</div>
     <div class="ctitle"><b>${esc(p.name)}</b><span class="note">${esc(cat.label)} · ${p.colors.length} colour${p.colors.length===1?'':'s'} · ${p.fam}${n?` · on your shelf${n>1?' ×'+n:''}`:''}</span>
     ${p.alpha||p.dups?`<span class="note">${p.alpha?'Transparent colours are added opaque. ':''}${p.dups?'Repeated colours are added once.':''}</span>`:''}</div>
-    <div class="row"><button type="button" data-cadd="${p.id}">Add to shelf</button><button type="button" data-cseed="${p.id}">Use as generator seed</button></div></article>`}).join('')
+    <div class="row"><button type="button" data-cadd="${p.id}">Add to shelf</button><button type="button" data-cseed="${p.id}">Use as a style</button></div></article>`}).join('')
     :'<p class="empty">No palettes match. Clear the search or pick another hue or category.</p>'}
 // a name not yet on the shelf: "Name", then "Name 2", "Name 3"...
-function freeName(n){const used=new Set(state.palettes.map(p=>p.name));if(!used.has(n))return n;let i=2;while(used.has(n+' '+i))i++;return n+' '+i}
+function freeName(n,list=state.palettes){const used=new Set(list.map(p=>p.name));if(!used.has(n))return n;let i=2;while(used.has(n+' '+i))i++;return n+' '+i}
 function collAdd(id){const c=collById(id);if(!c)return;snapshot();
   const np=migratePal({id:uid(),name:freeName(c.name),updated:Date.now(),folder:null,source:{kind:'delphi',id:c.id},groups:[{id:uid(),name:'Main',colors:c.colors.slice()}]});
   state.palettes.push(np);save();renderList();updateColl();toast('Added '+np.name+' to your shelf',{undoable:true})}
-function collSeed(id){const c=collById(id);if(!c)return;const o=ui.rand;
-  Object.assign(o,{preset:'coll:'+c.id,srcGroups:null,spread:'auto',nTint:'auto',neutral:true,name:''});ui.view='random';renderMain();revealMain();
-  if(!presetOf(o.preset).fromColl)toast(c.name+' has no clear hue families, so the generator uses its open style')}
+function collSeed(id){const c=collById(id);if(!c)return;
+  flFrom('coll:'+c.id);
+  if(!presetOf('coll:'+c.id).fromColl)toast(c.name+' has no clear hue families, so New palette uses any colours')}
 const NAMES=NAMEDATA.map(([n,h])=>[n,oklab('#'+h)]),NAMEV=new Float64Array(NAMES.flatMap(x=>x[1]));
 const nameCache=new Map();
 function colorName(c){if(nameCache.has(c))return nameCache.get(c);const o=oklab(c);let best='',bd=9;
@@ -1586,49 +1611,16 @@ async function saveText(filename,data){
 /* ----- views ----- */
 const pairBg=(p,s)=>`--p:${p};--s:${s}`;
 function ussHTML(){
-  let b=ussCur();if(!b){b=ussNew();state.uss.push(b);state.ussOpen=b.id;save()}
-  ui.ussg=b.gen;const n=ussAll(b).length,tab=ui.ussTab||(n?'arrange':'gen');ui.ussTab=tab;
-  const tabs=[['gen','Generate'],['arrange','Arrange'+(n?' ('+n+')':'')],['analysis','Analysis'],['export','Export']];
+  const b=ussCur(),n=ussAll(b).length,tab=ui.ussTab||'arrange',tabs=[['arrange','Arrange'+(n?' ('+n+')':'')],['analysis','Analysis'],['export','Export']];
   return `<div class="rhead"><div style="min-width:0;flex:1"><input id="ussName" class="titlein" value="${esc(b.name)}" aria-label="Swatch set name" title="Click to rename">
     <p class="note">Swatch sets for the Universal Swatch Slots mod in Satisfactory. Each swatch is a pair: a primary and a secondary colour.</p></div>
     <div class="row">${state.uss.length>1?`<select id="ussPick" aria-label="Open swatch set">${state.uss.map(x=>`<option value="${x.id}" ${x.id===b.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}
-    <button id="ussNewSet">New set</button>${ui.ussDelSet===b.id?`<button class="danger" id="ussDelYes">Delete “${esc(b.name)}”</button><button id="ussDelNo">Keep</button>`:`<button class="ghost danger" id="ussDelSet">Delete set</button>`}<button class="ghost" id="ussClose">Close</button></div></div>
+    ${ui.ussDelSet===b.id?`<button class="danger" id="ussDelYes">Delete “${esc(b.name)}”</button><button id="ussDelNo">Keep</button>`:`<button class="ghost danger" id="ussDelSet">Delete set</button>`}<button class="ghost" id="ussClose">Close</button></div></div>
   <div class="row tabs" role="tablist">${tabs.map(([k,t])=>`<button class="tab ${tab===k?'on':''}" data-utab="${k}" role="tab">${t}</button>`).join('')}</div>
-  ${tab==='gen'?ussGenHTML(b):tab==='arrange'?ussArrangeHTML(b):tab==='analysis'?ussAnalysisHTML(b):ussExportHTML(b)}`}
+  ${tab==='arrange'?ussArrangeHTML(b):tab==='analysis'?ussAnalysisHTML(b):ussExportHTML(b)}`}
 function ussCountWarn(n){return n>USS_SAFE?`<p class="warnline">${n} swatches is over the ${USS_SAFE} slots the mod's page lists as available (the game keeps slots 1–28 and 255). The extra swatches may not load.</p>`:''}
-function ussGenHTML(b){const G=b.gen,n=ussAll(b).length,pals=state.palettes;
-  let genSettings='';
-  if(G.source==='gen')genSettings=`<h3 style="margin:4px 0 -4px">Generator settings</h3><div id="randPanel" class="ussgen">${randSettingsHTML()}</div>`
-  if(G.source==='pal'&&!pals.some(p=>p.id===G.pal))G.pal=(cur()||pals[0]||{}).id||null;
-  return `<fieldset class="pnl wide">
-    <div class="urows">
-      <div class="urow"><div class="urowh"><span class="label sect">Source</span><p class="note">Where the primary colours come from.</p></div><div class="urowc">
-        ${tog('ussSrc','Use a saved palette’s exact colours',G.source==='pal')}
-        ${G.source==='pal'?`<label class="ctl"><span class="label">Palette</span><span></span><select id="ussPal" style="grid-column:1/-1">${pals.map(p=>`<option value="${p.id}" ${p.id===G.pal?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
-          <p class="note">Uses the palette's own colours. Sub-palettes become groups. If you ask for more swatches than it has colours, in-between shades are added.</p>`
-          :`<p class="note">Off: uses the generator settings below, the same ones as the Random palette screen. Pick one of your palettes under Style to generate in its style.</p>`}</div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Swatches</span><p class="note">How many slots to fill, and how they are grouped and named.</p></div><div class="urowc">
-        <label class="ctl"><span class="label">Number of swatches</span><input type="number" id="ussCountN" min="1" max="${USS_MAX}" value="${G.count}" class="numin"><input type="range" id="ussCount" min="1" max="${USS_MAX}" value="${G.count}"></label>
-        <div id="ussCountWarn">${ussCountWarn(+G.count)}</div>
-        ${tog('ussOne','Put every swatch in one group',G.grouping==='one',{note:G.grouping==='one'?'All swatches go into a single group named after the set.':'Each source group (or colour family) becomes its own group.'})}
-        ${G.source==='gen'?steps('ussg.band','Primary values',[['mid','Mid tones'],['dark','Darker'],['light','Lighter'],['full','Full range']],G.band||'mid',{note:{mid:'Primaries come from the middle of each ramp, where colours are strongest.',dark:'Primaries lean dark: deep, rich colours.',light:'Primaries lean light: soft, bright colours.',full:'Primaries can be anywhere from near-black to near-white, which can look muddy or washed out.'}[G.band||'mid']}):''}
-        ${steps('ussg.naming','Names',[['colours','Both colours'],['primary','Primary colour'],['group','Group + number']],G.naming)}</div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Pairing</span><p class="note">How each primary gets its secondary colour.</p></div><div class="urowc">
-        ${steps('ussg.pairing','Secondary is',[['tonal','Same hue'],['complement','Opposite hue'],['analogous','Next hue'],['neutral','Neutral'],['same','Same colour']],G.pairing)}
-        ${G.pairing==='neutral'?tog('ussBal','Even split: half darker, half lighter',G.balance==='on',{note:G.balance==='on'?'Within every group, half the pairs get a darker neutral and half a lighter one. A group with an odd count has one swatch over; those alternate between groups so the whole set stays even. The darker half of each group gets the lighter neutrals, so pairs keep their contrast. Each group header shows its split.':'Each secondary goes darker or lighter by the setting below.'}):''}
-        ${steps('ussg.dir','Secondary is',[['dark','Darker'],['auto','Auto'],['light','Lighter']],G.dir,{off:G.pairing==='same'||(G.pairing==='neutral'&&G.balance==='on')})}
-        ${G.pairing==='neutral'?steps('ussg.ntint','Neutral tint',[['grey','Pure grey'],['subtle','Subtle'],['tinted','Tinted'],['style','From the style']],G.ntint||'subtle',{note:(G.ntint||'subtle')==='style'?'Uses the style’s own neutrals, such as the beige greys of ’90s computing. These can look muddy beside cool colours.':(G.ntint||'subtle')==='grey'?'Neutral grey with no tint.':'Each neutral takes a hint of its primary’s hue, so blues get cool greys and reds get warm greys.'}):''}
-        ${G.pairing==='neutral'?tog('ussFixed','Set neutral values directly',(G.nval||'fixed')==='fixed',{note:(G.nval||'fixed')==='fixed'?'Darker neutrals use the dark value and lighter neutrals the light value, as long as that keeps them on the right side of their primary.':'Neutrals sit a set value gap away from each primary.'}):''}
-        ${G.pairing==='neutral'&&(G.nval||'fixed')==='fixed'?`<label class="ctl"><span class="label">Dark neutral value</span><output id="ussNDarko">${G.ndark??22}</output><input type="range" id="ussNDark" min="2" max="55" value="${G.ndark??22}" style="accent-color:${safe((G.ndark??22)/100,0,0)}"></label>
-        <label class="ctl"><span class="label">Light neutral value</span><output id="ussNLighto">${G.nlight??86}</output><input type="range" id="ussNLight" min="45" max="98" value="${G.nlight??86}" style="accent-color:${safe((G.nlight??86)/100,0,0)}"></label>`:''}
-        ${G.pairing==='neutral'&&(G.nval||'fixed')==='fixed'?'':`<label class="ctl${G.pairing==='same'?' off':''}"><span class="label">Value gap</span><output id="ussOffo">${G.offset}</output><input type="range" id="ussOff" min="0" max="70" value="${G.offset}" ${G.pairing==='same'?'disabled':''}></label>`}
-        ${steps('ussg.contrast','Minimum contrast in each pair',[['off','Off'],['3','3:1'],['4.5','4.5:1'],['7','7:1']],G.contrast,{off:G.pairing==='same',note:G.contrast==='7'?'Mid-value primaries cannot reach 7:1 against any colour. Those pairs get the most contrast possible, and Analysis flags them.':''})}
-        ${tog('ussSnap','Keep secondaries inside the source',G.snap==='on',{dis:G.pairing==='same'||(G.pairing==='neutral'&&(G.ntint||'subtle')!=='style'),note:G.pairing==='neutral'&&(G.ntint||'subtle')!=='style'?'Only used when Neutral tint is set to From the style; the other tints calculate each neutral.':G.snap==='on'?'Each secondary is the closest source colour to the calculated one, so the set stays inside the palette. If nothing in the source is close, the calculated colour is used.':'Secondaries are calculated exactly, so they can be colours the source does not have.'})}</div>
-    </div></div></div></fieldset>
-  ${genSettings}
-  <div class="row"><button class="primary" id="ussGo">${n?'Generate (replaces '+n+' swatches)':'Generate'}</button><button id="ussShuffle">Shuffle and generate</button>${n?'<button id="ussAppend">Add to the existing swatches</button>':''}</div>`}
 function ussArrangeHTML(b){const all=ussAll(b);let k=0;const sel=ui.ussSel&&ussFind(b,ui.ussSel);
-  if(!all.length&&!b.groups.length)return `<p class="empty">No swatches yet. Use Generate, or add a group and build them by hand.</p><div class="row"><button id="ussAddGroup">Add group</button></div>`;
+  if(!all.length&&!b.groups.length)return `<p class="empty">No swatches yet. Add a group to build them by hand, or make a set with New palette.</p><div class="row"><button id="ussAddGroup">Add group</button></div>`;
   return `<div class="row" style="justify-content:space-between"><span class="note">${all.length} swatches in ${b.groups.length} group${b.groups.length===1?'':'s'}. Drag swatches to reorder them or move them between groups; drag a group by its ⠿ handle. With a swatch selected, Alt+← / Alt+→ also moves it.</span>
     <div class="row"><button id="ussAddGroup">Add group</button><button id="ussRenameAll">Rename all (${{colours:'both colours',primary:'primary colour',group:'group + number'}[b.gen.naming]})</button></div></div>
   ${ussCountWarn(all.length)}
@@ -1706,19 +1698,15 @@ function ussExportHTML(b){const n=ussAll(b).length,json=ussJSON(b),file=(b.file|
 /* ----- events ----- */
 function ussMoveTo(b,sid,gid,index){const f=ussFind(b,sid);if(!f)return;ui.landed=sid;f.g.swatches.splice(f.si,1);const g=b.groups.find(x=>x.id===gid);if(!g)return;
   if(index==null||index>g.swatches.length)index=g.swatches.length;g.swatches.splice(index,0,f.s)}
-function ussCommit(b,re=true){save();if(re)renderMain()}
+function ussCommit(b,re=true){save();if(re){renderList();renderMain()}}
 document.addEventListener('click',e=>{if(ui.view!=='uss')return;const t=e.target.closest('button,.utile');if(!t)return;const b=ussCur();if(!b)return;const d=t.dataset;
   if(t.classList.contains('utile')){ui.ussSel=ui.ussSel===d.usw?null:d.usw;renderMain();const el=document.querySelector(`[data-usw="${d.usw}"]`);if(el)el.focus();return}
   if(d.utab){ui.ussTab=d.utab;renderMain();return}
   const id=t.id;
   if(id==='ussClose'){ui.view='swatches';render();return}
-  if(id==='ussNewSet'){const nb=ussNew('Swatch set '+(state.uss.length+1));nb.gen={...b.gen};state.uss.push(nb);state.ussOpen=nb.id;ui.ussTab='gen';ui.ussSel=null;ussCommit(nb);const n=$('ussName');if(n){n.focus();n.select()}return}
   if(id==='ussDelSet'){ui.ussDelSet=b.id;renderMain();return}
   if(id==='ussDelNo'){ui.ussDelSet=null;renderMain();return}
   if(id==='ussDelYes'){snapshot();toast('Deleted '+b.name,{undoable:true});state.uss=state.uss.filter(x=>x!==b);state.ussOpen=state.uss[0]?.id||null;ui.ussDelSet=null;ui.ussSel=null;ussCommit(b);return}
-  if(id==='ussGo'||id==='ussShuffle'||id==='ussAppend'){if(id==='ussShuffle')ui.rand.seed=Math.floor(Math.random()*1e9);
-    if(b.gen.source==='pal'&&!state.palettes.some(p=>p.id===b.gen.pal)){toast('Choose a palette first');return}
-    const had=ussAll(b).length;snapshot();const n=ussGenerate(b,id==='ussAppend');if(!n){undo.snap=null;toast('The source has no colours to work from');return}ui.ussTab='arrange';ussCommit(b);toast((id==='ussAppend'?'Added ':'Generated ')+n+' swatches',{undoable:had>0});return}
   if(id==='ussAddGroup'){b.groups.push({id:uid(),name:'Group '+(b.groups.length+1),swatches:[]});ussCommit(b);return}
   if(id==='ussRenameAll'){b.groups.forEach(g=>g.swatches.forEach((s,i)=>s.name=ussName(s,g.name,i,b.gen.naming)));ussCommit(b);toast('Renamed all swatches');return}
   if(d.usort){const g=b.groups.find(x=>x.id===d.usort);g.swatches.sort((x,y)=>oklch(x.p).L-oklch(y.p).L);ussCommit(b);return}
@@ -1739,10 +1727,7 @@ document.addEventListener('click',e=>{if(ui.view!=='uss')return;const t=e.target
   if(id==='ussSave'){saveText(((b.file||'').replace(/[^A-Za-z0-9_]/g,'')||'MySwatches')+'.json',ussJSON(b));return}
 });
 document.addEventListener('input',e=>{if(ui.view!=='uss')return;const t=e.target,b=ussCur();if(!b)return;
-  if(t.id==='ussName'){b.name=t.value;save();return}
-  if(t.id==='ussCount'||t.id==='ussCountN'){let v=Math.round(+t.value);if(!v)return;v=Math.max(1,Math.min(USS_MAX,v));b.gen.count=String(v);(t.id==='ussCount'?$('ussCountN'):$('ussCount')).value=v;$('ussCountWarn').innerHTML=ussCountWarn(v);save();return}
-  if(t.id==='ussOff'){b.gen.offset=+t.value;$('ussOffo').textContent=t.value;save();return}
-  if(t.id==='ussNDark'||t.id==='ussNLight'){const k=t.id==='ussNDark'?'ndark':'nlight';b.gen[k]=+t.value;$(t.id+'o').textContent=t.value;t.style.accentColor=safe(+t.value/100,0,0);save();return}
+  if(t.id==='ussName'){b.name=t.value;save();renderList();return}
   if(t.id==='ussFile'){b.file=t.value;save();return}
   if(t.dataset.gname){const g=b.groups.find(x=>x.id===t.dataset.gname);if(g){g.name=t.value;save()}return}
   if(t.dataset.sf){const f=ussFind(b,t.dataset.sid);if(!f)return;const k=t.dataset.sf;
@@ -1752,13 +1737,8 @@ document.addEventListener('input',e=>{if(ui.view!=='uss')return;const t=e.target
     save();return}});
 document.addEventListener('change',e=>{if(ui.view!=='uss')return;const t=e.target,b=ussCur();if(!b)return;
   if(t.id==='ussPick'){state.ussOpen=t.value;ui.ussSel=null;ui.ussTab=null;save();renderMain();return}
-  if(t.id==='ussPal'){b.gen.pal=t.value;save();return}
   if(t.id==='ussName'){renderMain();return}
   if(t.id==='ussFile'){b.file=t.value.replace(/[^A-Za-z0-9_]/g,'');save();renderMain();return}
-  if(t.id==='ussFixed'){b.gen.nval=t.checked?'fixed':'gap';save();renderMain();const el=$(t.id);if(el)el.focus();return}
-  if(t.id==='ussSrc'){b.gen.source=t.checked?'pal':'gen';save();renderMain();const el=$(t.id);if(el)el.focus();return}
-  if(t.id==='ussOne'){b.gen.grouping=t.checked?'one':'groups';save();renderMain();const el=$(t.id);if(el)el.focus();return}
-  if(t.id==='ussBal'||t.id==='ussSnap'){b.gen[t.id==='ussBal'?'balance':'snap']=t.checked?'on':'off';save();renderMain();const el=$(t.id);if(el)el.focus();return}
   const fl={ussActive:'active',ussAddP:'addP',ussAddS:'addS',ussRemP:'remP',ussRemS:'remS'}[t.id];if(fl){b[fl]=t.checked;save();renderMain();return}
   if(t.dataset.umove){ussMoveTo(b,t.dataset.umove,t.value);ussCommit(b);return}
   if(t.dataset.sf){const f=ussFind(b,t.dataset.sid);if(!f)return;const k=t.dataset.sf;
@@ -1801,40 +1781,300 @@ function paint(id,w,h,scale,f,near){const c=$(id);if(!c)return;c.width=w;c.heigh
   x.putImageData(img,0,0)}
 function render(){renderList();renderMain()}
 
+/* ---------- New palette workflow ----------
+   One view with four rows: purpose, style, tweaks, result. The palette stays pinned at the top (flTopHTML) and previews the option
+   under the pointer, the focus or, on touch, the middle of the screen (fl.hover). The generator is not changed: the settings are
+   ui.rand, plus uss (Satisfactory pairs), fams (number of families) and fl.adj (hues and kept roles of a school palette).
+   flBuild makes and caches a palette from settings; flVariants are its neighbours, each with one change. */
+const SUBJECTS=[['biology','Biology',145,['forestmorning','meadow','earthy']],['chemistry','Chemistry',185,['specimen','y2k','ocean']],['physics','Physics',255,['arctic','computing90','cyber']],['math','Math',280,['bauhaus','scandi','curfew']],['english','Language arts',20,['telegraph','artdeco','autumn']],['social','Social studies',65,['desertdusk','seventies','earthy']],['art','Art',345,['mexican','bauhaus','vapor']],['music','Music',312,['eighties','vapor','sixties']],['pe','Physical education',42,['volcanic','sixties','oceansunset']],['computing','Computing',220,['computing90','monoscreen','cyber']],['other','Other subject',100,['scandi','bauhaus','earthy']]];
+const PURPOSES=[['school','School subject','Slides and booklets for one subject, with 16 checked colour roles.'],['general','General palette','Pixel art, design, code or anything else.'],['uss','Satisfactory swatches','Primary and secondary colour pairs for the game.'],['blank','Blank palette','Add your own colours one at a time.']];
+const FLSTEPS=['Purpose','Style','Tweaks','Result'];
+const ROLENAME={ink:'Text',night:'Slide frame',leaf:'Main accent',moss:'Second accent',fern:'Bright accent',rust:'Warnings',soil:'Dark warning',amber:'Highlight',clay:'Block 1',olive:'Block 2',khaki:'Block 3',sage:'Block 4',stone:'Small text',pebble:'Lines',ash:'Blank lines',white:'Background'};
+const FAMOPTS=[['auto','Style'],...[1,2,3,4,5,6].map(n=>[String(n),String(n)])],NAMEOPTS=[['colours','Both colours'],['primary','First colour'],['group','Group + number']],PAIROPTS=[['tonal','Same hue'],['complement','Opposite'],['analogous','Next hue'],['neutral','Grey'],['same','Same']];
+const flNoAdj=()=>({main:null,second:null});
+const fl=ui.flow={on:false,step:0,purpose:null,subject:null,part:'feel',topic:'',hover:null,adj:flNoAdj(),hist:[],snap:null,lastT:'',name:'',otherName:'',otherHue:100,left:null};
+const flTurn=(a,b)=>((a-b+540)%360+360)%360-180,flSeed=()=>Math.floor(Math.random()*1e9),flDeg=h=>String(Math.round((h+360)%360));
+const flSubj=k=>k==='other'?['other',fl.otherName||'Other subject',fl.otherHue,SUBJECTS[SUBJECTS.length-1][3]]:SUBJECTS.find(s=>s[0]===k);
+const flTouch=()=>matchMedia('(hover:none)').matches||isPhone();
+const flGen=()=>fl.purpose!=='school',flUss=()=>fl.purpose==='uss',flReady=i=>i===0||!!fl.purpose&&fl.purpose!=='blank'&&(fl.purpose!=='school'||!!fl.subject);
+// words of the workflow for the generator's names
+const flShade=n=>n.replace(/\bramp\b/,'shades');
+const flStyle=k=>k==='none'?'Any colours':k.startsWith('pal:')?presetOf(k).name.replace(/ variant$/,''):presetOf(k).name;
+const flHueName=h=>[[15,'pink red'],[45,'red orange'],[75,'orange'],[105,'yellow'],[135,'yellow green'],[165,'green'],[215,'teal'],[235,'sky blue'],[275,'blue'],[310,'violet'],[340,'purple pink'],[361,'pink']].find(x=>h<x[0])[1];
+const flCopy=o=>({...o,uss:{...o.uss},locks:(o.locks||[]).slice(),customHues:(o.customHues||[]).slice()});
+/* ----- palettes from settings ----- */
+const flUss0=()=>({source:'gen',pal:null,count:'28',pairing:'tonal',dir:'auto',offset:40,contrast:'off',snap:'on',naming:'colours',grouping:'groups',balance:'on',band:'mid'});
+const flOwn=o=>(o.seeds||'').split(/[\s,;]+/).map(norm).filter(Boolean);
+// a set number of families: hues from more shuffles of the same style, at least 40, then 25, then 14 degrees apart
+const flFamOn=o=>!!o.fams&&o.fams!=='auto',flFamCache=new Map();
+function flFamHues(o,n){const b={...o,fams:'auto',spread:'auto',cvd:false,proj:false,legible:'off',seeds:'',customHues:[],locks:[]},key=n+JSON.stringify(b);if(flFamCache.has(key))return flFamCache.get(key);
+  const pool=[];for(let k=0;k<14;k++)pool.push(...(genRandom({...b,seed:(b.seed+k*7919)%1e9}).famH||[]));
+  const L=pool.length?[pool[0]]:[b.seed%360];for(const gap of [40,25,14])for(const h of pool){if(L.length>=n)break;if(L.every(x=>Math.abs(flTurn(x,h))>=gap))L.push(h)}
+  const v=L.map(flDeg);if(flFamCache.size>400)flFamCache.clear();flFamCache.set(key,v);return v}
+const flEff=o=>flFamOn(o)?{...o,spread:'custom',customHues:flFamHues(o,+o.fams)}:o;
+const flFams=o=>flFamOn(o)?o.fams:o.spread==='custom'&&(o.customHues||[]).length<=6?String((o.customHues||[]).length):REL[o.spread]?String(REL[o.spread].length):'auto';
+// ussGenerate reads ui.rand and writes into a set, so it gets these settings for a moment and a set that is not on the shelf
+function flPairs(o){const keep=ui.rand,sel=ui.ussSel,b={name:'Swatches',groups:[],gen:{...flUss0(),...o.uss,pal:o.preset.startsWith('pal:')?o.preset.slice(4):null}};
+  if(!b.gen.pal)b.gen.source='gen';ui.rand=flEff(o);try{ussGenerate(b,false)}finally{ui.rand=keep;ui.ussSel=sel}return b.groups}
+// school: the 16 roles, turned to the subject's hue when the style is more than 25 degrees away; own and kept colours go in last
+function flRoles(res,o,sub,adj){let R=unitFromRandom(res);const own=flOwn(o),main=adj.main??(own[0]?oklch(own[0]).H:null),second=adj.second??(own[1]?oklch(own[1]).H:null),hue=flSubj(sub)[2],lh=oklch(R.leaf).H,far=Math.abs(flTurn(lh,hue))>25;
+  if(main!=null||second!=null||far){const a=main??(far?hue:lh);let b=second??oklch(R.rust).H;if(second==null&&Math.abs(flTurn(b,a))<70)b=(a+150)%360;R=unitRotate(R,a,b)}
+  return{...R,...(own[0]?{leaf:own[0]}:{}),...(own[1]?{rust:own[1]}:{}),...(adj.keep||{})}}
+const flCache=new Map();
+function flBuild({o,sub,pur,adj}){const key=JSON.stringify([o,sub,pur,adj,sub==='other'?fl.otherHue:0]);if(flCache.has(key))return flCache.get(key);
+  const U=pur==='uss'?flPairs(o):null,res=U?U.map(g=>({name:g.name,colors:g.swatches.map(x=>x.p)})):genRandom(pur==='school'?o:flEff(o)),R=pur==='school'?flRoles(res,o,sub,adj):null;
+  if(!U&&!R)applyLocks(res,o.locks);
+  const m={o,sub,pur,adj,res,R,U,cols:R?UNIT_KEYS.map(k=>R[k]):res.flatMap(g=>g.colors)};
+  if(U){m.pairs=U.flatMap(g=>g.swatches);m.cols=m.pairs.flatMap(x=>[x.p,x.s]);m.cols.pairs=m.pairs}
+  if(flCache.size>600)flCache.clear();flCache.set(key,m);return m}
+// the palette on screen (no argument), or the one an option gives: [type, key]
+function flMake(h){let o=flCopy(ui.rand),sub=fl.subject,pur=fl.purpose,adj=fl.adj;
+  if(h){const[t,k]=h;if(t==='p'){pur=k;adj=flNoAdj()}else if(t==='s'){sub=k;o.preset=flSubj(k)[3][0];adj=flNoAdj()}else if(t==='y'){o.preset=k;adj=flNoAdj()}
+    else{const q=t==='v'?flVariants().find(v=>v.id===k):fl.hist[+k];if(q){o={...o,...q.o};adj=q.adj}}}
+  if(pur==='school'&&!sub)sub='biology';return flBuild({o,sub,pur,adj})}
+let flVKey='',flVList=[];
+function flVariants(){const o=ui.rand,key=JSON.stringify([fl.purpose,o,fl.adj,fl.subject,fl.otherHue]);if(key!==flVKey){flVList=flGen()?flNearGen():flNearSchool();flVKey=key}return flVList}
+const FLSAT=['muted','balanced','vivid'];
+function flNearGen(){const o=ui.rand,cur=flMake(),pre=presetOf(o.preset),L=[],seen=new Set([cur.cols.join()]),
+    si=FLSAT.indexOf(o.sat==='custom'?(o.satC<.06?'muted':o.satC<.12?'balanced':'vivid'):o.sat==='auto'?classify.sat(pre):o.sat),mood=o.mood==='auto'?classify.mood(pre):o.mood,
+    fh=((cur.U?genRandom(flEff(o)):cur.res).famH||[]).map(h=>Math.round((h+360)%360)),hold=d=>({fams:'auto',spread:'custom',customHues:fh.map(h=>flDeg(h+d))});
+  const add=(id,t,x)=>{const m=flBuild({o:{...flCopy(o),...x},sub:null,pur:fl.purpose,adj:fl.adj}),k=m.cols.join();if(!seen.has(k)){seen.add(k);L.push({id,t,o:x,adj:fl.adj,cols:m.cols})}};
+  if(o.temp!=='warm')add('warm','Warmer',{temp:o.temp==='cool'?'any':'warm'});if(o.temp!=='cool')add('cool','Cooler',{temp:o.temp==='warm'?'any':'cool'});
+  if(si<2)add('strong','More vivid',{sat:FLSAT[si+1]});if(si>0)add('soft','Softer',{sat:FLSAT[si-1]});
+  if(cur.U){const u=o.uss,pair=(id,t,x)=>add(id,t,{uss:{...u,...x}}),bd=['dark','mid','light'],bi=bd.indexOf(u.band);
+    [['tonal','Second colour: same hue'],['complement','Second colour: opposite'],['analogous','Second colour: next hue'],['neutral','Second colour: grey']].forEach(([k,t])=>{if(u.pairing!==k)pair('p'+k,t,{pairing:k})});
+    if(bi<2)pair('light','Lighter',{band:bd[bi<0?2:bi+1]});if(bi)pair('dark','Darker',{band:bd[bi<0?0:bi-1]})}
+  else{if(mood!=='light')add('light','Lighter',{mood:mood==='dark'?'full':'light'});if(mood!=='dark')add('dark','Darker',{mood:mood==='light'?'full':'dark'})}
+  if(fh.length&&fh.length<=6){add('turn','Turn the hues',hold(30));add('shade','Same hues, new shades',{...hold(0),seed:(o.seed*7+13)%1e9})}
+  if(!cur.U)add('ramp',o.ramps?'Looser colours':'Even shades',{ramps:!o.ramps});add('new','New mix',{seed:(o.seed*11+29)%1e9});return L}
+function flNearSchool(){const o=ui.rand,cur=flMake(),mh=oklch(cur.R.leaf).H,rh=oklch(cur.R.rust).H,hold={...fl.adj,main:mh,second:rh},si=FLSAT.indexOf(o.sat==='auto'?classify.sat(presetOf(o.preset)):o.sat),L=[],
+    to=(t,d)=>{const x=flTurn(t,mh);return(mh+Math.sign(x)*Math.min(Math.abs(x),d)+360)%360};
+  const add=(id,t,x,adj)=>{const m=flBuild({o:{...flCopy(o),...x},sub:fl.subject,pur:'school',adj});if(m.cols.join()!==cur.cols.join())L.push({id,t,o:x,adj,cols:m.cols})};
+  add('warm','Warmer main colour',{},{...hold,main:to(55,20)});add('cool','Cooler main colour',{},{...hold,main:to(235,20)});
+  if(si<2)add('strong','More vivid',{sat:FLSAT[si+1]},hold);if(si>0)add('soft','Softer',{sat:FLSAT[si-1]},hold);
+  if(o.mood!=='light')add('light','Lighter blocks',{mood:'light'},hold);if(o.mood!=='dark')add('dark','Darker blocks',{mood:'dark'},hold);
+  add('sec','Other second colour',{},{...hold,second:(rh+60)%360});add('mix','New blocks, same main',{seed:(o.seed*7+13)%1e9},hold);add('new','New mix',{seed:(o.seed*11+29)%1e9},{...flNoAdj(),...(fl.adj.keep?{keep:fl.adj.keep}:{})});return L}
+/* ----- parts of the view ----- */
+const flPairCell=x=>`<span style="background:linear-gradient(135deg,${x.p} 0 58%,${x.s} 58%)"></span>`;
+const flPairStrip=(ps,max,cls='')=>{const n=Math.min(max,ps.length);return `<span class="strip prs ${cls}" aria-hidden="true">${[...Array(n)].map((_,i)=>flPairCell(ps[Math.floor((i+.5)*ps.length/n)])).join('')}</span>`};
+const flStrip=(c,cls='')=>c.pairs?flPairStrip(c.pairs,9,cls):`<span class="strip ${cls}" aria-hidden="true">${c.map(x=>`<span style="background:${x}"></span>`).join('')}</span>`;
+function flSlide(m){const R=m.R;return `<div class="slide" aria-hidden="true" style="background:${R.white};border-color:${R.night};color:${R.ink}"><h5 style="color:${R.leaf}">${esc(flSubj(m.sub)[1])}</h5>
+  <div class="sl2"><div class="slt"><div>Key idea with a <span style="background:${R.amber};padding:0 3px">highlight</span><br><span style="color:${R.stone}">Supporting text</span></div><div class="ans" style="background:${R.leaf};color:#fff">Answer</div></div>
+  <div class="bl">${['clay','olive','khaki','sage'].map(k=>`<i style="background:${R[k]}"></i>`).join('')}</div></div>
+  <div class="slf"><b style="color:${R.rust}">Watch out</b><i style="background:${R.pebble}"></i><span style="color:${R.moss}">1 / 12</span></div></div>`}
+function flPvHTML(){const h=fl.hover,m=flMake(h),ph=isPhone(),said=h?(ph?'Preview':'Previewing'):ph?'Chosen':'Your choice',cap=(b,s,strip)=>`<div class="cap"><b>${b}</b><span>${s}</span></div>${strip}`;
+  if(!fl.purpose&&!h)return cap('Pick a purpose to start',flTouch()?'Tap an option to start':'Point at an option to preview it',flStrip([],'pal empty'));
+  if(m.pur==='blank')return cap('Blank palette','Starts empty',flStrip([],'pal empty'));
+  const name=esc((m.R?flSubj(m.sub)[1]+' · ':'')+flStyle(m.o.preset));if(m.U)return cap(name,`${said} · ${m.pairs.length} swatches`,flPairStrip(m.pairs,ph?12:28,'pal'));
+  const n=m.R&&fl.step<2?unitIssues(m.R).length:0;return cap(name,`${said} · ${n?n+' check'+(n>1?'s':'')+' to look at':m.cols.length+' colours'}`,flStrip(m.cols,'pal'))}
+function flMainBtn(){const b=(fa,t,n,p)=>`<button data-fa="${fa}" class="${p?'primary':''}" aria-label="${t}"><span class="wide">${t}</span><span class="narrow">${n}</span></button>`;
+  return `<div class="fact">${fl.step&&flReady(1)?`<button data-fa="shuffle" class="shuf" title="Another variation with the same settings (R)" aria-label="Shuffle">${icon('shuffle')}<span class="wide">Shuffle</span></button>`:''}${fl.purpose==='blank'?b('blank','Create blank palette','Create',1):fl.step===3?b('save',flUss()?'Save swatch set':'Save palette','Save',1):fl.step===2?b('skip','See the result','Result',1):b('skip','Skip to result','To result',0)}</div>`}
+const flTopHTML=()=>`<div class="ftop"><div class="fpv" id="fpv">${flPvHTML()}</div>${flMainBtn()}${fl.step>1?`<div class="lcheck" id="lcheck" role="status">${flCheckHTML(flMake())}</div>`:''}</div>`,flTopH=()=>document.querySelector('.ftop').offsetHeight;
+// repaints what follows a preview or a slider, and leaves the controls alone
+function flPaint(){const el=$('fpv');if(!el)return;const m=flMake(fl.hover),put=(id,h)=>{const x=$(id);if(x&&x.innerHTML!==h)x.innerHTML=h};
+  el.innerHTML=flPvHTML();if(m.R)put('lslide',flSlide(m));else if(fl.step===2)put('lfam',flFamRows(m));put('lcheck',flCheckHTML(m));
+  document.querySelectorAll('.flow .pv').forEach(x=>x.classList.remove('pv'));if(fl.hover){const c=document.querySelector(`[data-fo="${fl.hover.join(':')}"]`);if(c&&!c.classList.contains('on'))c.classList.add('pv')}}
+const flFamRows=m=>(m.U||m.res).map(g=>`<div class="famrow"><span>${esc(flShade(g.name))}</span>${m.U?flPairStrip(g.swatches,12):flStrip(g.colors)}</div>`).join('');
+const flLive=()=>{const m=flMake(fl.hover);return m.R?`<div id="lslide">${flSlide(m)}</div>`:`<div class="lfam" id="lfam">${flFamRows(m)}</div>`};
+// one line of checks; when more than one fails, the others open as a list
+function flCheckHTML(m){const L=m.R?unitIssues(m.R).map(t=>[1,esc(t.replace(/--(\w+)/g,(x,k)=>ROLENAME[k]?ROLENAME[k].toLowerCase():x).replace(/^./,c=>c.toUpperCase()))]):flChecks(m),bad=L.filter(x=>x[0]);
+  if(!L.length)return m.R?'<p>Every contrast and colour-blind check passes.</p>':'<p>No rules are on.</p>';
+  if(!bad.length)return `<p>${L.length>1?'Every rule passes.':L[0][1]}</p>`;const first=`<b>Check:</b> ${bad[0][1]}`;
+  return bad.length===1?`<p>${first}</p>`:`<details><summary>${first} <u>${bad.length-1} more</u></summary><ul>${bad.slice(1).map(x=>`<li>${x[1]}</li>`).join('')}</ul></details>`}
+function flChecks(m){const o=m.o,L=[],want=flFams(o),exact=m.U&&o.uss.source==='pal'&&o.preset.startsWith('pal:'),got=flFamOn(o)&&!exact?(m.U?genRandom(flEff(o)):m.res).filter(g=>!g.neutral).length:+want;
+  if(flFamOn(o)&&got!==+want)L.push([1,`This style gives ${got} colour ${got===1?'family':'families'} here, not ${want}.`]);
+  if(LEG[o.legible]){const aim=legAimOf(o),A=legAnchors(m.res,legHuesOf(o)),T=legTargets(m.res,A),S=legSides(T,aim,A),n=T.filter(c=>ratio(c,S.get(c)==='dk'?A.dk:A.lt)>=LEG[o.legible]).length;L.push([n<T.length,`${n} of ${T.length} colours reach ${LEG[o.legible]}:1 on their background.`])}
+  if(m.U){const t=+o.uss.contrast||0,low=t?m.pairs.filter(x=>ratio(x.p,x.s)<t-.01).length:0,flat=o.uss.pairing==='same'?0:m.pairs.filter(x=>dist(x.p,x.s)<.04).length;
+    if(t)L.push(low?[1,`${low} of ${m.pairs.length} pairs are below ${t}:1.`]:[0,`Every pair reaches ${t}:1.`]);if(flat)L.push([1,`${flat} pair${flat>1?'s':''} will look like one flat colour.`]);if(m.pairs.length>USS_SAFE)L.push([1,`The mod has ${USS_SAFE} slots.`])}
+  const apart=(keys,ok,bad)=>{const n=accIssues(m.cols,keys).length;L.push(n?[1,`${n} pair${n>1?'s':''} ${bad} Use fewer colours.`]:[0,ok])};
+  if(o.cvd)apart(['p','d','t'],'All colours stay apart for colour-blind viewers.','look alike for colour-blind viewers.');if(o.proj)apart(['proj'],'All colours stay apart on a projector.','look alike on a projector.');return L}
+const flCard=(t,k,title,note,on,cols)=>`<button type="button" class="fcard${on?' on':''}" data-fo="${t}:${k}" aria-pressed="${on}"><span><b>${esc(title)}</b>${on?'<span class="tick">Selected</span>':''}</span>${note?`<span class="note">${note}</span>`:''}${cols?flStrip(cols):''}</button>`;
+const flSec=(h,n,cards,big='',id='')=>`<section class="fsec"${id?` id="${id}"`:''}><h3>${h}</h3>${n?`<p class="note">${n}</p>`:''}<div class="fcards${big}">${cards}</div></section>`;
+/* step 1 */
+function flPurposeHTML(){return flSec('What is it for?','',PURPOSES.map(([k,t,n])=>flCard('p',k,t,n,fl.purpose===k,k==='blank'?null:flMake(['p',k]).cols)).join(''),' big')
+  +(fl.purpose==='school'?flSec('Which subject?','The subject sets the main hue and suggests styles. You can change both later.',SUBJECTS.map(([k])=>flCard('s',k,flSubj(k)[1],'',fl.subject===k,flMake(['s',k]).cols)).join(''),'','fSubj')+(fl.subject==='other'?flOtherHTML():''):'')}
+const flHueBar=()=>`<span class="hbar" aria-hidden="true">${[...Array(36)].map((_,i)=>`<i style="background:${safe(.62,.13,i*10+5)}"></i>`).join('')}</span>`;
+const flHueCtl=(id,label,h,mark)=>`<label class="huec"><span class="label">${label}</span><output id="${id}o">${flHueName(h)}</output>${flHueBar()}<input type="range" id="${id}" min="0" max="359" value="${Math.round(h)%360}">${mark!=null?`<span class="mark" style="left:calc(9px + (100% - 18px)*${mark/359})" aria-hidden="true"></span>`:''}</label>`;
+const flOtherHTML=()=>`<section class="fsec fother"><label class="label" for="oName">Subject name</label><input id="oName" autocomplete="off" value="${esc(fl.otherName)}" placeholder="For example, Drama">${flHueCtl('oHue','Subject colour',fl.otherHue)}<div class="row"><button class="primary" data-fa="useother">Use this subject</button></div></section>`;
+/* step 2: suggested styles, the built-in groups, then the user's palettes; the buttons on top jump to a group */
+function flStyleHTML(){const sug=fl.purpose==='school'?flSubj(fl.subject)[3]:[],now=ui.rand.preset,G=[];
+  if(sug.length)G.push(['Suggested for '+esc(flSubj(fl.subject)[1]),sug]);
+  [['Classic styles',null],...DRAWGROUPS.map(g=>[g,g])].forEach(([l,g])=>G.push([l,Object.keys(PRESETS).filter(k=>(PRESETS[k].grp||null)===g&&!sug.includes(k))]));
+  if(now.startsWith('coll:'))G.push(['From the collection',[now]]);
+  if(fl.purpose!=='school')G.push(['From your palettes',state.palettes.filter(p=>all(p).length).map(p=>'pal:'+p.id)]);
+  const L=G.filter(g=>g[1].length);
+  return `<nav class="fjump" aria-label="Go to a group of styles">${L.map((g,i)=>`<button data-fgroup="${i}">${g[0].replace(/ styles$/,'')}</button>`).join('')}</nav>`
+    +L.map((g,i)=>flSec(g[0],'',g[1].map(k=>flCard('y',k,flStyle(k),'',now===k,flMake(['y',k]).cols)).join(''),'','fg'+i)).join('')}
+/* step 3 */
+const flParts=()=>[...(flGen()?[['rules','Rules']]:[]),['feel','Find the feel'],['fine','Fine-tune']];
+const flTweaksHTML=()=>`<div class="ptabs" role="group" aria-label="Parts of this step">${flParts().map(([k,t])=>`<button data-part="${k}" class="${fl.part===k?'on':''}" aria-pressed="${fl.part===k}">${t}</button>`).join('')}</div>`+(fl.part==='rules'?flRulesHTML():fl.part==='feel'?flFeelHTML():flFineHTML());
+const flRng=(id,label,min,max,val,u='')=>`<label class="ctl"><span class="label">${label}</span><output id="${id}o">${val}${u}</output><input type="range" id="${id}" min="${min}" max="${max}" value="${val}"></label>`;
+const flSrc=()=>{const k=ui.rand.preset;return k.startsWith('pal:')?state.palettes.find(p=>p.id===k.slice(4)):null},flExact=()=>flUss()&&ui.rand.uss.source==='pal'&&!!flSrc();
+function flRulesHTML(){const o=ui.rand,G=o.uss,u=flUss(),fams=steps('fams','Colour families',FAMOPTS,flFams(o)),grey=tog('fNeutral','Include greys',o.neutral),leg=o.legible!=='off';
+  const body=u?`${flRng('uCount','Number of swatches',1,USS_MAX,+G.count)}${flExact()?'':fams+grey}${steps('ussg.contrast','Contrast in each pair',[['off','Off'],['3','3:1'],['4.5','4.5:1'],['7','7:1']],G.contrast,{off:G.pairing==='same'})}${tog('uOne','Put every swatch in one group',G.grouping==='one')}`
+    :`${fams}${flRng('fCount','Colours in total (about)',4,48,o.count)}${grey}${tog('fCvd','Safe for colour-blind viewers',o.cvd)}${tog('fProj','Clear on a projector',o.proj)}${steps('legible','Readability',[['off','Off'],['3','Large text'],['4.5','Text'],['7','Extra clear']],o.legible)}
+    ${leg?steps('legAim','Colours must read on',[['dark','Dark'],['balanced','Both'],['light','Light'],['none','Either']],legAimOf(o)):''}${leg&&o.neutral?tog('fLegHues','Measure against hues, not greys',legHuesOf(o)):''}`;
+  return `<div class="split"><div class="ctls2"><div class="fsec"><h3>What must the ${u?'swatch set':'palette'} do?</h3><p class="note">These rules stay on in the next parts.</p></div>${body}</div><div class="fside">${flLive()}</div></div>
+  <section class="fsec"><h3>Where next?</h3><div class="fcards big"><button class="fcard" data-part="feel"><b>Find the feel</b><span class="note">Pick from sets that are close to this one. Good if you do not know yet what you want.</span></button><button class="fcard" data-part="fine"><b>Fine-tune</b><span class="note">Advanced settings: ${u?'how the two colours pair, ':''}colour wheel, how the hues relate, even shades, greys and your own colours.</span></button></div></section>`}
+const flFeelHTML=()=>`<div class="split"><div class="fsec"><h3>Pick one that is closer</h3><p class="note">Each card changes one thing. Pick a card and you get a new set around it. Repeat until it is right.${flGen()?' Your rules stay on.':''}</p>
+  <div class="fcards vs">${flVariants().map(v=>flCard('v',v.id,v.t,'',false,v.cols)).join('')}</div></div>
+  <div class="fside">${flLive()}${fl.hist.length?`<div class="fsec"><h3>Go back to</h3><div class="hist">${fl.hist.map((q,i)=>`<button data-fo="b:${i}" aria-label="Go back to version ${i+1}: ${q.t}"><span>${i+1}. ${q.t}</span>${flStrip(q.cols)}</button>`).join('')}</div></div>`:''}</div></div>`;
+/* Fine-tune: [id, title, value now, controls] for each topic */
+const flCap=s=>s[0].toUpperCase()+s.slice(1),flPick=(v,L)=>(L.find(x=>x[0]===v)||L[0])[1],flRel=()=>REL_UI.includes(ui.rand.spread)?ui.rand.spread:'auto';
+const flRelIcon=v=>{const cross='<path d="M-3 0h6M0-3v6" stroke="currentColor" stroke-width="1.6"',dots=v==='auto'||v==='custom'?[]:REL[v]||[0];
+  return `<svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="8" fill="none" stroke="currentColor" stroke-opacity=".45" ${v==='custom'?'stroke-dasharray="3 3"':''}/>${dots.map((a,i)=>{const[x,y]=hwPt(a,8);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i&&a?2.6:3.4}" fill="currentColor"/>`}).join('')}${v==='auto'?cross+' transform="rotate(45)"/>':v==='custom'?cross+'/>':''}</svg>`};
+function flHueTopic(){const o=ui.rand,S=hwState(),sp=resolvedSpread(o),pre=presetOf(o.preset),mine=o.customHues||[];
+  return `<div class="ctl full"><span class="label">How the hues relate</span><span></span><div class="rels full" data-step="spread" role="radiogroup" aria-label="How the hues relate">${RELS.map(([v,t])=>`<button type="button" class="rel${v===flRel()?' on':''}" data-v="${v}" role="radio" aria-checked="${v===flRel()}">${flRelIcon(v)}<span>${t}</span></button>`).join('')}</div></div>
+  <div class="hwrap"><div class="hwheel"><canvas id="hwPlane" aria-hidden="true"></canvas><svg id="hwOver" viewBox="-1 -1 2 2" aria-hidden="true"></svg><div id="hwCtl" class="hwctl${S.kind==='style'?' ro':''}" role="slider" tabindex="0" aria-label="${S.kind==='mono'?'Screen hue':S.kind==='custom'?'Turn all families':'Base hue'}" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div></div><div id="hwSide" class="hwside"></div></div>
+  ${sp==='custom'?`<div class="ctl full"><span class="label">Add or remove a hue</span><span></span><div class="chues full">${WHEEL12.map(([d,n])=>`<button type="button" class="chue${mine.includes(d)?' on':''}" data-chue="${d}" aria-pressed="${mine.includes(d)}"><span style="background:${safe(.72,.14,+d)}"></span>${n}</button>`).join('')}</div></div>`:''}
+  ${sp==='mono'?steps('monoHue','Screen hue',[['auto','Style default',safe(.72,.14,pre.win?pre.win[0][0]:140)],...MONOHUES.slice(1,-1).map(([v,t])=>[v,t,safe(.72,.14,+v)]),['custom','Wheel',safe(.72,.14,o.monoDeg)]],o.monoHue,{dots:true})+tog('fEmissive','Glowing display look',o.emissive):''}`}
+const flSat=()=>steps('sat','Saturation',[['auto','Style'],['muted','Muted'],['balanced','Balanced'],['vivid','Vivid'],...(ui.rand.sat==='custom'?[['custom','Wheel']]:[])],ui.rand.sat,{implied:classify.sat(presetOf(ui.rand.preset))});
+const flMood=label=>steps('mood',label,[['auto','Style'],['dark','Dark'],['full','Full range'],['light','Light']],ui.rand.mood,{implied:classify.mood(presetOf(ui.rand.preset))});
+const flTint=()=>steps('nStrength','Tint strength',[['auto','Style'],['none','Grey'],['subtle','Subtle'],['tinted','Tinted'],['strong','Strong']],ui.rand.nStrength,{implied:classify.nStrength(presetOf(ui.rand.preset)),off:!ui.rand.neutral});
+const flKeepGrid=(cells,n)=>`<div class="full fsec"><p class="note">Select a colour to keep it. A shuffle or a new card does not change it.</p><div class="keeps">${cells.map(([attr,c,on])=>`<button class="keepb${on?' on':''}" ${attr} style="background:${c};color:${textOn(c)}" aria-pressed="${on}" aria-label="Keep ${c}">${on?LOCKSVG:''}</button>`).join('')}</div>${n?`<button data-fa="unkeep" class="self">Let all go (${n})</button>`:''}</div>${flSeeds()}`;
+const flSeeds=()=>`<label class="ctl full"><span class="label">Add your own colours</span><span></span><input id="fSeeds" value="${esc(ui.rand.seeds)}" placeholder="#c4551f #1f6f78" class="full"></label>`;
+function flKeepTopic(){const m=flMake();if(m.R){const k=fl.adj.keep||{};return flKeepGrid(UNIT_KEYS.map(x=>[`data-krole="${x}"`,m.R[x],!!k[x]]),Object.keys(k).length)+'<p class="note full">The first colour becomes the main colour. The second becomes the colour for warnings and highlights.</p>'}
+  return flKeepGrid(m.res.flatMap(g=>g.colors).map((c,i)=>[`data-kslot="${i}" data-kc="${c}"`,c,m.res.lockAt.has(i)]),ui.rand.locks.length)}
+function flSrcTopic(){const o=ui.rand,u=flUss();return (u?tog('uExact','Use its exact colours',o.uss.source==='pal',{note:'Off: make new colours in its style.'}):'')
+  +(flExact()?'':`<div class="full fsec"><span class="label">Sub-palettes to use</span>${flSrc().groups.filter(g=>g.colors.length).map(g=>`<label class="tog"><input type="checkbox" role="switch" class="fsrc" data-g="${g.id}" ${!o.srcGroups||o.srcGroups.includes(g.id)?'checked':''}><span class="tk" aria-hidden="true"></span><span>${esc(g.name)}</span></label>`).join('')}</div>`)}
+function flPairTopic(){const G=ui.rand.uss,grey=G.pairing==='neutral',even=G.balance==='on',tint=G.ntint||'subtle',fixed=(G.nval||'fixed')==='fixed',snap=tog('uSnap','Keep second colours inside the palette',G.snap==='on');
+  return steps('ussg.pairing','Second colour is',PAIROPTS,G.pairing)
+  +(G.pairing==='same'?'<p class="note full">Both colours are the same, so there is nothing to set here.</p>'
+    :(grey?tog('uBal','Half darker, half lighter',even):'')+(grey&&even?'':steps('ussg.dir','Second colour goes',[['dark','Darker'],['auto','Auto'],['light','Lighter']],G.dir))
+    +(grey?steps('ussg.ntint','Grey tint',[['grey','None'],['subtle','Subtle'],['tinted','Tinted'],['style','Style']],tint)+tog('uFixed','Set the grey values directly',fixed):'')
+    +(grey&&fixed?flRng('uDark','Dark grey value',2,55,G.ndark??22)+flRng('uLight','Light grey value',45,98,G.nlight??86):flRng('uOff','Value gap',0,70,G.offset))+(!grey||tint==='style'?snap:''))
+  +(flExact()?'':steps('ussg.band','First colours',[['dark','Darker'],['mid','Mid tones'],['light','Lighter'],['full','Full range']],G.band))}
+function flTopics(){const o=ui.rand,src=flSrc(),exact=flExact(),sat=o.sat==='auto'?'Style':o.sat==='custom'?'Wheel':flCap(o.sat),mood=o.mood==='auto'?'Style':o.mood==='full'?'Full range':flCap(o.mood),tint=o.nStrength==='auto'?'Style':o.nStrength==='none'?'Grey':flCap(o.nStrength),own=flOwn(o).length;
+  if(!flGen()){const R=flMake().R,a=oklch(R.leaf).H,b=oklch(R.rust).H,sub=flSubj(fl.subject),n=Object.keys(fl.adj.keep||{}).length+Math.min(2,own);
+    return [['cols','Colours',flHueName(a)+', '+flHueName(b),()=>flHueCtl('hMain','Main colour',a,sub[2])+`<p class="note">The mark shows the usual colour for ${esc(sub[1])}.</p>`+flHueCtl('hSec','Second colour, for warnings and highlights',b)],
+      ['str','Strength',sat+', '+mood,()=>flSat()+flMood('Colour blocks')],['grey','Greys',tint,flTint],['keep','Kept colours',n?String(n):'None',flKeepTopic]]}
+  const T=[];if(flUss())T.push(['pair','Pairs',flPick(o.uss.pairing,PAIROPTS),flPairTopic]);
+  if(!exact)T.push(['hue','Hues',flPick(flRel(),RELS),flHueTopic],['str','Strength',sat+', '+(o.temp==='any'?'neutral':o.temp),()=>flSat()+steps('temp','Temperature',[['cool','Cool'],['any','Neutral'],['warm','Warm']],o.temp)],
+    ['light','Dark to light',mood+(o.ramps?', even steps':''),()=>flMood('Lightness')+tog('fRamps','Even steps from dark to light',o.ramps)+(o.ramps?flRng('fShift','Hue shift along the steps',0,40,o.shift,'°'):tog('fSortL','Sort by lightness',o.sortL))],
+    ['grey','Greys',o.neutral?tint:'Off',()=>o.neutral?'<div id="nTintWrap"></div>'+flTint():'<p class="note full">Greys are off in your rules.</p>']);
+  if(src)T.push(['src','Source palette',src.name,flSrcTopic]);
+  if(!flUss())T.push(['keep','Kept colours',o.locks.length+own?String(o.locks.length+own):'None',flKeepTopic]);
+  else{if(!exact)T.push(['seed','Own colours',own?String(own):'None',flSeeds]);T.push(['name','Names',flPick(o.uss.naming,NAMEOPTS),()=>steps('ussg.naming','Swatch names',NAMEOPTS,o.uss.naming)])}
+  return T}
+// on a phone the open topic replaces the list; on a wider screen the first topic is open at the start
+function flFineHTML(){if(flGen())lastRand=genRandom(ui.rand);const T=flTopics(),cur=T.find(t=>t[0]===fl.topic),c=cur||(isPhone()?null:T[0]),next=T[(T.indexOf(c)+1)%T.length];
+  return `<div class="ftune${cur?' open':''}"><nav class="tlist" aria-label="Settings">${T.map(t=>`<button data-topic="${t[0]}" class="${c===t?'on':''}" ${c===t?'aria-current="true"':''}><b>${t[1]}</b><span>${esc(t[2])}</span></button>`).join('')}</nav>
+  ${c?`<div class="tpanel"><div class="tback"><button data-topic="">All settings</button></div><h3>${c[1]}</h3><div class="ft urowc">${c[3]()}</div><div class="tnext"><button data-topic="${next[0]}">Next: ${next[1]}</button></div></div>`:''}<div class="fside">${flLive()}</div></div>`}
+/* step 4 */
+function flResultHTML(){const m=flMake();
+  return `<section class="fsec"><label class="label" for="fName">Name</label><span class="fnamew"><input id="fName" class="fname" autocomplete="off" value="${esc(fl.name||flFreeName(m))}">${icon('pen')}</span></section>`
+  +(m.R?`<div class="split"><div class="fside">${flLive()}</div><section class="fsec"><h3>Colour roles</h3><div class="froles">${ROLES.map(([k])=>{const c=unitCheck(m.R,k);return `<div><i style="background:${m.R[k]}"></i><span><b>${ROLENAME[k]}</b><br><span class="note">${k} · ${m.R[k]}</span></span><span class="pill ${c.kind==='fill'?'':c.ok?'ok':'bad'}">${c.tag}</span></div>`}).join('')}</div></section></div>`
+    :m.U?m.U.map(g=>`<section class="fsec"><h3>${esc(g.name)}</h3><div class="utiles">${g.swatches.map(x=>`<div class="ut"><i style="background:linear-gradient(135deg,${x.p} 0 58%,${x.s} 58%)"></i><span>${esc(x.name)}</span></div>`).join('')}</div></section>`).join('')
+    :m.res.map(g=>`<section class="fsec"><h3>${esc(flShade(g.name))}</h3><div class="gstrip">${g.colors.map(c=>`<button class="gs" style="background:${c}" data-copy="${c}" aria-label="Copy ${c}" title="${esc(colorName(c))} · ${c}"></button>`).join('')}</div></section>`).join(''))}
+function flFreeName(m){const n=(m.R?flSubj(m.sub)[1]+' · ':'')+flStyle(m.o.preset);return freeName(n,m.U?state.uss||[]:state.palettes)}
+// the value of each finished row
+function flSum(i){const o=ui.rand,u=o.uss;if(i===0)return fl.purpose?PURPOSES.find(p=>p[0]===fl.purpose)[1]+(fl.purpose==='school'&&fl.subject?': '+flSubj(fl.subject)[1]:''):'';if(!flReady(i)||i===3)return'';if(i===1)return flStyle(o.preset);
+  const look=[o.temp!=='any'&&o.temp,!['auto','custom'].includes(o.sat)&&o.sat,!['auto','full'].includes(o.mood)&&o.mood].filter(Boolean),n=flFams(o);
+  return [look.length&&look.join(', ')+' colours',o.mood==='full'&&'full range',o.sat==='custom'&&'own saturation',flUss()&&u.count+' swatches',flUss()&&u.contrast!=='off'&&'pairs '+u.contrast+':1',flGen()&&n!=='auto'&&n+(n==='1'?' family':' families'),o.cvd&&'colour-blind safe',o.proj&&'projector',o.legible!=='off'&&'readable '+o.legible+':1',fl.purpose==='school'&&(fl.adj.main!=null||fl.adj.second!=null)&&'own hues'].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())||'As the style'}
+// second choices at the end of a step; the main button is at the pinned palette
+function flMore(i){const src=flSrc(),b=i===3?(flUss()?(state.uss||[]).some(x=>ussAll(x).length)&&`<button data-fa="addset">Add to “${esc(ussCur().name)}”</button>`:flGen()?src&&`<button data-fa="addsrc">Add to “${esc(src.name)}”</button>`:'<button data-fa="exptheme">Export theme</button>'):i===2&&fl.part==='feel'?'<button data-part="fine">Next: Fine-tune</button>':'';return b?`<div class="row">${b}</div>`:''}
+const flLeftHTML=()=>fl.left&&fl.step===0&&!fl.purpose?`<section class="fleft" aria-label="Unfinished palette"><span><b>Unfinished: ${esc(fl.left.name)}</b>${flStrip(fl.left.cols)}</span><button class="primary" data-fa="resume">Continue</button><button data-fa="fresh">Start again</button></section>`:'';
+function flowHTML(){if(flUss())ui.ussg=ui.rand.uss;const body=[flPurposeHTML,flStyleHTML,flTweaksHTML,flResultHTML];
+  return `<div class="flow"><div class="fhead"><h2>New palette</h2><button class="ghost" data-fa="close">Close</button></div>${flLeftHTML()}${flTopHTML()}${FLSTEPS.map((t,i)=>{const on=i===fl.step,ok=flReady(i);return `<section class="frow${on?' on':''}"><button data-fstep="${i}" aria-expanded="${on}" ${ok?'':'disabled'}><b>${t}</b><span>${esc(flSum(i))}</span><span>${on||!ok?'':i<fl.step?'Change':'Open'}</span></button>${on?`<div class="in">${body[i]()}${flMore(i)}</div>`:''}</section>`}).join('')}</div>`}
+/* ----- moves between the steps ----- */
+const flTop=()=>{const m=$('main');if(isPhone()||m.getBoundingClientRect().top<0)m.scrollIntoView({block:'start'})};
+function flGo(i){fl.step=i;fl.hover=null;renderMain();flTop();const h=document.querySelector(`.frow [data-fstep="${i}"]`);if(h)h.focus({preventScroll:true})}
+// draws again at the same scroll position and gives the focus back
+function flKeep(sel){const y=scrollY;renderMain();scrollTo(0,y);const e=sel&&document.querySelector(sel);if(e)e.focus({preventScroll:true})}
+function flStart(){if(fl.on)flPark();$('toast').classList.remove('show','act');if(isPhone()&&side.open)openSide(false);flCache.clear();flFamCache.clear();flVKey='';ui.view='flow';
+  Object.assign(ui.rand,{preset:'none',temp:'any',spread:'auto',sat:'auto',mood:'auto',nStrength:'auto',nTint:'auto',count:16,cvd:false,proj:false,uss:flUss0(),fams:'auto',legible:'off',legAim:'balanced',legHues:false,ramps:true,shift:15,sortL:true,neutral:true,srcGroups:null,monoHue:'auto',emissive:true,locks:[],baseHue:'auto',baseLock:false,seeds:'',seed:flSeed()});
+  Object.assign(fl,{purpose:null,subject:null,name:'',topic:'',otherName:'',otherHue:100});flReset();flGo(0)}
+// new purpose, subject or style: the tweaks start again
+function flReset(){Object.assign(fl,{adj:flNoAdj(),hist:[],snap:null,part:flGen()?'rules':'feel'})}
+// opens the workflow at Tweaks with one style (from the collection, or a palette's Generate tab)
+function flFrom(preset,srcGroups=null){flStart();fl.purpose='general';ui.rand.preset=preset;ui.rand.srcGroups=srcGroups;flReset();flGo(2)}
+function flSkip(){if(!fl.purpose||fl.purpose==='blank')fl.purpose='general';if(!flGen()&&!fl.subject)fl.subject='biology';
+  if(fl.step<1&&ui.rand.preset==='none'){const ks=flGen()?Object.keys(PRESETS).slice(1):flSubj(fl.subject)[3];ui.rand.preset=ks[Math.floor(Math.random()*ks.length)]}flGo(3)}
+function flShuffle(){ui.rand.seed=flSeed();flKeep('[data-fa=shuffle]')}
+/* an unfinished palette is kept in memory until a new one replaces it or the page closes */
+function flPark(){if(!fl.purpose||fl.purpose==='blank')return false;const{left,hover,...f}=fl;fl.left={o:flCopy(ui.rand),f,cols:flMake().cols,name:fl.name||flStyle(ui.rand.preset)};return true}
+function flResume(){const L=fl.left;if(!L)return;flCache.clear();Object.assign(ui.rand,flCopy(L.o));Object.assign(fl,L.f,{left:null});$('toast').classList.remove('show','act');ui.view='flow';flGo(fl.step)}
+// called by renderMain: any way out of the workflow without Save keeps the palette
+function flLeave(){if(!fl.on)return;fl.on=false;if(flPark())toast('Palette not saved',{undoable:true,undo:flResume})}
+const flSnap=()=>({t:fl.hist.length?fl.lastT:'Start',o:flCopy(ui.rand),adj:fl.adj,cols:flMake().cols});
+function flPart(p){if(p===fl.part)return;fl.hover=null;
+  if(p==='feel'&&fl.snap&&fl.snap.cols.join()!==flMake().cols.join()){fl.hist=[...fl.hist,fl.snap];fl.lastT=fl.part==='rules'?'New rules':'Fine-tuned'}
+  if(p!=='feel')fl.snap=flSnap();
+  // the wheel needs real hues, so a number of families becomes its own set of hues
+  if(p==='fine'&&flGen()&&flFamOn(ui.rand))Object.assign(ui.rand,{customHues:flEff(ui.rand).customHues.slice(),fams:'auto',spread:'custom'});
+  fl.part=p;renderMain();const e=document.querySelector(`.ptabs [data-part="${p}"]`);e.focus({preventScroll:true});const y=e.closest('.frow').getBoundingClientRect().top;if(y<0||y>innerHeight*.6)scrollBy(0,y-flTopH()-8)}
+function flPickOption(id){const i=id.indexOf(':'),t=id.slice(0,i),k=id.slice(i+1),o=ui.rand;fl.hover=null;
+  if(t==='v'||t==='b'){const q=t==='v'?flVariants().find(v=>v.id===k):fl.hist[+k];if(!q)return;fl.hist=t==='v'?[...fl.hist,flSnap()]:fl.hist.slice(0,+k);fl.lastT=q.t;Object.assign(o,q.o);o.uss={...o.uss};fl.adj=q.adj;return flKeep('.vs .fcard')}
+  if(t==='y'){Object.assign(o,{preset:k,srcGroups:null,locks:[],neutral:presetOf(k).neutral!==false});o.uss.source='gen';fl.name='';flReset();return flGo(2)}
+  if(t==='s'){fl.subject=k;fl.name='';o.preset=flSubj(k)[3][0];flReset();if(k!=='other')return flGo(1)}
+  if(t==='p'){fl.purpose=k;if(k!=='school')fl.subject=null;Object.assign(o,{sat:'auto',mood:'auto',temp:'any',nStrength:'auto',cvd:false,proj:false,legible:'off',fams:'auto',spread:'auto',locks:[],seeds:'',srcGroups:null,uss:flUss0()});flReset();if(k==='general'||k==='uss')return flGo(1)}
+  flKeep(`.fcard[data-fo="${id}"]`);const s=k==='school'&&$('fSubj');if(s&&s.getBoundingClientRect().bottom>innerHeight)s.scrollIntoView({block:'center'})}
+/* ----- ways to finish ----- */
+// the saved palette: focus on its name, and on a phone a message with its colours
+function flLanded(m,n){toast('Saved '+n);flTop();const h=document.querySelector('#main #ussName,#main h2');if(h){if(h.tagName==='H2')h.tabIndex=-1;h.focus({preventScroll:true})}
+  if(isPhone()){const el=$('toast');el.innerHTML=`<span>Saved ${esc(n)}</span>${flStrip(m.cols)}`;el.classList.add('sv');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600)}}
+const flDone=()=>{fl.on=false;fl.left=null};
+function flSave(){const m=flMake(),n=$('fName').value.trim()||flFreeName(m);flDone();
+  if(m.U){const b=ussNew(n);b.file=n.replace(/[^A-Za-z0-9_]/g,'')||'MySwatches';b.gen={...b.gen,...m.o.uss};b.groups=m.U.map(g=>({...g,swatches:g.swatches.map(s=>({...s}))}));(state.uss=state.uss||[]).push(b);state.ussOpen=b.id;ui.ussTab='arrange';ui.view='uss'}
+  else{const np=m.R?newUnitPal(n,m.R):{id:uid(),name:n,updated:Date.now(),groups:m.res.map(g=>({id:uid(),name:flShade(g.name),colors:g.colors.slice()}))};state.palettes.push(np);state.open=np.id;ui.view=m.R?'theme':'swatches'}
+  ui.sel.clear();save();render();flLanded(m,n)}
+function flAddToSet(){const b=ussCur(),m=flMake();flDone();snapshot();b.groups=b.groups.concat(m.U.map(g=>({...g,id:uid(),swatches:g.swatches.map(s=>({...s,id:uid()}))})));ui.ussTab='arrange';ui.view='uss';save();render();toast('Added '+m.pairs.length+' swatches to '+b.name,{undoable:true});flTop()}
+function flAddToSource(){const p=flSrc(),ng=flMake().res.map(g=>({id:uid(),name:flShade(g.name)+' (generated)',colors:g.colors.slice()}));flDone();snapshot();p.groups.push(...ng);ui.landedG=ng.map(g=>g.id);state.open=p.id;ui.view='swatches';ui.sw.view='groups';touch(p);toast('Added '+ng.length+' sub-palettes to '+p.name,{undoable:true});flTop()}
+function newBlank(){flDone();ui.view='swatches';const np={id:uid(),name:'Untitled palette',updated:Date.now(),groups:[{id:uid(),name:'Main',colors:[]}]};state.palettes.push(np);state.open=np.id;ui.sel.clear();save();render();inlineRename(np.name,v=>{np.name=v;touch(np)});revealMain()}
+/* ----- events ----- */
+const FLACT={skip:flSkip,shuffle:flShuffle,save:flSave,blank:newBlank,resume:flResume,addset:flAddToSet,addsrc:flAddToSource,close(){ui.view='swatches';renderMain()},fresh(){fl.left=null;flKeep('.fcard')},
+  useother(){ui.rand.preset=flSubj('other')[3][0];flGo(1)},unkeep(){if(flGen())ui.rand.locks=[];else fl.adj={...fl.adj,keep:{}};flKeep('.keepb')},
+  exptheme(){const n=$('fName').value.trim()||flFreeName(flMake());saveText(slug(n)+'-colours.css',unitCSS({name:n,unit:{roles:flMake().R}}))}};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='newPal'){flStart();return}if(ui.view!=='flow')return;const d=t.dataset,o=ui.rand;
+  if(d.fa)FLACT[d.fa]();else if(d.fo)flPickOption(d.fo);else if(d.fstep)flGo(+d.fstep);else if(d.part)flPart(d.part);
+  else if(d.fgroup){const s=$('fg'+d.fgroup);s.scrollIntoView({block:'start'});s.querySelector('.fcard').focus({preventScroll:true});fl.hover=null;flPaint()}
+  else if(d.topic!=null){fl.topic=d.topic;flKeep(d.topic?`.tlist [data-topic="${d.topic}"]`:'.tlist button');if(isPhone()){const y=document.querySelector('.ftune').getBoundingClientRect().top-flTopH()-8;if(y<0)scrollBy(0,y);const b=d.topic&&document.querySelector('.tback button');if(b)b.focus({preventScroll:true})}}
+  else if(d.kslot){const i=+d.kslot,at=flMake().res.lockAt.get(i);o.locks=at!=null?o.locks.filter((_,j)=>j!==at):[...o.locks,{slot:i,c:d.kc}];flKeep(`[data-kslot="${i}"]`)}
+  else if(d.krole){const k={...(fl.adj.keep||{})};if(k[d.krole])delete k[d.krole];else k[d.krole]=flMake().R[d.krole];fl.adj={...fl.adj,keep:k};flKeep(`[data-krole="${d.krole}"]`)}});
+const FLTOGGLE={fCvd:'cvd',fProj:'proj',fNeutral:'neutral',fRamps:'ramps',fSortL:'sortL',fEmissive:'emissive',fLegHues:'legHues'},FLUSSTOG={uBal:['balance','on','off'],uExact:['source','pal','gen'],uOne:['grouping','one','groups'],uSnap:['snap','on','off'],uFixed:['nval','fixed','gap']};
+document.addEventListener('change',e=>{if(ui.view!=='flow')return;const t=e.target,id=t.id,o=ui.rand;
+  if(FLTOGGLE[id]){o[FLTOGGLE[id]]=t.checked;if(id==='fNeutral')o.nTint='auto';flKeep('#'+id)}
+  else if(FLUSSTOG[id]){const[k,on,off]=FLUSSTOG[id];o.uss[k]=t.checked?on:off;flKeep('#'+id)}
+  else if(id==='hwRand'){o.baseHue=flDeg(hwState().base);o.baseSeed=o.seed;o.baseLock=!t.checked;flKeep('#hwRand')}
+  else if(id==='fSeeds')flKeep();
+  else if(t.classList.contains('fsrc')){const bs=[...document.querySelectorAll('.fsrc')],on=bs.filter(b=>b.checked).map(b=>b.dataset.g);if(!on.length){t.checked=true;toast('Keep at least one sub-palette');return}o.srcGroups=on.length===bs.length?null:on;o.nTint='auto';flKeep(`.fsrc[data-g="${t.dataset.g}"]`)}});
+const FLRANGE={fCount:v=>ui.rand.count=v,fShift:v=>ui.rand.shift=v,uCount:v=>ui.rand.uss.count=String(v),uOff:v=>ui.rand.uss.offset=v,uDark:v=>ui.rand.uss.ndark=v,uLight:v=>ui.rand.uss.nlight=v,hMain:v=>fl.adj={...fl.adj,main:v},hSec:v=>fl.adj={...fl.adj,second:v},oHue:v=>fl.otherHue=v};
+document.addEventListener('input',e=>{if(ui.view!=='flow')return;const t=e.target,id=t.id;
+  if(FLRANGE[id]){FLRANGE[id](+t.value);$(id+'o').textContent=t.closest('.huec')?flHueName(+t.value):t.value+(id==='fShift'?'°':'');flPaint();if(id==='oHue')document.querySelector('[data-fo="s:other"] .strip').outerHTML=flStrip(flMake().cols)}
+  else if(id==='fSeeds'){ui.rand.seeds=t.value;updateRandom();flPaint()}
+  else if(id==='fName')fl.name=t.value;
+  else if(id==='oName'){fl.otherName=t.value.trim();flPaint()}});
+// previews: pointer, keyboard focus, and on touch the option nearest the middle of the free space while the page scrolls
+const flHover=h=>{if((h&&h.join(':'))===(fl.hover&&fl.hover.join(':')))return;fl.hover=h;flPaint()},flOption=c=>{const s=c.dataset.fo,i=s.indexOf(':');return c.classList.contains('on')?null:[s.slice(0,i),s.slice(i+1)]};
+document.addEventListener('pointerover',e=>{if(ui.view!=='flow'||e.pointerType==='touch')return;const c=e.target.closest('[data-fo]');flHover(c&&flOption(c))});
+document.addEventListener('focusin',e=>{if(ui.view!=='flow')return;const c=e.target.closest('[data-fo]');if(c&&c.matches(':focus-visible'))flHover(flOption(c))});
+let flFrame=0;
+document.addEventListener('scroll',()=>{if(ui.view!=='flow'||!flTouch()||fl.step>2||fl.step===2&&fl.part!=='feel')return;cancelAnimationFrame(flFrame);flFrame=requestAnimationFrame(()=>{const pv=$('fpv');if(!pv)return;
+  const y=(Math.max(pv.getBoundingClientRect().bottom,0)+innerHeight)/2-40;let best=null,bd=200;document.querySelectorAll('.fcard[data-fo]').forEach(c=>{const r=c.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-y);if(d<bd){bd=d;best=c}});if(best)flHover(flOption(best))})},true);
 document.addEventListener('click',e=>{
   const jl=e.target.closest('a[data-jump]');if(jl){e.preventDefault();const h=$(jl.dataset.jump);if(h)h.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   const t=e.target.closest('button');if(!t)return;const p=cur();
-  if(t.id==='undoBtn'){$('toast').classList.remove('show','act');doUndo();return}
-  if(t.dataset.open){state.open=t.dataset.open;ui.sel.clear();ui.edit=null;ui.tg={a:null,b:null};if(ui.view==='random'||ui.view==='uss'||ui.view==='collection')ui.view='swatches';save();render();revealMain();return}
+  if(t.id==='undoBtn'){if(!doUndo())$('toast').classList.remove('show','act');return}
+  if(t.id==='sbFold'){openSide(!side.open);return}
+  if(t.dataset.sbtab){unfoldTo(t.dataset.sbtab==='find'?'secFind':'secBackup');return}
+  if(t.dataset.set){if(nameFirst(t))return;state.ussOpen=t.dataset.set;ui.view='uss';ui.ussTab='arrange';ui.ussSel=null;save();render();revealMain();return}
+  if(t.dataset.open){if(nameFirst(t))return;state.open=t.dataset.open;ui.sel.clear();ui.edit=null;ui.tg={a:null,b:null};if(['uss','flow','collection'].includes(ui.view))ui.view='swatches';save();render();revealMain();return}
   if(t.id==='expFile'||t.id==='expFile2'){saveText('palette-shelf-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'palette-shelf',version:SCHEMA,palettes:state.palettes,uss:state.uss||[]},null,1));return}
   if(t.dataset.rest){const d=ui.pendingRestore;ui.pendingRestore=null;$('restAsk').innerHTML='';if(!d||t.dataset.rest==='no')return;restoreBackup(d,t.dataset.rest==='replace');return}
-  if(t.id==='openUss'){ui.view='uss';ui.ussTab=null;ui.ussSel=null;renderMain();revealMain();return}
   if(t.id==='openColl'){ui.view='collection';renderMain();revealMain();return}
   if(t.id==='cClose'){ui.view='swatches';renderMain();return}
   if(t.dataset.cadd){collAdd(t.dataset.cadd);document.querySelector(`[data-cadd="${t.dataset.cadd}"]`)?.focus({preventScroll:true});return}
   if(t.dataset.cseed){collSeed(t.dataset.cseed);return}
   if(t.dataset.ccat||t.dataset.chue2){const k=t.dataset.ccat?'ccat':'chue2',v=t.dataset[k];if(k==='ccat')ui.coll.cat=v;else ui.coll.hue=v;renderMain();document.querySelector(`[data-${k}="${v}"]`)?.focus({preventScroll:true});return}
-  if(t.id==='openRandom'){ui.view='random';ui.rand.name='';renderMain();const n=$('rName');if(n){n.focus({preventScroll:true});n.select()}revealMain();return}
-  if(t.id==='rClose'){ui.view='swatches';renderMain();return}
-  if(t.id==='rShuffle'){ui.rand.seed=Math.floor(Math.random()*1e9);ui.rand.name='';renderMain();return}
-  if(t.id==='rAddSrc'){const sp=state.palettes.find(x=>x.id===presetOf(ui.rand.preset).fromPalette);if(!sp)return;const ng=lastRand.map(g=>({id:uid(),name:g.name+' (generated)',colors:g.colors.slice()}));sp.groups.push(...ng);ui.landedG=ng.map(g=>g.id);state.open=sp.id;ui.view='swatches';ui.sw.view='groups';ui.rand.seed=Math.floor(Math.random()*1e9);ui.rand.locks=[];touch(sp);toast('Added '+lastRand.length+' sub-palettes to '+sp.name);return}
-  if(t.id==='genToRand'&&p){ui.rand.preset='pal:'+p.id;ui.rand.srcGroups=ui.scope==='all'||!p.groups.some(g=>g.id===ui.scope)?null:[ui.scope];ui.rand.spread='auto';ui.rand.nTint='auto';ui.rand.neutral=true;ui.view='random';renderMain();return}
-  if(t.id==='rSave'&&ui.rand.make==='unit'&&lastUnit){readRand();const np=newUnitPal($('rName').value.trim()||defName(ui.rand),lastUnit);state.palettes.push(np);state.open=np.id;ui.view='theme';ui.tg={a:null,b:null};ui.rand.name='';ui.rand.locks=[];ui.rand.seed=Math.floor(Math.random()*1e9);save();render();toast('Saved '+np.name);return}
-  if(t.id==='rExport'&&lastUnit){readRand();const n=$('rName').value.trim()||defName(ui.rand);saveText(slug(n)+'-colours.css',unitCSS({name:n,unit:{roles:lastUnit}}));return}
-  if(t.id==='rSave'){readRand();const np={id:uid(),name:$('rName').value.trim()||defName(ui.rand),updated:Date.now(),groups:lastRand.map(g=>({id:uid(),name:g.name,colors:g.colors.slice()}))};state.palettes.push(np);state.open=np.id;ui.view='swatches';ui.fresh=true;ui.rand.name='';ui.rand.locks=[];ui.rand.seed=Math.floor(Math.random()*1e9);save();render();toast('Saved '+np.name);return}
-  const stp=t.closest('[data-step]');if(stp&&t.dataset.v!=null){if(t.disabled)return;const k=stp.dataset.step;if(k.includes('.')){const[a,b]=k.split('.');ui[a][b]=t.dataset.v;if(a==='ussg')save()}else ui.rand[k]=t.dataset.v;if(k==='monoHue'&&t.dataset.v!=='custom'&&t.dataset.v!=='auto')ui.rand.monoDeg=+t.dataset.v;renderMain();const nb=document.querySelector(`[data-step="${k}"] .st.on`);if(nb)nb.focus();return}
+  if(t.id==='genToRand'&&p){flFrom('pal:'+p.id,ui.scope==='all'||!p.groups.some(g=>g.id===ui.scope)?null:[ui.scope]);return}
+  const stp=t.closest('[data-step]');if(stp&&t.dataset.v!=null){if(t.disabled)return;const k=stp.dataset.step;if(k.includes('.')){const[a,b]=k.split('.');ui[a][b]=t.dataset.v}else ui.rand[k]=t.dataset.v;if(k==='monoHue'&&t.dataset.v!=='custom'&&t.dataset.v!=='auto')ui.rand.monoDeg=+t.dataset.v;renderMain();const nb=document.querySelector(`[data-step="${k}"] .on`);if(nb)nb.focus({preventScroll:true});return}
   if(t.dataset.chue){const d=t.dataset.chue,c=ui.rand.customHues=(ui.rand.customHues||[]).slice();const i=c.indexOf(d);i<0?c.push(d):c.splice(i,1);ui.rand.nTint='auto';renderMain();const nb=document.querySelector(`[data-chue="${d}"]`);if(nb)nb.focus();return}
   if(t.dataset.view){ui.view=t.dataset.view;renderMain();return}
-  if(t.dataset.lock!=null){const s=+t.dataset.lock,o=ui.rand,at=lastRand.lockAt?.get(s);
-    if(at!=null)o.locks=o.locks.filter((_,i)=>i!==at);else{const c=lastRand.flatMap(g=>g.colors)[s];if(c)o.locks=[...o.locks,{slot:s,c}]}
-    updateRandom();document.querySelector(`[data-lock="${s}"]`)?.focus({preventScroll:true});return}
-  if(t.dataset.unlockall!=null){ui.rand.locks=[];updateRandom();$('rShuffle')?.focus({preventScroll:true});return}
   if(t.dataset.copy){copy(t.dataset.copy);return}
   if((t.id==='accFixCvd'||t.id==='accFixProj')&&p){const proj=t.id==='accFixProj',keys=['p','d','t',...(proj?['proj']:[])],lo=proj?.16:.02,hi=proj?.9:.99;
     const groups=p.groups.filter(g=>g.colors.length).map(g=>({name:g.name,colors:g.colors.slice()}));if(proj)accBoost(groups,lo,hi);const left=accRepair(groups,keys,{lo,hi});
     const np={id:uid(),name:p.name+(proj?' (projector-ready)':' (colour-blind safe)'),updated:Date.now(),groups:groups.map(g=>({id:uid(),name:g.name,colors:[...new Set(g.colors)]}))};state.palettes.push(np);state.open=np.id;ui.view='analysis';ui.scope='all';save();render();
     toast(left?'Saved '+np.name+'. '+left+' pair'+(left>1?'s':'')+' could not be separated':'Saved '+np.name);return}
-  if(t.id==='addUnit'){ui.rand.make='unit';ui.view='random';ui.rand.name='';renderMain();revealMain();return}
   if((t.id==='unitExport'||t.id==='tExport')&&p&&p.unit){saveText(slug(p.name)+'-colours.css',unitCSS(p));return}
   if(t.id==='tCopy'&&p&&p.unit){const tx=unitCSS(p);navigator.clipboard.writeText(tx).then(()=>toast('Copied the theme colours'),()=>toast('Select the text and copy it'));return}
   if(t.id==='tShuffle'){const a=Math.floor(Math.random()*360),b=(a+140+Math.floor(Math.random()*81))%360;ui.tg={a,b};[['tHueA',a],['tHueB',b]].forEach(([id,v])=>{$(id).value=v;$(id+'o').textContent=v+'°'});updateTheme();return}
@@ -1851,7 +2091,6 @@ document.addEventListener('click',e=>{
   if(t.id==='selMoveTo'&&p&&ui.sel.size){const g=p.groups.find(g=>g.id===$('selTarget').value);if(!g)return;const cs=[...ui.sel];snapshot();p.groups.forEach(x=>{if(x!==g)x.colors=x.colors.filter(c=>!ui.sel.has(c))});cs.forEach(c=>{if(!g.colors.includes(c))g.colors.push(c)});ui.sel.clear();touch(p);toast('Moved '+cs.length+' colours to '+g.name,{undoable:true});return}
   if(t.id==='genNew'&&p){const np={id:uid(),name:p.name+' · '+GEN[ui.gen.mode][0],updated:Date.now(),groups:lastGen.map(g=>({id:uid(),name:g.name,colors:g.colors.slice()}))};state.palettes.push(np);state.open=np.id;ui.view='swatches';ui.fresh=true;ui.scope='all';save();render();toast('Saved as a new palette');return}
   if(t.id==='genAdd'&&p){const tag=GEN[ui.gen.mode][0].toLowerCase(),ng=lastGen.map(g=>({id:uid(),name:g.name+' ('+tag+')',colors:g.colors.slice()}));p.groups.push(...ng);ui.landedG=ng.map(g=>g.id);ui.view='swatches';ui.sw.view='groups';touch(p);toast('Added '+lastGen.length+' sub-palette'+(lastGen.length>1?'s':''));return}
-  if(t.id==='addPal'){ui.view='swatches';const np={id:uid(),name:'Untitled palette',updated:Date.now(),groups:[{id:uid(),name:'Main',colors:[]}]};state.palettes.push(np);state.open=np.id;ui.sel.clear();save();render();inlineRename(np.name,v=>{np.name=v;touch(np)});revealMain();return}
   if(t.id==='exp'){const s=JSON.stringify({palettes:state.palettes,uss:state.uss||[]});$('io').value=s;navigator.clipboard.writeText(s).then(()=>toast('Backup copied'),()=>{$('io').select();toast('Select and copy the text')});return}
   if(t.id==='imp'){const d=readBackup($('io').value);if(!d){toast('That text is not a Palette Shelf backup');return}askRestore(d);return}
   if(!p)return;
@@ -1952,9 +2191,9 @@ document.addEventListener('change',e=>{const t=e.target,p=cur();if(!p||!p.unit)r
 document.addEventListener('paste',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;const fs=[...(e.clipboardData?.files||[])].filter(isImage);if(fs.length){e.preventDefault();importFiles(fs)}});
 document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length)importFiles(e.dataTransfer.files)});
-document.addEventListener('change',e=>{if(e.target.id==='expGroup'){ui.exp.group=e.target.value;renderMain();return}if(e.target.id==='swSelect'){ui.sw.select=e.target.checked;renderMain();return}if(e.target.closest&&e.target.closest('#randPanel'))return;if(e.target.id==='scope'){ui.scope=e.target.value;renderMain();return}if(e.target.id==='gMode'){ui.gen.mode=e.target.value;renderMain();return}if(e.target.id==='gShBase'){ui.gen.shBase=e.target.value;renderMain();return}if(e.target.id==='gpl'){importFiles(e.target.files);e.target.value='';return}if(e.target.id==='sortPal'){ui.sortPal=e.target.value;renderList()}});
-document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#randPanel')){if(e.target.classList.contains('srcg')){const bs=[...document.querySelectorAll('.srcg')],on=bs.filter(b=>b.checked).map(b=>b.dataset.g);if(!on.length){e.target.checked=true;toast('Keep at least one sub-palette');return}ui.rand.srcGroups=on.length===bs.length?null:on;ui.rand.nTint='auto';renderMain();return}if(e.target.id==='rPreset'){ui.rand.preset=e.target.value;ui.rand.srcGroups=null;ui.rand.neutral=presetOf(e.target.value).neutral;ui.rand.nTint='auto';ui.rand.emissive=e.target.value==='monoscreen'||ui.rand.emissive;renderMain();return}readRand();if(['rRamps','rNeutral','rLegHues','hwRand'].includes(e.target.id)){renderMain();return}if(e.target.id!=='rName')updateRandom();return}const gk={gSteps:'steps',gExt:'ext',gRamp:'ramp',gShift:'shift',gRot:'rot',gChroma:'chroma'}[e.target.id];if(gk){ui.gen[gk]=+e.target.value;$(e.target.id+'o').textContent=e.target.value+e.target.dataset.unit;updateGen();return}if(e.target.id==='search'){ui.q=e.target.value;renderList()}if(e.target.id==='cSearch'){ui.coll.q=e.target.value;updateColl()}});
-document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('st')&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const bs=[...e.target.parentNode.children].filter(b=>!b.disabled),i=bs.indexOf(e.target),d=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1,n=bs[i+d];if(n)n.click();return}if(e.key!=='Enter')return;const id=e.target.id;if(id==='rName'){e.preventDefault();e.target.blur();return}else if(id==='newGroup')$('addGroup').click();else if(id==='renIn')$('okRen').click();else if(id.startsWith('hex-'))document.querySelector(`[data-add="${id.slice(4)}"]`).click()});
+document.addEventListener('change',e=>{if(e.target.id==='expGroup'){ui.exp.group=e.target.value;renderMain();return}if(e.target.id==='swSelect'){ui.sw.select=e.target.checked;renderMain();return}if(e.target.id==='scope'){ui.scope=e.target.value;renderMain();return}if(e.target.id==='gMode'){ui.gen.mode=e.target.value;renderMain();return}if(e.target.id==='gShBase'){ui.gen.shBase=e.target.value;renderMain();return}if(e.target.id==='gpl'){importFiles(e.target.files);e.target.value='';return}if(e.target.id==='sortPal'){ui.sortPal=e.target.value;renderList()}});
+document.addEventListener('input',e=>{const gk={gSteps:'steps',gExt:'ext',gRamp:'ramp',gShift:'shift',gRot:'rot',gChroma:'chroma'}[e.target.id];if(gk){ui.gen[gk]=+e.target.value;$(e.target.id+'o').textContent=e.target.value+e.target.dataset.unit;updateGen();return}if(e.target.id==='search'){ui.q=e.target.value;renderList()}if(e.target.id==='cSearch'){ui.coll.q=e.target.value;updateColl()}});
+document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('st')&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const bs=[...e.target.parentNode.children].filter(b=>!b.disabled),i=bs.indexOf(e.target),d=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1,n=bs[i+d];if(n)n.click();return}if(e.key!=='Enter')return;const id=e.target.id;if(id==='fName'||id==='oName'){e.preventDefault();e.target.blur();return}else if(id==='newGroup')$('addGroup').click();else if(id==='renIn')$('okRen').click();else if(id.startsWith('hex-'))document.querySelector(`[data-add="${id.slice(4)}"]`).click()});
 // colour editor fields
 document.addEventListener('input',e=>{const t=e.target,ed=ui.edit;if(!ed||!t.id||!t.id.startsWith('ced'))return;
   if(t.id==='cedPick')cedSet(norm(t.value),'pick');
@@ -1972,26 +2211,118 @@ document.addEventListener('keydown',e=>{const t=e.target;
   if(e.key==='Escape'){closeTop(t);return}
   if(e.ctrlKey||e.metaKey||e.altKey||typing(t))return;
   const k=e.key;
-  if(k==='/'){e.preventDefault();$('search').focus();$('search').select();return}
-  if(k==='n'||k==='N'){e.preventDefault();$('addPal').click();return}
-  if(k==='r'||k==='R'){e.preventDefault();if(ui.view==='random')$('rShuffle')?.click();else $('openRandom').click();return}
+  if(k==='/'){e.preventDefault();if(!side.open)unfoldTo('secFind');$('search').focus();$('search').select();return}
+  if(k==='b'||k==='B'){e.preventDefault();openSide(!side.open);return}
+  if(k==='n'||k==='N'){e.preventDefault();$('newPal').click();return}
+  if(k==='r'||k==='R'){e.preventDefault();if(ui.view!=='flow')flStart();if(fl.step&&flReady(1))flShuffle();else flSkip();return}
   if(k==='c'||k==='C'){e.preventDefault();$('openColl').click();return}
   if((k==='e'||k==='E')&&$('exportBtn')){e.preventDefault();$('exportBtn').click();return}
-  if(k==='?'){e.preventDefault();toast('Keys: / search · N new palette · R random or shuffle · C collection · E export · Ctrl+Z undo · Esc close · Alt+arrows move a swatch');return}});
+  if(k==='?'){e.preventDefault();toast('Keys: / search · B fold the side bar · N new palette · R random palette or shuffle · C collection · E export · Ctrl+Z undo · Esc close · Alt+arrows move a swatch');return}});
 // Esc, and the Back button in the Android build: close the top-most open thing. Returns false when nothing was open.
 function closeTop(t){
+  if(theme.open){themeMenu(false,true);return true}
   if(ui.edit){const c=ui.edit.c;ui.edit=null;renderMain();document.querySelector(`.sw[data-c="${c}"] .chip`)?.focus();return true}
   if(ui.pendingRestore){ui.pendingRestore=null;$('restAsk').innerHTML='';return true}
   if($('confirm')&&$('confirm').innerHTML){$('confirm').innerHTML='';return true}
-  if(ui.exp.open&&ui.view!=='random'&&ui.view!=='uss'&&ui.view!=='collection'){ui.exp.open=false;renderMain();$('exportBtn')?.focus();return true}
+  if(ui.view==='flow'){if(t&&typing(t))t.blur();else{ui.view='swatches';renderMain()}return true}
+  if(ui.exp.open&&ui.view!=='uss'&&ui.view!=='collection'){ui.exp.open=false;renderMain();$('exportBtn')?.focus();return true}
   if(t&&t.id==='cSearch'&&t.value){t.value='';ui.coll.q='';updateColl();return true}
-  if(ui.view==='random'||ui.view==='uss'||ui.view==='collection'){if(t&&typing(t)&&t.id!=='rName'&&t.id!=='cSearch')return false;ui.view='swatches';renderMain();return true}
+  if(ui.view==='uss'||ui.view==='collection'){if(t&&typing(t)&&t.id!=='cSearch')return false;ui.view='swatches';renderMain();return true}
   if(t&&t.id==='search'){t.blur();return true}
   return false}
 function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
-function paintThemeBtn(){try{window.PaletteShelfAndroid&&PaletteShelfAndroid.setTheme(isDark())}catch(e){}const b=$('themeBtn');if(!b)return;const l=isDark()?'Switch to light mode':'Switch to dark mode';b.textContent=isDark()?'☀ Light':'☾ Dark';b.title=l;b.setAttribute('aria-label',l)}
-try{const t=localStorage.getItem('palette-shelf-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
-document.addEventListener('click',e=>{if(e.target.closest('#themeBtn')){const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('palette-shelf-theme',t)}catch(err){}paintThemeBtn();renderMain()}});
+/* ---------- Theme menu ----------
+   Mode (light, dark or the system's) and a colour set for the app itself, both kept on this device outside the shelf data.
+   APPVARS repeats the amber values of :root. The other sets turn their hue and keep their lightness; edgeOf keeps the edges of
+   controls at 3:1 or more on both backgrounds. */
+const APPVARS={light:{bg:'#fff4e4',panel:'#ffe6c2',fg:'#140300',muted:'#582c00',line:'#ffca86',edge:'#a7754f',accent:'#613400'},dark:{bg:'#140300',panel:'#331600',fg:'#ffca86',muted:'#d1883d',line:'#582c00',edge:'#9f5b00',accent:'#f29e00'}};
+const APPSETS=[['amber','Amber'],['forest','Forest',150,.8],['ocean','Ocean',235,.8],['plum','Plum',335,.8],['grey','Grey',70,.12]];
+const theme={open:false,set:'amber'};
+function edgeOf(v){const o=oklch(v.muted),d=oklch(v.bg).L>.5?1:-1;let e=v.muted;for(let i=1;i<80;i++){const c=safe(o.L+d*i*.01,o.C,o.H);if(Math.min(ratio(c,v.bg),ratio(c,v.panel))<3.15)break;e=c}return e}
+function appVars(id,mode){const[,,h,k]=APPSETS.find(s=>s[0]===id),v=APPVARS[mode];if(h==null)return v;
+  const r=Object.fromEntries(Object.entries(v).map(([n,c])=>{const o=oklch(c);return[n,safe(o.L,o.C*k,h)]}));r.edge=edgeOf(r);return r}
+function paintThemeBtn(){const dark=isDark(),st=document.documentElement.style;try{window.PaletteShelfAndroid&&PaletteShelfAndroid.setTheme(dark)}catch(e){}
+  if(!st)return;const v=appVars(theme.set,dark?'dark':'light');Object.keys(v).forEach(n=>theme.set==='amber'?st.removeProperty('--'+n):st.setProperty('--'+n,v[n]));if(theme.open)drawTheme()}
+function drawTheme(){const m=document.documentElement.dataset.theme||'system',mode=isDark()?'dark':'light',p=$('thPop');
+  p.innerHTML=`<h3>Mode</h3><div class="thm" role="group" aria-label="Mode">${[['light','Light'],['dark','Dark'],['system','System']].map(([v,t])=>`<button data-thm="${v}" class="${v===m?'on':''}" aria-pressed="${v===m}">${t}</button>`).join('')}</div>
+  <h3>Colours</h3><div class="ths" role="group" aria-label="Colours">${APPSETS.map(([v,t])=>{const c=appVars(v,mode);return `<button data-ths="${v}" class="${v===theme.set?'on':''}" aria-pressed="${v===theme.set}"><span class="strip" aria-hidden="true">${['bg','panel','line','accent','fg'].map(k=>`<span style="background:${c[k]}"></span>`).join('')}</span><span>${t}</span></button>`}).join('')}</div>`;placeTheme()}
+function placeTheme(){const p=$('thPop'),r=$('themeBtn').getBoundingClientRect(),h=p.offsetHeight,w=p.offsetWidth,beside=r.width<80;
+  p.style.left=Math.max(8,Math.min(innerWidth-w-8,beside?r.right+8:r.left))+'px';p.style.top=Math.max(8,beside?Math.min(innerHeight-h-8,r.bottom-h):r.top-h>=16||r.bottom+h+8>innerHeight?r.top-h-8:r.bottom+8)+'px'}
+function themeMenu(open,focus){theme.open=open;hideTip();$('themeBtn').setAttribute('aria-expanded',open);$('thPop').hidden=!open;if(open)drawTheme();if(focus)(open?$('thPop').querySelector('.on'):$('themeBtn')).focus()}
+// mode or colours of the app: a short cross-fade of the page for a pointer, at once for the keyboard
+function setLook(e,change,focus){const go=()=>{change();paintThemeBtn();renderMain();$('thPop').querySelector(focus).focus({preventScroll:true})};if(e.detail&&document.startViewTransition)document.startViewTransition(go);else go()}
+const keepLook=(k,v)=>{try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}};
+document.addEventListener('click',e=>{const t=e.target.closest('button');
+  if(t&&t.id==='themeBtn')themeMenu(!theme.open,true);
+  else if(t&&t.dataset.thm)setLook(e,()=>{const v=t.dataset.thm,d=document.documentElement.dataset;if(v==='system')delete d.theme;else d.theme=v;keepLook('palette-shelf-theme',v==='system'?'':v)},'[data-thm].on');
+  else if(t&&t.dataset.ths)setLook(e,()=>{theme.set=t.dataset.ths;keepLook('palette-shelf-colours',theme.set==='amber'?'':theme.set)},'[data-ths].on');
+  else if(theme.open&&!e.target.closest('#thPop'))themeMenu(false)});
+document.addEventListener('scroll',e=>{if(theme.open&&e.target!==$('thPop'))placeTheme()},true);
+if($('side')){addEventListener('resize',()=>{if(theme.open)themeMenu(false)});side.open=!isPhone();paintSide()}
+/* ---------- Motion ----------
+   The page is drawn at once; this part compares the page before and after a click and animates only the difference.
+   Colours travel: a chosen card to the pinned palette, a saved palette to the shelf. A step takes 0.75 to 0.8 s, a panel 0.3 to 0.4 s.
+   Keyboard actions and reduced motion get a fade of 0.1 to 0.2 s. A slider or the colour wheel changes the palette with no motion. */
+if($('main')){
+const EASE='cubic-bezier(0.42,0,0.3,1)',live=new Set(),ghosts=new Set();let keys=false,last=null,wait=0,dragged=-1e4,held=false;
+const soft=()=>keys||matchMedia('(prefers-reduced-motion:reduce)').matches,q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],box=e=>e.getBoundingClientRect(),seen=r=>r.bottom>0&&r.top<innerHeight&&r.width>0;
+// every animation starts here, so the next click can finish the ones that still run
+function run(el,frames,duration,{easing=EASE,delay=0,fill='backwards',moves=false}={}){const a=el.animate(frames,{duration,delay,easing,fill});a.moves=moves;live.add(a);const end=()=>live.delete(a);a.finished.then(end,end);return a}
+const fade=(el,ms=120)=>run(el,[{opacity:0},{opacity:1}],ms,{easing:'linear'}),bump=(el,scale,ms)=>run(el,[{transform:'none'},{transform:scale},{transform:'none'}],ms);
+function ghost(el,r,host){el.classList.add('mghost');el.setAttribute('aria-hidden','true');if(!host)Object.assign(el.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});(host||document.body).append(el);ghosts.add(el);return el}
+const drop=el=>{el.remove();ghosts.delete(el)},settle=()=>{live.forEach(a=>a.cancel());live.clear();ghosts.forEach(drop)},strip=()=>q('#fpv>.strip.pal:not(.mghost)');
+/* 1. the pinned palette: the new colours wipe in from the left over the old ones */
+const drag=e=>{if(e.target.type==='range'||e.type.startsWith('pointer')&&(e.buttons||e.type==='pointerdown')&&e.target.closest&&e.target.closest('.hwheel'))dragged=performance.now()};
+['input','change','pointerdown','pointermove'].forEach(t=>addEventListener(t,drag,true));
+function palette(){const s=strip();if(!s){last=null;return}const html=s.innerHTML;if(last===html)return;const old=last,delay=wait,pre=!!fl.hover;last=html;wait=0;s.parentNode.querySelectorAll('.mghost').forEach(drop);
+  if(old==null||performance.now()-dragged<300)return;
+  const g=s.cloneNode(false);g.innerHTML=old;Object.assign(g.style,{position:'absolute',left:s.offsetLeft+'px',top:s.offsetTop+'px',width:s.offsetWidth+'px',height:s.offsetHeight+'px',margin:0});ghost(g,null,s.parentNode);let a;
+  if(soft())a=run(g,[{opacity:1},{opacity:0}],pre?100:180,{easing:'linear',fill:'both'});
+  else{g.style.maskImage=g.style.webkitMaskImage='linear-gradient(90deg,transparent 45%,#000 55%)';g.style.maskSize=g.style.webkitMaskSize='220% 100%';
+    a=run(g,[{maskPosition:'100% 0',webkitMaskPosition:'100% 0'},{maskPosition:'0% 0',webkitMaskPosition:'0% 0'}],pre?220:800,{delay:pre?0:delay,fill:'both'})}
+  a.finished.then(()=>drop(g),()=>{})}
+new MutationObserver(palette).observe($('main'),{childList:true,subtree:true});
+/* 2. a strip of colours travels to its new place */
+function fly(from,to,ms,done){const r=from.r,g=ghost(from.el,r);g.style.transformOrigin='0 0';g.style.margin=0;
+  run(g,[{transform:'none'},{transform:`translate(${to.left-r.left}px,${to.top-r.top}px) scale(${to.width/r.width},${to.height/r.height})`}],ms,{fill:'both'}).finished.then(()=>{drop(g);if(done)done()},()=>{})}
+const itemId=b=>b.dataset.open||b.dataset.set;
+function before(t){const s=strip(),card=t.closest('.fcard'),cs=card&&card.querySelector('.strip');
+  return{t,view:ui.view,step:fl.step,part:fl.part,open:side.open,menu:!$('thPop').hidden,rows:qa('.frow').map(e=>box(e).top),card:cs?{r:box(cs),el:cs.cloneNode(true),c:box(card)}:null,pv:s?{r:box(s),el:s.cloneNode(true)}:null,main:box($('main')).left,side:box($('side')).width,ids:new Set(qa('#side .item').map(itemId))}}
+/* 3. after the click */
+function after(b){const d=b.t.dataset;
+  if(b.open!==side.open)return isPhone()||soft()||foldBar(b);
+  if(!$('thPop').hidden&&!b.menu)return soft()?fade($('thPop')):run($('thPop'),[{opacity:0,transform:'scale(.9)',transformOrigin:'0 100%'},{opacity:1,transform:'none',transformOrigin:'0 100%'}],320);
+  if(b.view==='flow'&&ui.view!=='flow'){const it=qa('#side .item').find(i=>!b.ids.has(itemId(i)));if(it)landed(b,it);return}
+  if(ui.view!=='flow')return;
+  const body=q('.frow.on .in');if(!body)return;
+  if(b.view!=='flow')return fade(body,soft()?160:550);
+  if(fl.step!==b.step)return soft()?fade(body):stepTo(b,body);
+  if(fl.part!==b.part||d.topic!=null){const el=d.topic!=null?q(d.topic?'.tpanel':'.tlist'):q('.ptabs')?.nextElementSibling,P=['rules','feel','fine'],on=d.topic!=null?d.topic!=='':P.indexOf(fl.part)>P.indexOf(b.part);
+    return el&&(soft()?fade(el):run(el,[{opacity:0,transform:`translateX(${on?28:-28}px)`},{opacity:1,transform:'none'}],380))}
+  if(/^[vb]:/.test(d.fo||''))newCards(b)}
+function foldBar(b){const main=$('main'),el=$('side'),w=box(el).width,root=document.documentElement.style;root.overflowX='clip';
+  run(main,[{transform:`translateX(${b.main-box(main).left}px)`},{transform:'none'}],600).finished.then(()=>root.overflowX='',()=>root.overflowX='');
+  if(w>b.side)run(el,[{clipPath:`inset(0 ${w-b.side}px 0 0)`},{clipPath:'inset(0 0 0 0)'}],600);fade($('sbPanel'),600)}
+function landed(b,item){const st=item.querySelector('.strip');if(!seen(box(item))&&!isPhone())item.scrollIntoView({block:'nearest'});const r=box(st);
+  if(soft())fade(item);else if(b.pv&&seen(r)&&seen(b.pv.r)){run(st,[{opacity:0},{opacity:0}],950);fly(b.pv,r,950,()=>bump(item,'scale(1.025)',500))}
+  else run(item,[{transform:'translateY(-48px)',opacity:0},{transform:'none',opacity:1}],600)}
+function stepTo(b,body){const cs=[...body.querySelectorAll('.fcard,.ctl,.froles>div')].filter(x=>seen(box(x))).slice(0,8),to=strip(),lim=innerHeight*.8;
+  qa('.frow').forEach((r,i)=>{const dy=(b.rows[i]??box(r).top)-box(r).top;if(Math.abs(dy)>2)run(r,[{transform:`translateY(${Math.max(-lim,Math.min(lim,dy))}px)`},{transform:'none'}],800,{moves:true})});
+  if(!cs.length)fade(body,500);
+  cs.forEach((c,i)=>run(c,[{opacity:0,transform:`translateY(${i<2?16:9}px)`},{opacity:1,transform:'none'}],i<2?500:410,{delay:240*Math.pow(i/8,.7),moves:true}));
+  if(b.card&&to&&seen(b.card.r)&&fl.step>b.step)fly(b.card,box(to),750,()=>{const x=strip();if(x)bump(x,'scaleY(1.07)',450)})}
+// a new round of cards spreads out from the chosen one
+function newCards(b){const cs=qa('.vs .fcard'),o=b.card?b.card.c:{left:0,top:0,width:0,height:0},x=o.left+o.width/2,y=o.top+o.height/2;if(soft())return cs.forEach(c=>run(c,[{opacity:.25},{opacity:1}],120,{easing:'linear'}));
+  cs.forEach(c=>{const r=box(c),far=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);run(c,[{opacity:.3,transform:'scale(.97)'},{opacity:1,transform:'none'}],410,{delay:Math.min(250,Math.sqrt(far)*9.5),moves:true})});
+  if(b.card&&strip()&&seen(b.card.r))fly(b.card,box(strip()),700)}
+function menuOut(){const p=$('thPop');if(theme.open||soft())return;p.hidden=false;p.inert=true;const end=()=>{p.inert=false;p.hidden=!theme.open};
+  run(p,[{opacity:1,transform:'none',transformOrigin:'0 100%'},{opacity:0,transform:'scale(.97)',transformOrigin:'0 100%'}],150,{fill:'both'}).finished.then(end,end)}
+// a card that moves under a still pointer must not start a preview; a real move of the pointer does
+addEventListener('pointerover',e=>{if(e.isTrusted&&[...live].some(a=>a.moves)){held=true;e.stopImmediatePropagation()}},true);
+addEventListener('pointermove',e=>{keys=false;if(held){held=false;e.target.dispatchEvent(new PointerEvent('pointerover',{bubbles:true,pointerType:e.pointerType}))}},true);
+addEventListener('pointerdown',()=>{keys=false},true);addEventListener('keydown',()=>{keys=true},true);
+addEventListener('click',e=>{const t=e.target.closest('button');keys=e.detail===0;if(!$('thPop').hidden)requestAnimationFrame(menuOut);if(!t)return;settle();const b=before(t);wait=b.card?500:0;requestAnimationFrame(()=>{wait=0;after(b)})},true)}
+try{const t=localStorage.getItem('palette-shelf-theme');if(t)document.documentElement.dataset.theme=t;const c=localStorage.getItem('palette-shelf-colours');if(APPSETS.some(s=>s[0]===c))theme.set=c}catch(e){}
 render();paintThemeBtn();
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{paintThemeBtn();if(ui.view==='analysis')renderMain()})}catch(e){}
 </script>
