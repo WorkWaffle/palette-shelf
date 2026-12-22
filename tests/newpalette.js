@@ -59,5 +59,12 @@ async function run(browser,w){const phone=w<800,H=phone?780:900,p=await browser.
   await start('blank');const nb=await ev(()=>state.palettes.length);await click('.fact .primary');ok('blank',await ev(n=>state.palettes.length===n+1&&!!$('renIn'),nb));
   await p.keyboard.press('Escape');await ev(()=>document.activeElement.blur());await p.keyboard.press('r');await still();const r0=await pv();ok('R makes a palette',await ev(()=>fl.step===3&&fl.purpose==='general'&&ui.rand.preset!=='none'));await p.keyboard.press('r');await still();ok('R again shuffles',r0!==await pv());
   await p.keyboard.press('n');await still();ok('N starts again and keeps it',await ev(()=>fl.step===0)&&await p.locator('.fleft').count()===1);await click('[data-fa=fresh]');ok('Start again',await p.locator('.fleft').count()===0);
+  // motion: a click moves the rows and the colours, a slider and reduced motion do not
+  await ev(()=>{const o=Element.prototype.animate;window.moves=[];Element.prototype.animate=function(k,d){if(k.some(x=>x.transform&&x.transform!=='none'))moves.push(d.duration);return o.call(this,k,d)}});
+  const moved=async f=>{await ev(()=>{moves.length=0});await f();await p.waitForTimeout(80);await still();return ev(()=>moves.length)};
+  await start('general');ok('a chosen style moves',await moved(()=>p.click('[data-fo="y:ocean"]'))>1&&await ev(()=>Math.max(...moves)===800));
+  const box=await p.locator('#fCount').boundingBox();ok('a slider does not',await moved(async()=>{await p.mouse.move(box.x+40,box.y+box.height/2);await p.mouse.down();await p.mouse.move(box.x+90,box.y+box.height/2,{steps:4});await p.mouse.up()})===0);
+  await p.emulateMedia({reducedMotion:'reduce'});ok('reduced motion does not',await moved(()=>p.click('.fact [data-fa=skip]'))===0);await p.emulateMedia({reducedMotion:null});
+  await click('.fact [data-fa=save]');ok('no copies left',await ev(()=>!document.querySelector('.mghost')));
   await p.close()}
 (async()=>{const b=await chromium.launch();await Promise.all(widths.map(w=>run(b,w).catch(e=>{failed++;console.log('FAIL',w,String(e.stack).slice(0,600))})));await b.close();console.log(failed?failed+' failed':'all passed');process.exit(failed?1:0)})();

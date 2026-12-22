@@ -17,7 +17,7 @@ app.whenReady().then(async()=>{const w=new BrowserWindow({width:1300,height:1200
  await js("document.getElementById('exportBtn').click()");
  await js("document.getElementById('rename').click()");await wait(40);console.log('C confirm',await js("getComputedStyle(document.querySelector('#confirm>*')).animationName"));
  await js("document.getElementById('noRen')&&document.getElementById('noRen').click()");
- await js("document.getElementById('newPal').click();document.querySelector('[data-fo=\"p:general\"]').click();document.querySelector('[data-fo=\"y:ocean\"]').click();document.querySelector('.fact [data-fa=skip]').click();document.querySelector('[data-fa=save]').click();");await wait(40);
+ await js("document.getElementById('dupPal').click()");await wait(40);
  console.log('S fresh',await js("JSON.stringify({n:document.querySelectorAll('.sw.enter').length,anim:getComputedStyle(document.querySelector('.sw.enter')).animationName,delay:getComputedStyle(document.querySelectorAll('.sw.enter')[3]).animationDelay,flag:ui.fresh})"));
  await wait(400);await js("renderMain()");console.log('S rerender no replay',await js("document.querySelectorAll('.sw.enter').length"));
  // 4 landed

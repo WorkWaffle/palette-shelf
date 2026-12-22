@@ -377,6 +377,8 @@ input[type=range]{height:24px}.tog{min-height:24px}.stepctl{align-content:start}
 /* a small slide in the 16 roles */
 .slide{aspect-ratio:16/9;box-sizing:border-box;border-radius:6px;display:grid;grid-template-rows:auto 1fr auto;gap:4%;padding:4.5%;border:6px solid;font-size:15px;line-height:1.3;overflow:hidden}.slide h5{margin:0;font-size:1.55em;line-height:1.1}
 .slide .sl2{display:grid;grid-template-columns:1.35fr 1fr;gap:5%;min-height:0}.slide .slt{display:grid;gap:6%}.slide .ans{align-self:end;justify-self:start;padding:5px 9px;border-radius:4px}.slide .bl{display:grid;grid-template-columns:1fr 1fr;gap:5px}.slide .bl i{border-radius:3px}.slide .slf{display:flex;gap:10px;align-items:center}.slide .slf i{flex:1;height:2px}
+/* copies of a colour strip while it moves */
+.mghost{pointer-events:none;z-index:70;overflow:hidden;border-radius:6px}.mghost.strip{display:flex}#fpv .mghost{z-index:1}
 /* Fine-tune: a list of topics, one open at a time */
 .ft{gap:22px 28px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))!important}.ft .full{grid-column:1/-1}.ft .self{justify-self:start;align-self:start}.ft .hwside>.note,.ft .hwside .togw .note{display:none}.ft .huec{grid-column:1/-1;max-width:520px}
 .rels{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.rel{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;font-size:12px;line-height:1.2;min-height:74px}.rel svg{width:30px;height:30px;flex:none}.rel.on{border-color:var(--accent);background:var(--accent);color:var(--bg)}
@@ -392,7 +394,7 @@ input[type=range]{height:24px}.tog{min-height:24px}.stepctl{align-content:start}
   .flow{gap:16px}.ftop{padding:8px 0 10px}.fpv .strip.pal{height:44px}.fpv .cap{padding-right:172px}
   .fact{top:8px}.fact .wide{display:none}.fact .narrow{display:inline}.fact button{padding-inline:14px}.fact .shuf{width:44px;padding:0}.fact .primary{min-width:84px}
   .lcheck{height:34px;line-height:17px;font-size:12px}.lcheck p,.lcheck summary{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .frow>button{grid-template-columns:78px minmax(0,1fr) auto}.split{grid-template-columns:minmax(0,1fr);gap:22px}.fside{position:static}.slide{font-size:12px}.lfam{height:220px}
+  .frow>button{grid-template-columns:78px minmax(0,1fr) auto}.frow>button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.split{grid-template-columns:minmax(0,1fr);gap:22px}.fside{position:static}.slide{font-size:12px}.lfam{height:220px}
   .ptabs button{flex:1;padding-inline:6px;font-size:13px}
   .ftune{grid-template-columns:minmax(0,1fr)}.ftune .fside{display:none}.tlist{grid-row:auto}.tlist button{flex-direction:row;justify-content:space-between;align-items:center;gap:12px}.tlist span{text-align:right}
   .ftune.open .tlist{display:none}.tback,.tnext{display:flex}.tback button,.tnext button{min-height:44px}.tback button::before{content:"\2039";margin-right:8px}.tnext button{flex:1}
@@ -2256,6 +2258,69 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');
   else if(theme.open&&!e.target.closest('#thPop'))themeMenu(false)});
 document.addEventListener('scroll',e=>{if(theme.open&&e.target!==$('thPop'))placeTheme()},true);
 if($('side')){addEventListener('resize',()=>{if(theme.open)themeMenu(false)});side.open=!isPhone();paintSide()}
+/* ---------- Motion ----------
+   The page is drawn at once; this part compares the page before and after a click and animates only the difference.
+   Colours travel: a chosen card to the pinned palette, a saved palette to the shelf. A step takes 0.75 to 0.8 s, a panel 0.3 to 0.4 s.
+   Keyboard actions and reduced motion get a fade of 0.1 to 0.2 s. A slider or the colour wheel changes the palette with no motion. */
+if($('main')){
+const EASE='cubic-bezier(0.42,0,0.3,1)',live=new Set(),ghosts=new Set();let keys=false,last=null,wait=0,dragged=-1e4,held=false;
+const soft=()=>keys||matchMedia('(prefers-reduced-motion:reduce)').matches,q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],box=e=>e.getBoundingClientRect(),seen=r=>r.bottom>0&&r.top<innerHeight&&r.width>0;
+// every animation starts here, so the next click can finish the ones that still run
+function run(el,frames,duration,{easing=EASE,delay=0,fill='backwards',moves=false}={}){const a=el.animate(frames,{duration,delay,easing,fill});a.moves=moves;live.add(a);const end=()=>live.delete(a);a.finished.then(end,end);return a}
+const fade=(el,ms=120)=>run(el,[{opacity:0},{opacity:1}],ms,{easing:'linear'}),bump=(el,scale,ms)=>run(el,[{transform:'none'},{transform:scale},{transform:'none'}],ms);
+function ghost(el,r,host){el.classList.add('mghost');el.setAttribute('aria-hidden','true');if(!host)Object.assign(el.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});(host||document.body).append(el);ghosts.add(el);return el}
+const drop=el=>{el.remove();ghosts.delete(el)},settle=()=>{live.forEach(a=>a.cancel());live.clear();ghosts.forEach(drop)},strip=()=>q('#fpv>.strip.pal:not(.mghost)');
+/* 1. the pinned palette: the new colours wipe in from the left over the old ones */
+const drag=e=>{if(e.target.type==='range'||e.type.startsWith('pointer')&&(e.buttons||e.type==='pointerdown')&&e.target.closest&&e.target.closest('.hwheel'))dragged=performance.now()};
+['input','change','pointerdown','pointermove'].forEach(t=>addEventListener(t,drag,true));
+function palette(){const s=strip();if(!s){last=null;return}const html=s.innerHTML;if(last===html)return;const old=last,delay=wait,pre=!!fl.hover;last=html;wait=0;s.parentNode.querySelectorAll('.mghost').forEach(drop);
+  if(old==null||performance.now()-dragged<300)return;
+  const g=s.cloneNode(false);g.innerHTML=old;Object.assign(g.style,{position:'absolute',left:s.offsetLeft+'px',top:s.offsetTop+'px',width:s.offsetWidth+'px',height:s.offsetHeight+'px',margin:0});ghost(g,null,s.parentNode);let a;
+  if(soft())a=run(g,[{opacity:1},{opacity:0}],pre?100:180,{easing:'linear',fill:'both'});
+  else{g.style.maskImage=g.style.webkitMaskImage='linear-gradient(90deg,transparent 45%,#000 55%)';g.style.maskSize=g.style.webkitMaskSize='220% 100%';
+    a=run(g,[{maskPosition:'100% 0',webkitMaskPosition:'100% 0'},{maskPosition:'0% 0',webkitMaskPosition:'0% 0'}],pre?220:800,{delay:pre?0:delay,fill:'both'})}
+  a.finished.then(()=>drop(g),()=>{})}
+new MutationObserver(palette).observe($('main'),{childList:true,subtree:true});
+/* 2. a strip of colours travels to its new place */
+function fly(from,to,ms,done){const r=from.r,g=ghost(from.el,r);g.style.transformOrigin='0 0';g.style.margin=0;
+  run(g,[{transform:'none'},{transform:`translate(${to.left-r.left}px,${to.top-r.top}px) scale(${to.width/r.width},${to.height/r.height})`}],ms,{fill:'both'}).finished.then(()=>{drop(g);if(done)done()},()=>{})}
+const itemId=b=>b.dataset.open||b.dataset.set;
+function before(t){const s=strip(),card=t.closest('.fcard'),cs=card&&card.querySelector('.strip');
+  return{t,view:ui.view,step:fl.step,part:fl.part,open:side.open,menu:!$('thPop').hidden,rows:qa('.frow').map(e=>box(e).top),card:cs?{r:box(cs),el:cs.cloneNode(true),c:box(card)}:null,pv:s?{r:box(s),el:s.cloneNode(true)}:null,main:box($('main')).left,side:box($('side')).width,ids:new Set(qa('#side .item').map(itemId))}}
+/* 3. after the click */
+function after(b){const d=b.t.dataset;
+  if(b.open!==side.open)return isPhone()||soft()||foldBar(b);
+  if(!$('thPop').hidden&&!b.menu)return soft()?fade($('thPop')):run($('thPop'),[{opacity:0,transform:'scale(.9)',transformOrigin:'0 100%'},{opacity:1,transform:'none',transformOrigin:'0 100%'}],320);
+  if(b.view==='flow'&&ui.view!=='flow'){const it=qa('#side .item').find(i=>!b.ids.has(itemId(i)));if(it)landed(b,it);return}
+  if(ui.view!=='flow')return;
+  const body=q('.frow.on .in');if(!body)return;
+  if(b.view!=='flow')return fade(body,soft()?160:550);
+  if(fl.step!==b.step)return soft()?fade(body):stepTo(b,body);
+  if(fl.part!==b.part||d.topic!=null){const el=d.topic!=null?q(d.topic?'.tpanel':'.tlist'):q('.ptabs')?.nextElementSibling,P=['rules','feel','fine'],on=d.topic!=null?d.topic!=='':P.indexOf(fl.part)>P.indexOf(b.part);
+    return el&&(soft()?fade(el):run(el,[{opacity:0,transform:`translateX(${on?28:-28}px)`},{opacity:1,transform:'none'}],380))}
+  if(/^[vb]:/.test(d.fo||''))newCards(b)}
+function foldBar(b){const main=$('main'),el=$('side'),w=box(el).width,root=document.documentElement.style;root.overflowX='clip';
+  run(main,[{transform:`translateX(${b.main-box(main).left}px)`},{transform:'none'}],600).finished.then(()=>root.overflowX='',()=>root.overflowX='');
+  if(w>b.side)run(el,[{clipPath:`inset(0 ${w-b.side}px 0 0)`},{clipPath:'inset(0 0 0 0)'}],600);fade($('sbPanel'),600)}
+function landed(b,item){const st=item.querySelector('.strip');if(!seen(box(item))&&!isPhone())item.scrollIntoView({block:'nearest'});const r=box(st);
+  if(soft())fade(item);else if(b.pv&&seen(r)&&seen(b.pv.r)){run(st,[{opacity:0},{opacity:0}],950);fly(b.pv,r,950,()=>bump(item,'scale(1.025)',500))}
+  else run(item,[{transform:'translateY(-48px)',opacity:0},{transform:'none',opacity:1}],600)}
+function stepTo(b,body){const cs=[...body.querySelectorAll('.fcard,.ctl,.froles>div')].filter(x=>seen(box(x))).slice(0,8),to=strip(),lim=innerHeight*.8;
+  qa('.frow').forEach((r,i)=>{const dy=(b.rows[i]??box(r).top)-box(r).top;if(Math.abs(dy)>2)run(r,[{transform:`translateY(${Math.max(-lim,Math.min(lim,dy))}px)`},{transform:'none'}],800,{moves:true})});
+  if(!cs.length)fade(body,500);
+  cs.forEach((c,i)=>run(c,[{opacity:0,transform:`translateY(${i<2?16:9}px)`},{opacity:1,transform:'none'}],i<2?500:410,{delay:240*Math.pow(i/8,.7),moves:true}));
+  if(b.card&&to&&seen(b.card.r)&&fl.step>b.step)fly(b.card,box(to),750,()=>{const x=strip();if(x)bump(x,'scaleY(1.07)',450)})}
+// a new round of cards spreads out from the chosen one
+function newCards(b){const cs=qa('.vs .fcard'),o=b.card?b.card.c:{left:0,top:0,width:0,height:0},x=o.left+o.width/2,y=o.top+o.height/2;if(soft())return cs.forEach(c=>run(c,[{opacity:.25},{opacity:1}],120,{easing:'linear'}));
+  cs.forEach(c=>{const r=box(c),far=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);run(c,[{opacity:.3,transform:'scale(.97)'},{opacity:1,transform:'none'}],410,{delay:Math.min(250,Math.sqrt(far)*9.5),moves:true})});
+  if(b.card&&strip()&&seen(b.card.r))fly(b.card,box(strip()),700)}
+function menuOut(){const p=$('thPop');if(theme.open||soft())return;p.hidden=false;p.inert=true;const end=()=>{p.inert=false;p.hidden=!theme.open};
+  run(p,[{opacity:1,transform:'none',transformOrigin:'0 100%'},{opacity:0,transform:'scale(.97)',transformOrigin:'0 100%'}],150,{fill:'both'}).finished.then(end,end)}
+// a card that moves under a still pointer must not start a preview; a real move of the pointer does
+addEventListener('pointerover',e=>{if(e.isTrusted&&[...live].some(a=>a.moves)){held=true;e.stopImmediatePropagation()}},true);
+addEventListener('pointermove',e=>{keys=false;if(held){held=false;e.target.dispatchEvent(new PointerEvent('pointerover',{bubbles:true,pointerType:e.pointerType}))}},true);
+addEventListener('pointerdown',()=>{keys=false},true);addEventListener('keydown',()=>{keys=true},true);
+addEventListener('click',e=>{const t=e.target.closest('button');keys=e.detail===0;if(!$('thPop').hidden)requestAnimationFrame(menuOut);if(!t)return;settle();const b=before(t);wait=b.card?500:0;requestAnimationFrame(()=>{wait=0;after(b)})},true)}
 try{const t=localStorage.getItem('palette-shelf-theme');if(t)document.documentElement.dataset.theme=t;const c=localStorage.getItem('palette-shelf-colours');if(APPSETS.some(s=>s[0]===c))theme.set=c}catch(e){}
 render();paintThemeBtn();
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{paintThemeBtn();if(ui.view==='analysis')renderMain()})}catch(e){}
