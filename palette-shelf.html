@@ -53,7 +53,7 @@ textarea{width:100%;min-height:120px;font-family:var(--mono);font-size:12px;back
 .tab{border:0;border-radius:6px 6px 0 0;background:none;color:var(--muted);font-weight:600;padding:8px 14px;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tab.on{color:var(--fg);border-bottom-color:var(--accent)}
 .scroll{overflow-x:auto;max-width:100%}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .stats div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .stats b{font-family:var(--display);font-size:24px;font-variant-numeric:tabular-nums}
 .stats span{font-size:12px;color:var(--muted)}
@@ -217,7 +217,7 @@ details[open]::details-content{block-size:auto;opacity:1}
 /* code and backup text keep their shape and scroll instead of wrapping into fragments */
 textarea{tab-size:2;-moz-tab-size:2;white-space:pre;overflow:auto}
 /* tables scroll sideways rather than squeezing their columns */
-.utab{min-width:760px}.utab .tn{min-width:290px}
+.utab{min-width:720px}.utab .tn{min-width:250px}.utab td:not(.tn){white-space:nowrap}
 .simrow{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding-block:6px;border-bottom:1px solid var(--line)}
 .simrow>span{display:flex;align-items:center;gap:6px;min-width:0}
 .simrow>.note{margin:0}
@@ -362,15 +362,74 @@ input[type=range]{height:24px}.tog{min-height:24px}.stepctl{align-content:start}
 .thm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}.thm button{padding:6px 2px}.ths{display:flex;flex-direction:column;gap:6px}.ths button{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;text-align:left}.ths .strip{height:22px;border:1px solid var(--muted)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:200ms}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation-duration:120ms}}
+/* ---- New palette workflow: purpose, style, tweaks, result ---- */
+.flow{display:flex;flex-direction:column;gap:20px;min-width:0}
+.fhead{display:flex;gap:8px 20px;align-items:center;justify-content:space-between}.fhead button,.fleft button,.ptabs button{min-height:44px}
+.fsec{display:flex;flex-direction:column;gap:12px;min-width:0}.fsec h3{font-weight:700}.fsec>p.note{margin:0;max-width:62ch}.frow,.fsec{scroll-margin-top:160px}
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:14px}.fcards.big{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}.fcards.vs{grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr))}
+.fcard{display:flex;flex-direction:column;gap:9px;text-align:left;padding:12px;min-height:76px;border-radius:8px;scroll-margin:240px 0 60px}.fcard b{font-weight:700}.fcard .note{line-height:1.45}.fcard .strip{height:26px}
+.fcard.on,.ptabs .on,.tlist .on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.fcard.pv,.hist .pv{outline:2px dashed var(--accent);outline-offset:3px}.fcard .tick{float:right;font-weight:400;font-size:12px;color:var(--muted)}
+.strip.prs{gap:3px;background:none;border-radius:0}.strip.prs>span{border-radius:4px}
+/* the pinned palette, its main button and its checks: one height, so options never move under the pointer */
+.ftop{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding:10px 0 12px}
+.fpv{position:relative;display:flex;flex-direction:column;gap:8px}.fpv .strip.pal{height:52px;border-radius:6px}
+.fpv .cap{height:44px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:13px;padding-right:330px;box-sizing:border-box}.fpv .cap span{color:var(--muted)}.fpv .cap>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.strip.pal.empty{border:2px dashed var(--edge);background:none;box-sizing:border-box}
+.fact{position:absolute;right:0;top:10px;height:44px;display:flex;gap:8px;z-index:2}.fact button{min-height:44px;padding-inline:16px}.fact .narrow{display:none}
+.shuf{display:flex;align-items:center;gap:8px;justify-content:center}.shuf .ic{width:20px;height:20px}
+.lcheck{margin-top:8px;height:20px;line-height:20px;font-size:13px;position:relative}.lcheck p{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lcheck summary{cursor:pointer}
+.lcheck ul{margin:4px 0 0;position:absolute;left:0;right:0;top:100%;background:var(--bg);border:1px solid var(--edge);border-radius:6px;padding:10px 14px 10px 30px}
+.fleft{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;border:1px solid var(--edge);border-radius:8px;padding:12px 16px}.fleft>span:first-child{flex:1 1 220px;display:flex;flex-direction:column;gap:8px;min-width:0}.fleft .strip{height:20px}
+.frow{border:1px solid var(--edge);border-radius:8px;background:var(--bg)}
+.frow>button{width:100%;display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:14px 16px;border-color:transparent;border-radius:8px}.frow.on>button{border-radius:8px 8px 0 0}.frow>button span{color:var(--muted);overflow:hidden;text-overflow:ellipsis}.frow>button:disabled{opacity:.55;cursor:default}
+.frow .in{padding:18px 16px 20px;display:flex;flex-direction:column;gap:22px}
+.fjump{display:flex;flex-wrap:wrap;gap:8px}.fjump button{min-height:36px;font-size:13px}.ptabs{display:flex;flex-wrap:wrap;gap:8px}.ptabs button{padding-inline:16px}.ptabs .on{font-weight:700}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 36px;align-items:start}.ctls2{display:flex;flex-direction:column;gap:24px;min-width:0}.fside{display:flex;flex-direction:column;gap:14px;min-width:0;position:sticky;top:180px}
+.huec{display:grid;grid-template-columns:1fr auto;gap:6px;position:relative}.huec output{font-size:13px}.huec input{grid-column:1/-1;width:100%;margin:0;padding:0;border:0;box-sizing:border-box;background:none;accent-color:var(--accent)}
+.hbar{grid-column:1/-1;display:flex;height:14px;border-radius:4px;overflow:hidden;margin-inline:9px}.hbar i{flex:1}.huec .mark{position:absolute;bottom:-9px;width:2px;height:8px;background:var(--fg)}
+.fother{max-width:460px;padding:16px;border:1px solid var(--line);border-radius:8px}
+.hist{display:flex;flex-direction:column;gap:6px}.hist button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center;text-align:left;font-size:13px;padding:7px 10px}.hist .strip{height:18px}
+.lfam{display:flex;flex-direction:column;gap:6px;height:290px;overflow:hidden}.lfam:has(.prs){height:auto}.famrow{flex:1 1 0;min-height:0;max-height:52px;display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:stretch;font-size:12px;color:var(--muted)}.famrow>span:first-child{align-self:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.famrow .strip{height:auto;min-height:22px;border-radius:5px}
+/* a small slide in the 16 roles */
+.slide{aspect-ratio:16/9;box-sizing:border-box;border-radius:6px;display:grid;grid-template-rows:auto 1fr auto;gap:4%;padding:4.5%;border:6px solid;font-size:15px;line-height:1.3;overflow:hidden}.slide h5{margin:0;font-size:1.55em;line-height:1.1}
+.slide .sl2{display:grid;grid-template-columns:1.35fr 1fr;gap:5%;min-height:0}.slide .slt{display:grid;gap:6%}.slide .ans{align-self:end;justify-self:start;padding:5px 9px;border-radius:4px}.slide .bl{display:grid;grid-template-columns:1fr 1fr;gap:5px}.slide .bl i{border-radius:3px}.slide .slf{display:flex;gap:10px;align-items:center}.slide .slf i{flex:1;height:2px}
+/* Fine-tune: a list of topics, one open at a time */
+.ft{gap:22px 28px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))!important}.ft .full{grid-column:1/-1}.ft .self{justify-self:start;align-self:start}.ft .hwside>.note,.ft .hwside .togw .note{display:none}.ft .huec{grid-column:1/-1;max-width:520px}
+.rels{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.rel{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;font-size:12px;line-height:1.2;min-height:74px}.rel svg{width:30px;height:30px;flex:none}.rel.on{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.keeps{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}.keepb{height:46px;padding:0;border-radius:6px;border-color:transparent;display:grid;place-items:center}.keepb svg{width:16px;height:16px}.keepb.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.ftune{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px 28px;align-items:start}.ftune .fside{grid-column:2;position:static}.ftune .lfam{height:auto}.ftune .famrow{flex:none;height:34px}
+.tlist{display:flex;flex-direction:column;gap:6px;grid-row:1/3}.tlist button{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;min-height:52px}.tlist span{font-size:12px;color:var(--muted)}.tpanel{display:flex;flex-direction:column;gap:18px;min-width:0}.tback,.tnext{display:none}
+/* Result */
+.fnamew{position:relative;display:block;max-width:560px}.fname{width:100%;box-sizing:border-box;font-size:20px;font-weight:700;padding:8px 48px 8px 12px}.fnamew .ic{position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;pointer-events:none}
+.froles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px 24px}.froles>div{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center}.froles i{height:44px;border-radius:6px;border:1px solid var(--line)}
+.utiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}.ut{display:flex;flex-direction:column;gap:5px;font-size:12px;line-height:1.35;color:var(--muted);min-width:0;overflow-wrap:anywhere}.ut i{height:56px;border-radius:6px;border:1px solid var(--line)}
+@media (hover:none),(max-width:760px){.fjump button,.hist button,.chue,.flow .row button{min-height:44px}}
+@media (max-width:760px){
+  .flow{gap:16px}.ftop{padding:8px 0 10px}.fpv .strip.pal{height:44px}.fpv .cap{padding-right:172px}
+  .fact{top:8px}.fact .wide{display:none}.fact .narrow{display:inline}.fact button{padding-inline:14px}.fact .shuf{width:44px;padding:0}.fact .primary{min-width:84px}
+  .lcheck{height:34px;line-height:17px;font-size:12px}.lcheck p,.lcheck summary{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .frow>button{grid-template-columns:78px minmax(0,1fr) auto}.split{grid-template-columns:minmax(0,1fr);gap:22px}.fside{position:static}.slide{font-size:12px}.lfam{height:220px}
+  .ptabs button{flex:1;padding-inline:6px;font-size:13px}
+  .ftune{grid-template-columns:minmax(0,1fr)}.ftune .fside{display:none}.tlist{grid-row:auto}.tlist button{flex-direction:row;justify-content:space-between;align-items:center;gap:12px}.tlist span{text-align:right}
+  .ftune.open .tlist{display:none}.tback,.tnext{display:flex}.tback button,.tnext button{min-height:44px}.tback button::before{content:"\2039";margin-right:8px}.tnext button{flex:1}
+  .rels{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rel{padding:6px 2px;min-height:68px}.rel svg{width:24px;height:24px}
+  .ft .hwrap{grid-template-columns:minmax(0,1fr);justify-items:center}.ft .hwheel{max-width:230px}.ft .hwside{width:100%}
+  /* the message after Save carries the colours and leaves by the edge it came from */
+  .toast{transition:transform 250ms var(--ease-out),opacity 250ms var(--ease-out),visibility 0s 250ms}.toast.show{transition:transform 250ms var(--ease-out),opacity 250ms var(--ease-out),visibility 0s}
+  .toast.sv{display:flex;flex-direction:column;gap:8px;width:min(320px,calc(100vw - 32px));box-sizing:border-box;padding:12px 14px}.toast.sv .strip{height:28px}}
+.toast.act span{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.toast,.toast.show{transition-duration:120ms}}
 </style>
 
-<svg class="sprite" aria-hidden="true"><symbol id="i-fold" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol><symbol id="i-coll" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol><symbol id="i-imp" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 16v4h16v-4"/></symbol><symbol id="i-backup" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></symbol><symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol></svg>
+<svg class="sprite" aria-hidden="true"><symbol id="i-fold" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol><symbol id="i-coll" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol><symbol id="i-imp" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 16v4h16v-4"/></symbol><symbol id="i-backup" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></symbol><symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h4l9 10h5M3 17h4l2.5-2.8M13.5 9.8L16 7h5M18.5 4L21 7l-2.5 3M18.5 14l2.5 3-2.5 3"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3"/></symbol></svg>
 <div class="wrap sbopen">
   <aside class="rail" id="side" aria-label="Shelf">
     <div id="saveWarn" class="savewarn" role="alert" hidden><span>Couldn’t save to this browser’s storage, so your latest changes will be lost when you close or reload. Save a backup file now.</span><button id="expFile2">Save backup file</button></div>
     <div class="sbhead"><button id="sbFold" class="ghost"><svg class="ic" aria-hidden="true"><use href="#i-fold"/></svg></button><h1>Palette Shelf</h1></div>
     <nav class="sbnav" aria-label="Shelf actions">
-      <button class="primary" id="addPal" aria-label="Add palette" title="New palette (N)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lb">Add palette</span></button>
+      <button class="primary" id="newPal" aria-label="New palette" title="New palette (N)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lb">New palette</span></button>
+      <button id="addPal" aria-label="Add palette" title="New palette (N)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lb">Add palette</span></button>
       <button id="openRandom" aria-label="Random palette" title="Random palette (R)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lb">Random palette</span></button>
       <button id="openUss" aria-label="Satisfactory swatches"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lb">Satisfactory swatches</span></button>
       <button id="addUnit" aria-label="New unit theme"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lb">New unit theme</span></button>
@@ -435,7 +494,7 @@ const save=()=>{let ok=true;state.palettes.forEach(migratePal);state.schema=SCHE
 // One-step undo: a copy of the saved state taken just before a destructive change
 const undo={snap:null};
 function snapshot(){undo.snap=JSON.stringify(state)}
-function doUndo(){if(!undo.snap)return false;state=JSON.parse(undo.snap);undo.snap=null;ui.sel.clear();ui.edit=null;ui.ussSel=null;if(ui.view==='uss'&&!(state.uss||[]).length)ui.view='swatches';save();render();toast('Undone');return true}
+function doUndo(){if(toast.undo&&$('toast').classList.contains('act')){toast.undo();return true}if(!undo.snap)return false;state=JSON.parse(undo.snap);undo.snap=null;ui.sel.clear();ui.edit=null;ui.ussSel=null;if(ui.view==='uss'&&!(state.uss||[]).length)ui.view='swatches';save();render();toast('Undone');return true}
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function norm(h){h=h.trim().replace(/^#/,'').toLowerCase();if(/^[0-9a-f]{3}$/.test(h))h=h.split('').map(c=>c+c).join('');return /^[0-9a-f]{6}$/.test(h)?'#'+h:null}
@@ -443,7 +502,8 @@ function hsl(h){const r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16
 const textOn=h=>hsl(h).l>.55?'#111':'#fff';
 const all=p=>p.groups.flatMap(g=>g.colors);
 const cur=()=>state.palettes.find(p=>p.id===state.open);
-function toast(t,{undoable=false}={}){const el=$('toast');
+// undoable shows the Undo button; undo is what it runs, in place of the saved copy
+function toast(t,{undoable=false,undo=null}={}){const el=$('toast');toast.undo=undo;el.classList.remove('sv');
   if(undoable){el.innerHTML=`<span>${esc(t)}</span><button id="undoBtn" title="Undo (Ctrl+Z)">Undo</button>`;el.classList.add('act')}else{el.textContent=t;el.classList.remove('act')}
   el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show','act'),undoable?6000:1400)}
 function copy(t){navigator.clipboard.writeText(t).then(()=>toast('Copied '+t),()=>toast(t))}
@@ -476,9 +536,9 @@ function paintSide(){const w=document.querySelector('.wrap'),f=$('sbFold'),t=sid
   w.classList.toggle('sbopen',side.open);w.classList.toggle('sbfold',!side.open);
   f.setAttribute('aria-label',t);f.dataset.tip=t+' (B)';f.setAttribute('aria-expanded',side.open);f.setAttribute('aria-controls','sbPanel');markSide()}
 // marks the open palette, swatch set or view; a folded tile needs its name as a label
-function markSide(){const v=ui.view;document.querySelectorAll('#side .item').forEach(b=>{const n=b.querySelector('.name').textContent,on=b.dataset.set?v==='uss'&&state.ussOpen===b.dataset.set:!['uss','random','collection'].includes(v)&&state.open===b.dataset.open;
+function markSide(){const v=ui.view;document.querySelectorAll('#side .item').forEach(b=>{const n=b.querySelector('.name').textContent,on=b.dataset.set?v==='uss'&&state.ussOpen===b.dataset.set:!['uss','flow','random','collection'].includes(v)&&state.open===b.dataset.open;
     b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.dataset.tip=n;if(side.open)b.removeAttribute('aria-label');else b.setAttribute('aria-label',n)});
-  const c=$('openColl');if(c)c.classList.toggle('on',v==='collection')}
+  [['openColl','collection'],['newPal','flow']].forEach(([id,view])=>{const b=$(id);if(b)b.classList.toggle('on',v===view)})}
 function openSide(v){side.open=v;hideTip();paintSide()}
 // Search and Backup in the folded bar open it at their part
 function unfoldTo(sec){const y=scrollY;openSide(true);if(isPhone())$('side').scrollIntoView({block:'start'});else scrollTo(0,y);
@@ -497,8 +557,9 @@ document.addEventListener('pointerdown',e=>{side.touch=e.pointerType==='touch'},
 function nameFirst(b){if(!side.touch||side.open||side.named===b){side.named=null;return false}side.named=b;showTip(b,b.dataset.tip);return true}
 function sortColors(cs,mode){const c=cs.slice();if(mode==='hue')c.sort((a,b)=>hsl(a).h-hsl(b).h);else if(mode==='light')c.sort((a,b)=>hsl(a).l-hsl(b).l);else if(mode==='sat')c.sort((a,b)=>hsl(b).s-hsl(a).s);return c}
 // Draws the main area for the open view, then marks the open item in the side bar
-function renderMain(){drawMain();markSide()}
+function renderMain(){if(ui.view!=='flow')flLeave();drawMain();markSide()}
 function drawMain(){
+  if(ui.view==='flow'){fl.on=true;$('main').innerHTML=flowHTML();updateRandom();return}
   if(ui.view==='uss'){$('main').innerHTML=ussHTML();if($('randPanel'))updateRandom();
     if(ui.landed){const el=document.querySelector(`.utile[data-usw="${ui.landed}"]`);if(el)el.classList.add('landed');ui.landed=null}return}
   if(ui.view==='random'){$('main').innerHTML=randomHTML();updateRandom();return}
@@ -1172,12 +1233,12 @@ function readRand(){const o=ui.rand,v=id=>$(id)?$(id).value:'';
   if($('rEmissive'))o.emissive=$('rEmissive').checked;if($('rCvd'))o.cvd=$('rCvd').checked;if($('rLegHues')&&!$('rLegHues').disabled)o.legHues=$('rLegHues').checked;if($('rProj'))o.proj=$('rProj').checked;if($('hwRand')){o.baseHue=String(Math.round(hwWrap(hwState().base)));o.baseSeed=o.seed;o.baseLock=!$('hwRand').checked}
   if($('rMonoDeg')){o.monoDeg=+v('rMonoDeg');$('rMonoDego').textContent=o.monoDeg+'°';$('rMonoDeg').style.accentColor=safe(.7,.13,o.monoDeg)}
   $('rCounto').textContent=o.count;$('rShifto').textContent=o.shift+'°'}
-function updateRandom(){if(!$('randOut')&&!$('nTintWrap'))return;const o=ui.rand;
+function updateRandom(){if(!$('randOut')&&!$('nTintWrap')&&!$('hwOver'))return;const o=ui.rand;
   lastRand=genRandom(o);
   if($('nTintWrap')){if(o.nTint!=='auto'&&+o.nTint>=lastRand.fams.length){o.nTint='auto';lastRand=genRandom(o)}
     $('nTintWrap').innerHTML=steps('nTint','Tint from',[['auto','Style default',safe(.72,.1,lastRand.styleNH)],...lastRand.fams.map((n,i)=>[String(i),n+' family',safe(.72,.14,lastRand.famH[i])])],o.nTint,{dots:true,off:!o.neutral});}
   if($('randOut'))applyLocks(lastRand,o.locks);
-  hwRefresh();
+  hwRefresh();if(ui.view==='flow')flPaint();
   if(!$('randOut'))return;
   const seeds=new Set(o.seeds.split(/[\s,;]+/).map(norm).filter(Boolean)),flat=lastRand.flatMap(g=>g.colors);
   if(o.ramps||o.sortL)flat.sort((a,b)=>oklch(a).L-oklch(b).L);
@@ -1245,13 +1306,13 @@ function updateColl(){if(!$('collOut'))return;const list=collFiltered(),C=collec
     <div class="row"><button type="button" data-cadd="${p.id}">Add to shelf</button><button type="button" data-cseed="${p.id}">Use as generator seed</button></div></article>`}).join('')
     :'<p class="empty">No palettes match. Clear the search or pick another hue or category.</p>'}
 // a name not yet on the shelf: "Name", then "Name 2", "Name 3"...
-function freeName(n){const used=new Set(state.palettes.map(p=>p.name));if(!used.has(n))return n;let i=2;while(used.has(n+' '+i))i++;return n+' '+i}
+function freeName(n,list=state.palettes){const used=new Set(list.map(p=>p.name));if(!used.has(n))return n;let i=2;while(used.has(n+' '+i))i++;return n+' '+i}
 function collAdd(id){const c=collById(id);if(!c)return;snapshot();
   const np=migratePal({id:uid(),name:freeName(c.name),updated:Date.now(),folder:null,source:{kind:'delphi',id:c.id},groups:[{id:uid(),name:'Main',colors:c.colors.slice()}]});
   state.palettes.push(np);save();renderList();updateColl();toast('Added '+np.name+' to your shelf',{undoable:true})}
-function collSeed(id){const c=collById(id);if(!c)return;const o=ui.rand;
-  Object.assign(o,{preset:'coll:'+c.id,srcGroups:null,spread:'auto',nTint:'auto',neutral:true,name:''});ui.view='random';renderMain();revealMain();
-  if(!presetOf(o.preset).fromColl)toast(c.name+' has no clear hue families, so the generator uses its open style')}
+function collSeed(id){const c=collById(id);if(!c)return;
+  flFrom('coll:'+c.id);
+  if(!presetOf('coll:'+c.id).fromColl)toast(c.name+' has no clear hue families, so the generator uses its open style')}
 const NAMES=NAMEDATA.map(([n,h])=>[n,oklab('#'+h)]),NAMEV=new Float64Array(NAMES.flatMap(x=>x[1]));
 const nameCache=new Map();
 function colorName(c){if(nameCache.has(c))return nameCache.get(c);const o=oklab(c);let best='',bd=9;
@@ -1884,14 +1945,285 @@ function paint(id,w,h,scale,f,near){const c=$(id);if(!c)return;c.width=w;c.heigh
   x.putImageData(img,0,0)}
 function render(){renderList();renderMain()}
 
+/* ---------- New palette workflow ----------
+   One view with four rows: purpose, style, tweaks, result. The palette stays pinned at the top (flTopHTML) and previews the option
+   under the pointer, the focus or, on touch, the middle of the screen (fl.hover). The generator is not changed: the settings are
+   ui.rand, plus uss (Satisfactory pairs), fams (number of families) and fl.adj (hues and kept roles of a school palette).
+   flBuild makes and caches a palette from settings; flVariants are its neighbours, each with one change. */
+const SUBJECTS=[['biology','Biology',145,['forestmorning','meadow','earthy']],['chemistry','Chemistry',185,['specimen','y2k','ocean']],['physics','Physics',255,['arctic','computing90','cyber']],['math','Math',280,['bauhaus','scandi','curfew']],['english','Language arts',20,['telegraph','artdeco','autumn']],['social','Social studies',65,['desertdusk','seventies','earthy']],['art','Art',345,['mexican','bauhaus','vapor']],['music','Music',312,['eighties','vapor','sixties']],['pe','Physical education',42,['volcanic','sixties','oceansunset']],['computing','Computing',220,['computing90','monoscreen','cyber']],['other','Other subject',100,['scandi','bauhaus','earthy']]];
+const PURPOSES=[['school','School subject','Slides and booklets for one subject, with 16 checked colour roles.'],['general','General palette','Pixel art, design, code or anything else.'],['uss','Satisfactory swatches','Primary and secondary colour pairs for the game.'],['blank','Blank palette','Add your own colours one at a time.']];
+const FLSTEPS=['Purpose','Style','Tweaks','Result'];
+const ROLENAME={ink:'Text',night:'Slide frame',leaf:'Main accent',moss:'Second accent',fern:'Bright accent',rust:'Warnings',soil:'Dark warning',amber:'Highlight',clay:'Block 1',olive:'Block 2',khaki:'Block 3',sage:'Block 4',stone:'Small text',pebble:'Lines',ash:'Blank lines',white:'Background'};
+const FAMOPTS=[['auto','Style'],...[1,2,3,4,5,6].map(n=>[String(n),String(n)])],NAMEOPTS=[['colours','Both colours'],['primary','First colour'],['group','Group + number']],PAIROPTS=[['tonal','Same hue'],['complement','Opposite'],['analogous','Next hue'],['neutral','Grey'],['same','Same']];
+const flNoAdj=()=>({main:null,second:null});
+const fl=ui.flow={on:false,step:0,purpose:null,subject:null,part:'feel',topic:'',hover:null,adj:flNoAdj(),hist:[],snap:null,lastT:'',name:'',otherName:'',otherHue:100,left:null};
+const flTurn=(a,b)=>((a-b+540)%360+360)%360-180,flSeed=()=>Math.floor(Math.random()*1e9),flDeg=h=>String(Math.round((h+360)%360));
+const flSubj=k=>k==='other'?['other',fl.otherName||'Other subject',fl.otherHue,SUBJECTS[SUBJECTS.length-1][3]]:SUBJECTS.find(s=>s[0]===k);
+const flTouch=()=>matchMedia('(hover:none)').matches||isPhone();
+const flGen=()=>fl.purpose!=='school',flUss=()=>fl.purpose==='uss',flReady=i=>i===0||!!fl.purpose&&fl.purpose!=='blank'&&(fl.purpose!=='school'||!!fl.subject);
+// words of the workflow for the generator's names
+const flShade=n=>n.replace(/\bramp\b/,'shades');
+const flStyle=k=>k==='none'?'Any colours':k.startsWith('pal:')?presetOf(k).name.replace(/ variant$/,''):presetOf(k).name;
+const flHueName=h=>[[15,'pink red'],[45,'red orange'],[75,'orange'],[105,'yellow'],[135,'yellow green'],[165,'green'],[215,'teal'],[235,'sky blue'],[275,'blue'],[310,'violet'],[340,'purple pink'],[361,'pink']].find(x=>h<x[0])[1];
+const flCopy=o=>({...o,uss:{...o.uss},locks:(o.locks||[]).slice(),customHues:(o.customHues||[]).slice()});
+/* ----- palettes from settings ----- */
+const flUss0=()=>({source:'gen',pal:null,count:'28',pairing:'tonal',dir:'auto',offset:40,contrast:'off',snap:'on',naming:'colours',grouping:'groups',balance:'on',band:'mid'});
+const flOwn=o=>(o.seeds||'').split(/[\s,;]+/).map(norm).filter(Boolean);
+// a set number of families: hues from more shuffles of the same style, at least 40, then 25, then 14 degrees apart
+const flFamOn=o=>!!o.fams&&o.fams!=='auto',flFamCache=new Map();
+function flFamHues(o,n){const b={...o,fams:'auto',spread:'auto',cvd:false,proj:false,legible:'off',seeds:'',customHues:[],locks:[]},key=n+JSON.stringify(b);if(flFamCache.has(key))return flFamCache.get(key);
+  const pool=[];for(let k=0;k<14;k++)pool.push(...(genRandom({...b,seed:(b.seed+k*7919)%1e9}).famH||[]));
+  const L=pool.length?[pool[0]]:[b.seed%360];for(const gap of [40,25,14])for(const h of pool){if(L.length>=n)break;if(L.every(x=>Math.abs(flTurn(x,h))>=gap))L.push(h)}
+  const v=L.map(flDeg);if(flFamCache.size>400)flFamCache.clear();flFamCache.set(key,v);return v}
+const flEff=o=>flFamOn(o)?{...o,spread:'custom',customHues:flFamHues(o,+o.fams)}:o;
+const flFams=o=>flFamOn(o)?o.fams:o.spread==='custom'&&(o.customHues||[]).length<=6?String((o.customHues||[]).length):REL[o.spread]?String(REL[o.spread].length):'auto';
+// ussGenerate reads ui.rand and writes into a set, so it gets these settings for a moment and a set that is not on the shelf
+function flPairs(o){const keep=ui.rand,sel=ui.ussSel,b={name:'Swatches',groups:[],gen:{...flUss0(),...o.uss,pal:o.preset.startsWith('pal:')?o.preset.slice(4):null}};
+  if(!b.gen.pal)b.gen.source='gen';ui.rand=flEff(o);try{ussGenerate(b,false)}finally{ui.rand=keep;ui.ussSel=sel}return b.groups}
+// school: the 16 roles, turned to the subject's hue when the style is more than 25 degrees away; own and kept colours go in last
+function flRoles(res,o,sub,adj){let R=unitFromRandom(res);const own=flOwn(o),main=adj.main??(own[0]?oklch(own[0]).H:null),second=adj.second??(own[1]?oklch(own[1]).H:null),hue=flSubj(sub)[2],lh=oklch(R.leaf).H,far=Math.abs(flTurn(lh,hue))>25;
+  if(main!=null||second!=null||far){const a=main??(far?hue:lh);let b=second??oklch(R.rust).H;if(second==null&&Math.abs(flTurn(b,a))<70)b=(a+150)%360;R=unitRotate(R,a,b)}
+  return{...R,...(own[0]?{leaf:own[0]}:{}),...(own[1]?{rust:own[1]}:{}),...(adj.keep||{})}}
+const flCache=new Map();
+function flBuild({o,sub,pur,adj}){const key=JSON.stringify([o,sub,pur,adj,sub==='other'?fl.otherHue:0]);if(flCache.has(key))return flCache.get(key);
+  const U=pur==='uss'?flPairs(o):null,res=U?U.map(g=>({name:g.name,colors:g.swatches.map(x=>x.p)})):genRandom(pur==='school'?o:flEff(o)),R=pur==='school'?flRoles(res,o,sub,adj):null;
+  if(!U&&!R)applyLocks(res,o.locks);
+  const m={o,sub,pur,adj,res,R,U,cols:R?UNIT_KEYS.map(k=>R[k]):res.flatMap(g=>g.colors)};
+  if(U){m.pairs=U.flatMap(g=>g.swatches);m.cols=m.pairs.flatMap(x=>[x.p,x.s]);m.cols.pairs=m.pairs}
+  if(flCache.size>600)flCache.clear();flCache.set(key,m);return m}
+// the palette on screen (no argument), or the one an option gives: [type, key]
+function flMake(h){let o=flCopy(ui.rand),sub=fl.subject,pur=fl.purpose,adj=fl.adj;
+  if(h){const[t,k]=h;if(t==='p'){pur=k;adj=flNoAdj()}else if(t==='s'){sub=k;o.preset=flSubj(k)[3][0];adj=flNoAdj()}else if(t==='y'){o.preset=k;adj=flNoAdj()}
+    else{const q=t==='v'?flVariants().find(v=>v.id===k):fl.hist[+k];if(q){o={...o,...q.o};adj=q.adj}}}
+  if(pur==='school'&&!sub)sub='biology';return flBuild({o,sub,pur,adj})}
+let flVKey='',flVList=[];
+function flVariants(){const o=ui.rand,key=JSON.stringify([fl.purpose,o,fl.adj,fl.subject,fl.otherHue]);if(key!==flVKey){flVList=flGen()?flNearGen():flNearSchool();flVKey=key}return flVList}
+const FLSAT=['muted','balanced','vivid'];
+function flNearGen(){const o=ui.rand,cur=flMake(),pre=presetOf(o.preset),L=[],seen=new Set([cur.cols.join()]),
+    si=FLSAT.indexOf(o.sat==='custom'?(o.satC<.06?'muted':o.satC<.12?'balanced':'vivid'):o.sat==='auto'?classify.sat(pre):o.sat),mood=o.mood==='auto'?classify.mood(pre):o.mood,
+    fh=((cur.U?genRandom(flEff(o)):cur.res).famH||[]).map(h=>Math.round((h+360)%360)),hold=d=>({fams:'auto',spread:'custom',customHues:fh.map(h=>flDeg(h+d))});
+  const add=(id,t,x)=>{const m=flBuild({o:{...flCopy(o),...x},sub:null,pur:fl.purpose,adj:fl.adj}),k=m.cols.join();if(!seen.has(k)){seen.add(k);L.push({id,t,o:x,adj:fl.adj,cols:m.cols})}};
+  if(o.temp!=='warm')add('warm','Warmer',{temp:o.temp==='cool'?'any':'warm'});if(o.temp!=='cool')add('cool','Cooler',{temp:o.temp==='warm'?'any':'cool'});
+  if(si<2)add('strong','More vivid',{sat:FLSAT[si+1]});if(si>0)add('soft','Softer',{sat:FLSAT[si-1]});
+  if(cur.U){const u=o.uss,pair=(id,t,x)=>add(id,t,{uss:{...u,...x}}),bd=['dark','mid','light'],bi=bd.indexOf(u.band);
+    [['tonal','Second colour: same hue'],['complement','Second colour: opposite'],['analogous','Second colour: next hue'],['neutral','Second colour: grey']].forEach(([k,t])=>{if(u.pairing!==k)pair('p'+k,t,{pairing:k})});
+    if(bi<2)pair('light','Lighter',{band:bd[bi<0?2:bi+1]});if(bi)pair('dark','Darker',{band:bd[bi<0?0:bi-1]})}
+  else{if(mood!=='light')add('light','Lighter',{mood:mood==='dark'?'full':'light'});if(mood!=='dark')add('dark','Darker',{mood:mood==='light'?'full':'dark'})}
+  if(fh.length&&fh.length<=6){add('turn','Turn the hues',hold(30));add('shade','Same hues, new shades',{...hold(0),seed:(o.seed*7+13)%1e9})}
+  if(!cur.U)add('ramp',o.ramps?'Looser colours':'Even shades',{ramps:!o.ramps});add('new','New mix',{seed:(o.seed*11+29)%1e9});return L}
+function flNearSchool(){const o=ui.rand,cur=flMake(),mh=oklch(cur.R.leaf).H,rh=oklch(cur.R.rust).H,hold={...fl.adj,main:mh,second:rh},si=FLSAT.indexOf(o.sat==='auto'?classify.sat(presetOf(o.preset)):o.sat),L=[],
+    to=(t,d)=>{const x=flTurn(t,mh);return(mh+Math.sign(x)*Math.min(Math.abs(x),d)+360)%360};
+  const add=(id,t,x,adj)=>{const m=flBuild({o:{...flCopy(o),...x},sub:fl.subject,pur:'school',adj});if(m.cols.join()!==cur.cols.join())L.push({id,t,o:x,adj,cols:m.cols})};
+  add('warm','Warmer main colour',{},{...hold,main:to(55,20)});add('cool','Cooler main colour',{},{...hold,main:to(235,20)});
+  if(si<2)add('strong','More vivid',{sat:FLSAT[si+1]},hold);if(si>0)add('soft','Softer',{sat:FLSAT[si-1]},hold);
+  if(o.mood!=='light')add('light','Lighter blocks',{mood:'light'},hold);if(o.mood!=='dark')add('dark','Darker blocks',{mood:'dark'},hold);
+  add('sec','Other second colour',{},{...hold,second:(rh+60)%360});add('mix','New blocks, same main',{seed:(o.seed*7+13)%1e9},hold);add('new','New mix',{seed:(o.seed*11+29)%1e9},{...flNoAdj(),...(fl.adj.keep?{keep:fl.adj.keep}:{})});return L}
+/* ----- parts of the view ----- */
+const flPairCell=x=>`<span style="background:linear-gradient(135deg,${x.p} 0 58%,${x.s} 58%)"></span>`;
+const flPairStrip=(ps,max,cls='')=>{const n=Math.min(max,ps.length);return `<span class="strip prs ${cls}" aria-hidden="true">${[...Array(n)].map((_,i)=>flPairCell(ps[Math.floor((i+.5)*ps.length/n)])).join('')}</span>`};
+const flStrip=(c,cls='')=>c.pairs?flPairStrip(c.pairs,9,cls):`<span class="strip ${cls}" aria-hidden="true">${c.map(x=>`<span style="background:${x}"></span>`).join('')}</span>`;
+function flSlide(m){const R=m.R;return `<div class="slide" aria-hidden="true" style="background:${R.white};border-color:${R.night};color:${R.ink}"><h5 style="color:${R.leaf}">${esc(flSubj(m.sub)[1])}</h5>
+  <div class="sl2"><div class="slt"><div>Key idea with a <span style="background:${R.amber};padding:0 3px">highlight</span><br><span style="color:${R.stone}">Supporting text</span></div><div class="ans" style="background:${R.leaf};color:#fff">Answer</div></div>
+  <div class="bl">${['clay','olive','khaki','sage'].map(k=>`<i style="background:${R[k]}"></i>`).join('')}</div></div>
+  <div class="slf"><b style="color:${R.rust}">Watch out</b><i style="background:${R.pebble}"></i><span style="color:${R.moss}">1 / 12</span></div></div>`}
+function flPvHTML(){const h=fl.hover,m=flMake(h),ph=isPhone(),said=h?(ph?'Preview':'Previewing'):ph?'Chosen':'Your choice',cap=(b,s,strip)=>`<div class="cap"><b>${b}</b><span>${s}</span></div>${strip}`;
+  if(!fl.purpose&&!h)return cap('Pick a purpose to start',flTouch()?'Tap an option to start':'Point at an option to preview it',flStrip([],'pal empty'));
+  if(m.pur==='blank')return cap('Blank palette','Starts empty',flStrip([],'pal empty'));
+  const name=esc((m.R?flSubj(m.sub)[1]+' · ':'')+flStyle(m.o.preset));if(m.U)return cap(name,`${said} · ${m.pairs.length} swatches`,flPairStrip(m.pairs,ph?12:28,'pal'));
+  const n=m.R&&fl.step<2?unitIssues(m.R).length:0;return cap(name,`${said} · ${n?n+' check'+(n>1?'s':'')+' to look at':m.cols.length+' colours'}`,flStrip(m.cols,'pal'))}
+function flMainBtn(){const b=(fa,t,n,p)=>`<button data-fa="${fa}" class="${p?'primary':''}" aria-label="${t}"><span class="wide">${t}</span><span class="narrow">${n}</span></button>`;
+  return `<div class="fact">${fl.step&&flReady(1)?`<button data-fa="shuffle" class="shuf" title="Another variation with the same settings (R)" aria-label="Shuffle">${icon('shuffle')}<span class="wide">Shuffle</span></button>`:''}${fl.purpose==='blank'?b('blank','Create blank palette','Create',1):fl.step===3?b('save',flUss()?'Save swatch set':'Save palette','Save',1):fl.step===2?b('skip','See the result','Result',1):b('skip','Skip to result','To result',0)}</div>`}
+const flTopHTML=()=>`<div class="ftop"><div class="fpv" id="fpv">${flPvHTML()}</div>${flMainBtn()}${fl.step>1?`<div class="lcheck" id="lcheck" role="status">${flCheckHTML(flMake())}</div>`:''}</div>`,flTopH=()=>document.querySelector('.ftop').offsetHeight;
+// repaints what follows a preview or a slider, and leaves the controls alone
+function flPaint(){const el=$('fpv');if(!el)return;const m=flMake(fl.hover),put=(id,h)=>{const x=$(id);if(x&&x.innerHTML!==h)x.innerHTML=h};
+  el.innerHTML=flPvHTML();if(m.R)put('lslide',flSlide(m));else if(fl.step===2)put('lfam',flFamRows(m));put('lcheck',flCheckHTML(m));
+  document.querySelectorAll('.flow .pv').forEach(x=>x.classList.remove('pv'));if(fl.hover){const c=document.querySelector(`[data-fo="${fl.hover.join(':')}"]`);if(c&&!c.classList.contains('on'))c.classList.add('pv')}}
+const flFamRows=m=>(m.U||m.res).map(g=>`<div class="famrow"><span>${esc(flShade(g.name))}</span>${m.U?flPairStrip(g.swatches,12):flStrip(g.colors)}</div>`).join('');
+const flLive=()=>{const m=flMake(fl.hover);return m.R?`<div id="lslide">${flSlide(m)}</div>`:`<div class="lfam" id="lfam">${flFamRows(m)}</div>`};
+// one line of checks; when more than one fails, the others open as a list
+function flCheckHTML(m){const L=m.R?unitIssues(m.R).map(t=>[1,esc(t.replace(/--(\w+)/g,(x,k)=>ROLENAME[k]?ROLENAME[k].toLowerCase():x).replace(/^./,c=>c.toUpperCase()))]):flChecks(m),bad=L.filter(x=>x[0]);
+  if(!L.length)return m.R?'<p>Every contrast and colour-blind check passes.</p>':'<p>No rules are on.</p>';
+  if(!bad.length)return `<p>${L.length>1?'Every rule passes.':L[0][1]}</p>`;const first=`<b>Check:</b> ${bad[0][1]}`;
+  return bad.length===1?`<p>${first}</p>`:`<details><summary>${first} <u>${bad.length-1} more</u></summary><ul>${bad.slice(1).map(x=>`<li>${x[1]}</li>`).join('')}</ul></details>`}
+function flChecks(m){const o=m.o,L=[],want=flFams(o),exact=m.U&&o.uss.source==='pal'&&o.preset.startsWith('pal:'),got=flFamOn(o)&&!exact?(m.U?genRandom(flEff(o)):m.res).filter(g=>!g.neutral).length:+want;
+  if(flFamOn(o)&&got!==+want)L.push([1,`This style gives ${got} colour ${got===1?'family':'families'} here, not ${want}.`]);
+  if(LEG[o.legible]){const aim=legAimOf(o),A=legAnchors(m.res,legHuesOf(o)),T=legTargets(m.res,A),S=legSides(T,aim,A),n=T.filter(c=>ratio(c,S.get(c)==='dk'?A.dk:A.lt)>=LEG[o.legible]).length;L.push([n<T.length,`${n} of ${T.length} colours reach ${LEG[o.legible]}:1 on their background.`])}
+  if(m.U){const t=+o.uss.contrast||0,low=t?m.pairs.filter(x=>ratio(x.p,x.s)<t-.01).length:0,flat=o.uss.pairing==='same'?0:m.pairs.filter(x=>dist(x.p,x.s)<.04).length;
+    if(t)L.push(low?[1,`${low} of ${m.pairs.length} pairs are below ${t}:1.`]:[0,`Every pair reaches ${t}:1.`]);if(flat)L.push([1,`${flat} pair${flat>1?'s':''} will look like one flat colour.`]);if(m.pairs.length>USS_SAFE)L.push([1,`The mod has ${USS_SAFE} slots.`])}
+  const apart=(keys,ok,bad)=>{const n=accIssues(m.cols,keys).length;L.push(n?[1,`${n} pair${n>1?'s':''} ${bad} Use fewer colours.`]:[0,ok])};
+  if(o.cvd)apart(['p','d','t'],'All colours stay apart for colour-blind viewers.','look alike for colour-blind viewers.');if(o.proj)apart(['proj'],'All colours stay apart on a projector.','look alike on a projector.');return L}
+const flCard=(t,k,title,note,on,cols)=>`<button type="button" class="fcard${on?' on':''}" data-fo="${t}:${k}" aria-pressed="${on}"><span><b>${esc(title)}</b>${on?'<span class="tick">Selected</span>':''}</span>${note?`<span class="note">${note}</span>`:''}${cols?flStrip(cols):''}</button>`;
+const flSec=(h,n,cards,big='',id='')=>`<section class="fsec"${id?` id="${id}"`:''}><h3>${h}</h3>${n?`<p class="note">${n}</p>`:''}<div class="fcards${big}">${cards}</div></section>`;
+/* step 1 */
+function flPurposeHTML(){return flSec('What is it for?','',PURPOSES.map(([k,t,n])=>flCard('p',k,t,n,fl.purpose===k,k==='blank'?null:flMake(['p',k]).cols)).join(''),' big')
+  +(fl.purpose==='school'?flSec('Which subject?','The subject sets the main hue and suggests styles. You can change both later.',SUBJECTS.map(([k])=>flCard('s',k,flSubj(k)[1],'',fl.subject===k,flMake(['s',k]).cols)).join(''),'','fSubj')+(fl.subject==='other'?flOtherHTML():''):'')}
+const flHueBar=()=>`<span class="hbar" aria-hidden="true">${[...Array(36)].map((_,i)=>`<i style="background:${safe(.62,.13,i*10+5)}"></i>`).join('')}</span>`;
+const flHueCtl=(id,label,h,mark)=>`<label class="huec"><span class="label">${label}</span><output id="${id}o">${flHueName(h)}</output>${flHueBar()}<input type="range" id="${id}" min="0" max="359" value="${Math.round(h)%360}">${mark!=null?`<span class="mark" style="left:calc(9px + (100% - 18px)*${mark/359})" aria-hidden="true"></span>`:''}</label>`;
+const flOtherHTML=()=>`<section class="fsec fother"><label class="label" for="oName">Subject name</label><input id="oName" autocomplete="off" value="${esc(fl.otherName)}" placeholder="For example, Drama">${flHueCtl('oHue','Subject colour',fl.otherHue)}<div class="row"><button class="primary" data-fa="useother">Use this subject</button></div></section>`;
+/* step 2: suggested styles, the built-in groups, then the user's palettes; the buttons on top jump to a group */
+function flStyleHTML(){const sug=fl.purpose==='school'?flSubj(fl.subject)[3]:[],now=ui.rand.preset,G=[];
+  if(sug.length)G.push(['Suggested for '+esc(flSubj(fl.subject)[1]),sug]);
+  [['Classic styles',null],...DRAWGROUPS.map(g=>[g,g])].forEach(([l,g])=>G.push([l,Object.keys(PRESETS).filter(k=>(PRESETS[k].grp||null)===g&&!sug.includes(k))]));
+  if(now.startsWith('coll:'))G.push(['From the collection',[now]]);
+  if(fl.purpose!=='school')G.push(['From your palettes',state.palettes.filter(p=>all(p).length).map(p=>'pal:'+p.id)]);
+  const L=G.filter(g=>g[1].length);
+  return `<nav class="fjump" aria-label="Go to a group of styles">${L.map((g,i)=>`<button data-fgroup="${i}">${g[0].replace(/ styles$/,'')}</button>`).join('')}</nav>`
+    +L.map((g,i)=>flSec(g[0],'',g[1].map(k=>flCard('y',k,flStyle(k),'',now===k,flMake(['y',k]).cols)).join(''),'','fg'+i)).join('')}
+/* step 3 */
+const flParts=()=>[...(flGen()?[['rules','Rules']]:[]),['feel','Find the feel'],['fine','Fine-tune']];
+const flTweaksHTML=()=>`<div class="ptabs" role="group" aria-label="Parts of this step">${flParts().map(([k,t])=>`<button data-part="${k}" class="${fl.part===k?'on':''}" aria-pressed="${fl.part===k}">${t}</button>`).join('')}</div>`+(fl.part==='rules'?flRulesHTML():fl.part==='feel'?flFeelHTML():flFineHTML());
+const flRng=(id,label,min,max,val,u='')=>`<label class="ctl"><span class="label">${label}</span><output id="${id}o">${val}${u}</output><input type="range" id="${id}" min="${min}" max="${max}" value="${val}"></label>`;
+const flSrc=()=>{const k=ui.rand.preset;return k.startsWith('pal:')?state.palettes.find(p=>p.id===k.slice(4)):null},flExact=()=>flUss()&&ui.rand.uss.source==='pal'&&!!flSrc();
+function flRulesHTML(){const o=ui.rand,G=o.uss,u=flUss(),fams=steps('fams','Colour families',FAMOPTS,flFams(o)),grey=tog('fNeutral','Include greys',o.neutral),leg=o.legible!=='off';
+  const body=u?`${flRng('uCount','Number of swatches',1,USS_MAX,+G.count)}${flExact()?'':fams+grey}${steps('ussg.contrast','Contrast in each pair',[['off','Off'],['3','3:1'],['4.5','4.5:1'],['7','7:1']],G.contrast,{off:G.pairing==='same'})}${tog('uOne','Put every swatch in one group',G.grouping==='one')}`
+    :`${fams}${flRng('fCount','Colours in total (about)',4,48,o.count)}${grey}${tog('fCvd','Safe for colour-blind viewers',o.cvd)}${tog('fProj','Clear on a projector',o.proj)}${steps('legible','Readability',[['off','Off'],['3','Large text'],['4.5','Text'],['7','Extra clear']],o.legible)}
+    ${leg?steps('legAim','Colours must read on',[['dark','Dark'],['balanced','Both'],['light','Light'],['none','Either']],legAimOf(o)):''}${leg&&o.neutral?tog('fLegHues','Measure against hues, not greys',legHuesOf(o)):''}`;
+  return `<div class="split"><div class="ctls2"><div class="fsec"><h3>What must the ${u?'swatch set':'palette'} do?</h3><p class="note">These rules stay on in the next parts.</p></div>${body}</div><div class="fside">${flLive()}</div></div>
+  <section class="fsec"><h3>Where next?</h3><div class="fcards big"><button class="fcard" data-part="feel"><b>Find the feel</b><span class="note">Pick from sets that are close to this one. Good if you do not know yet what you want.</span></button><button class="fcard" data-part="fine"><b>Fine-tune</b><span class="note">Advanced settings: ${u?'how the two colours pair, ':''}colour wheel, how the hues relate, even shades, greys and your own colours.</span></button></div></section>`}
+const flFeelHTML=()=>`<div class="split"><div class="fsec"><h3>Pick one that is closer</h3><p class="note">Each card changes one thing. Pick a card and you get a new set around it. Repeat until it is right.${flGen()?' Your rules stay on.':''}</p>
+  <div class="fcards vs">${flVariants().map(v=>flCard('v',v.id,v.t,'',false,v.cols)).join('')}</div></div>
+  <div class="fside">${flLive()}${fl.hist.length?`<div class="fsec"><h3>Go back to</h3><div class="hist">${fl.hist.map((q,i)=>`<button data-fo="b:${i}" aria-label="Go back to version ${i+1}: ${q.t}"><span>${i+1}. ${q.t}</span>${flStrip(q.cols)}</button>`).join('')}</div></div>`:''}</div></div>`;
+/* Fine-tune: [id, title, value now, controls] for each topic */
+const FLRELS=[['auto','Style'],['mono','One hue'],['analogous','Neighbours'],['accent','Neighbours + accent'],['comp','Opposites'],['near','Near opposites'],['split','Split opposites'],['dcomp','Two pairs'],['compound','Compound'],['triad','Three even'],['tetrad','Four even'],['penta','Five even'],['golden','Golden ratio'],['custom','My own']];
+const flCap=s=>s[0].toUpperCase()+s.slice(1),flPick=(v,L)=>(L.find(x=>x[0]===v)||L[0])[1],flRel=()=>REL_UI.includes(ui.rand.spread)?ui.rand.spread:'auto';
+const flRelIcon=v=>{const cross='<path d="M-3 0h6M0-3v6" stroke="currentColor" stroke-width="1.6"',dots=v==='auto'||v==='custom'?[]:REL[v]||[0];
+  return `<svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="8" fill="none" stroke="currentColor" stroke-opacity=".45" ${v==='custom'?'stroke-dasharray="3 3"':''}/>${dots.map((a,i)=>{const[x,y]=hwPt(a,8);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i&&a?2.6:3.4}" fill="currentColor"/>`}).join('')}${v==='auto'?cross+' transform="rotate(45)"/>':v==='custom'?cross+'/>':''}</svg>`};
+function flHueTopic(){const o=ui.rand,S=hwState(),sp=resolvedSpread(o),pre=presetOf(o.preset),mine=o.customHues||[];
+  return `<div class="ctl full"><span class="label">How the hues relate</span><span></span><div class="rels full" data-step="spread" role="radiogroup" aria-label="How the hues relate">${FLRELS.map(([v,t])=>`<button type="button" class="rel${v===flRel()?' on':''}" data-v="${v}" role="radio" aria-checked="${v===flRel()}">${flRelIcon(v)}<span>${t}</span></button>`).join('')}</div></div>
+  <div class="hwrap"><div class="hwheel"><canvas id="hwPlane" aria-hidden="true"></canvas><svg id="hwOver" viewBox="-1 -1 2 2" aria-hidden="true"></svg><div id="hwCtl" class="hwctl${S.kind==='style'?' ro':''}" role="slider" tabindex="0" aria-label="${S.kind==='mono'?'Screen hue':S.kind==='custom'?'Turn all families':'Base hue'}" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div></div><div id="hwSide" class="hwside"></div></div>
+  ${sp==='custom'?`<div class="ctl full"><span class="label">Add or remove a hue</span><span></span><div class="chues full">${WHEEL12.map(([d,n])=>`<button type="button" class="chue${mine.includes(d)?' on':''}" data-chue="${d}" aria-pressed="${mine.includes(d)}"><span style="background:${safe(.72,.14,+d)}"></span>${n}</button>`).join('')}</div></div>`:''}
+  ${sp==='mono'?steps('monoHue','Screen hue',[['auto','Style default',safe(.72,.14,pre.win?pre.win[0][0]:140)],...MONOHUES.slice(1,-1).map(([v,t])=>[v,t,safe(.72,.14,+v)]),['custom','Wheel',safe(.72,.14,o.monoDeg)]],o.monoHue,{dots:true})+tog('fEmissive','Glowing display look',o.emissive):''}`}
+const flSat=()=>steps('sat','Saturation',[['auto','Style'],['muted','Muted'],['balanced','Balanced'],['vivid','Vivid'],...(ui.rand.sat==='custom'?[['custom','Wheel']]:[])],ui.rand.sat,{implied:classify.sat(presetOf(ui.rand.preset))});
+const flMood=label=>steps('mood',label,[['auto','Style'],['dark','Dark'],['full','Full range'],['light','Light']],ui.rand.mood,{implied:classify.mood(presetOf(ui.rand.preset))});
+const flTint=()=>steps('nStrength','Tint strength',[['auto','Style'],['none','Grey'],['subtle','Subtle'],['tinted','Tinted'],['strong','Strong']],ui.rand.nStrength,{implied:classify.nStrength(presetOf(ui.rand.preset)),off:!ui.rand.neutral});
+const flKeepGrid=(cells,n)=>`<div class="full fsec"><p class="note">Select a colour to keep it. A shuffle or a new card does not change it.</p><div class="keeps">${cells.map(([attr,c,on])=>`<button class="keepb${on?' on':''}" ${attr} style="background:${c};color:${textOn(c)}" aria-pressed="${on}" aria-label="Keep ${c}">${on?LOCKSVG:''}</button>`).join('')}</div>${n?`<button data-fa="unkeep" class="self">Let all go (${n})</button>`:''}</div>${flSeeds()}`;
+const flSeeds=()=>`<label class="ctl full"><span class="label">Add your own colours</span><span></span><input id="fSeeds" value="${esc(ui.rand.seeds)}" placeholder="#c4551f #1f6f78" class="full"></label>`;
+function flKeepTopic(){const m=flMake();if(m.R){const k=fl.adj.keep||{};return flKeepGrid(UNIT_KEYS.map(x=>[`data-krole="${x}"`,m.R[x],!!k[x]]),Object.keys(k).length)+'<p class="note full">The first colour becomes the main colour. The second becomes the colour for warnings and highlights.</p>'}
+  return flKeepGrid(m.res.flatMap(g=>g.colors).map((c,i)=>[`data-kslot="${i}" data-kc="${c}"`,c,m.res.lockAt.has(i)]),ui.rand.locks.length)}
+function flSrcTopic(){const o=ui.rand,u=flUss();return (u?tog('uExact','Use its exact colours',o.uss.source==='pal',{note:'Off: make new colours in its style.'}):'')
+  +(flExact()?'':`<div class="full fsec"><span class="label">Sub-palettes to use</span>${flSrc().groups.filter(g=>g.colors.length).map(g=>`<label class="tog"><input type="checkbox" role="switch" class="fsrc" data-g="${g.id}" ${!o.srcGroups||o.srcGroups.includes(g.id)?'checked':''}><span class="tk" aria-hidden="true"></span><span>${esc(g.name)}</span></label>`).join('')}</div>`)}
+function flPairTopic(){const G=ui.rand.uss,grey=G.pairing==='neutral',even=G.balance==='on',tint=G.ntint||'subtle',fixed=(G.nval||'fixed')==='fixed',snap=tog('uSnap','Keep second colours inside the palette',G.snap==='on');
+  return steps('ussg.pairing','Second colour is',PAIROPTS,G.pairing)
+  +(G.pairing==='same'?'<p class="note full">Both colours are the same, so there is nothing to set here.</p>'
+    :(grey?tog('uBal','Half darker, half lighter',even):'')+(grey&&even?'':steps('ussg.dir','Second colour goes',[['dark','Darker'],['auto','Auto'],['light','Lighter']],G.dir))
+    +(grey?steps('ussg.ntint','Grey tint',[['grey','None'],['subtle','Subtle'],['tinted','Tinted'],['style','Style']],tint)+tog('uFixed','Set the grey values directly',fixed):'')
+    +(grey&&fixed?flRng('uDark','Dark grey value',2,55,G.ndark??22)+flRng('uLight','Light grey value',45,98,G.nlight??86):flRng('uOff','Value gap',0,70,G.offset))+(!grey||tint==='style'?snap:''))
+  +(flExact()?'':steps('ussg.band','First colours',[['dark','Darker'],['mid','Mid tones'],['light','Lighter'],['full','Full range']],G.band))}
+function flTopics(){const o=ui.rand,src=flSrc(),exact=flExact(),sat=o.sat==='auto'?'Style':o.sat==='custom'?'Wheel':flCap(o.sat),mood=o.mood==='auto'?'Style':o.mood==='full'?'Full range':flCap(o.mood),tint=o.nStrength==='auto'?'Style':o.nStrength==='none'?'Grey':flCap(o.nStrength),own=flOwn(o).length;
+  if(!flGen()){const R=flMake().R,a=oklch(R.leaf).H,b=oklch(R.rust).H,sub=flSubj(fl.subject),n=Object.keys(fl.adj.keep||{}).length+Math.min(2,own);
+    return [['cols','Colours',flHueName(a)+', '+flHueName(b),()=>flHueCtl('hMain','Main colour',a,sub[2])+`<p class="note">The mark shows the usual colour for ${esc(sub[1])}.</p>`+flHueCtl('hSec','Second colour, for warnings and highlights',b)],
+      ['str','Strength',sat+', '+mood,()=>flSat()+flMood('Colour blocks')],['grey','Greys',tint,flTint],['keep','Kept colours',n?String(n):'None',flKeepTopic]]}
+  const T=[];if(flUss())T.push(['pair','Pairs',flPick(o.uss.pairing,PAIROPTS),flPairTopic]);
+  if(!exact)T.push(['hue','Hues',flPick(flRel(),FLRELS),flHueTopic],['str','Strength',sat+', '+(o.temp==='any'?'neutral':o.temp),()=>flSat()+steps('temp','Temperature',[['cool','Cool'],['any','Neutral'],['warm','Warm']],o.temp)],
+    ['light','Dark to light',mood+(o.ramps?', even steps':''),()=>flMood('Lightness')+tog('fRamps','Even steps from dark to light',o.ramps)+(o.ramps?flRng('fShift','Hue shift along the steps',0,40,o.shift,'°'):tog('fSortL','Sort by lightness',o.sortL))],
+    ['grey','Greys',o.neutral?tint:'Off',()=>o.neutral?'<div id="nTintWrap"></div>'+flTint():'<p class="note full">Greys are off in your rules.</p>']);
+  if(src)T.push(['src','Source palette',src.name,flSrcTopic]);
+  if(!flUss())T.push(['keep','Kept colours',o.locks.length+own?String(o.locks.length+own):'None',flKeepTopic]);
+  else{if(!exact)T.push(['seed','Own colours',own?String(own):'None',flSeeds]);T.push(['name','Names',flPick(o.uss.naming,NAMEOPTS),()=>steps('ussg.naming','Swatch names',NAMEOPTS,o.uss.naming)])}
+  return T}
+// on a phone the open topic replaces the list; on a wider screen the first topic is open at the start
+function flFineHTML(){if(flGen())lastRand=genRandom(ui.rand);const T=flTopics(),cur=T.find(t=>t[0]===fl.topic),c=cur||(isPhone()?null:T[0]),next=T[(T.indexOf(c)+1)%T.length];
+  return `<div class="ftune${cur?' open':''}"><nav class="tlist" aria-label="Settings">${T.map(t=>`<button data-topic="${t[0]}" class="${c===t?'on':''}" ${c===t?'aria-current="true"':''}><b>${t[1]}</b><span>${esc(t[2])}</span></button>`).join('')}</nav>
+  ${c?`<div class="tpanel"><div class="tback"><button data-topic="">All settings</button></div><h3>${c[1]}</h3><div class="ft urowc">${c[3]()}</div><div class="tnext"><button data-topic="${next[0]}">Next: ${next[1]}</button></div></div>`:''}<div class="fside">${flLive()}</div></div>`}
+/* step 4 */
+function flResultHTML(){const m=flMake();
+  return `<section class="fsec"><label class="label" for="fName">Name</label><span class="fnamew"><input id="fName" class="fname" autocomplete="off" value="${esc(fl.name||flFreeName(m))}">${icon('pen')}</span></section>`
+  +(m.R?`<div class="split"><div class="fside">${flLive()}</div><section class="fsec"><h3>Colour roles</h3><div class="froles">${ROLES.map(([k])=>{const c=unitCheck(m.R,k);return `<div><i style="background:${m.R[k]}"></i><span><b>${ROLENAME[k]}</b><br><span class="note">${k} · ${m.R[k]}</span></span><span class="pill ${c.kind==='fill'?'':c.ok?'ok':'bad'}">${c.tag}</span></div>`}).join('')}</div></section></div>`
+    :m.U?m.U.map(g=>`<section class="fsec"><h3>${esc(g.name)}</h3><div class="utiles">${g.swatches.map(x=>`<div class="ut"><i style="background:linear-gradient(135deg,${x.p} 0 58%,${x.s} 58%)"></i><span>${esc(x.name)}</span></div>`).join('')}</div></section>`).join('')
+    :m.res.map(g=>`<section class="fsec"><h3>${esc(flShade(g.name))}</h3><div class="gstrip">${g.colors.map(c=>`<button class="gs" style="background:${c}" data-copy="${c}" aria-label="Copy ${c}" title="${esc(colorName(c))} · ${c}"></button>`).join('')}</div></section>`).join(''))}
+function flFreeName(m){const n=(m.R?flSubj(m.sub)[1]+' · ':'')+flStyle(m.o.preset);return freeName(n,m.U?state.uss||[]:state.palettes)}
+// the value of each finished row
+function flSum(i){const o=ui.rand,u=o.uss;if(i===0)return fl.purpose?PURPOSES.find(p=>p[0]===fl.purpose)[1]+(fl.purpose==='school'&&fl.subject?': '+flSubj(fl.subject)[1]:''):'';if(!flReady(i)||i===3)return'';if(i===1)return flStyle(o.preset);
+  const look=[o.temp!=='any'&&o.temp,!['auto','custom'].includes(o.sat)&&o.sat,!['auto','full'].includes(o.mood)&&o.mood].filter(Boolean),n=flFams(o);
+  return [look.length&&look.join(', ')+' colours',o.mood==='full'&&'full range',o.sat==='custom'&&'own saturation',flUss()&&u.count+' swatches',flUss()&&u.contrast!=='off'&&'pairs '+u.contrast+':1',flGen()&&n!=='auto'&&n+(n==='1'?' family':' families'),o.cvd&&'colour-blind safe',o.proj&&'projector',o.legible!=='off'&&'readable '+o.legible+':1',fl.purpose==='school'&&(fl.adj.main!=null||fl.adj.second!=null)&&'own hues'].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())||'As the style'}
+// second choices at the end of a step; the main button is at the pinned palette
+function flMore(i){const src=flSrc(),b=i===3?(flUss()?(state.uss||[]).some(x=>ussAll(x).length)&&`<button data-fa="addset">Add to “${esc(ussCur().name)}”</button>`:flGen()?src&&`<button data-fa="addsrc">Add to “${esc(src.name)}”</button>`:'<button data-fa="exptheme">Export theme</button>'):i===2&&fl.part==='feel'?'<button data-part="fine">Next: Fine-tune</button>':'';return b?`<div class="row">${b}</div>`:''}
+const flLeftHTML=()=>fl.left&&fl.step===0&&!fl.purpose?`<section class="fleft" aria-label="Unfinished palette"><span><b>Unfinished: ${esc(fl.left.name)}</b>${flStrip(fl.left.cols)}</span><button class="primary" data-fa="resume">Continue</button><button data-fa="fresh">Start again</button></section>`:'';
+function flowHTML(){if(flUss())ui.ussg=ui.rand.uss;const body=[flPurposeHTML,flStyleHTML,flTweaksHTML,flResultHTML];
+  return `<div class="flow"><div class="fhead"><h2>New palette</h2><button class="ghost" data-fa="close">Close</button></div>${flLeftHTML()}${flTopHTML()}${FLSTEPS.map((t,i)=>{const on=i===fl.step,ok=flReady(i);return `<section class="frow${on?' on':''}"><button data-fstep="${i}" aria-expanded="${on}" ${ok?'':'disabled'}><b>${t}</b><span>${esc(flSum(i))}</span><span>${on||!ok?'':i<fl.step?'Change':'Open'}</span></button>${on?`<div class="in">${body[i]()}${flMore(i)}</div>`:''}</section>`}).join('')}</div>`}
+/* ----- moves between the steps ----- */
+const flTop=()=>{const m=$('main');if(isPhone()||m.getBoundingClientRect().top<0)m.scrollIntoView({block:'start'})};
+function flGo(i){fl.step=i;fl.hover=null;renderMain();flTop();const h=document.querySelector(`.frow [data-fstep="${i}"]`);if(h)h.focus({preventScroll:true})}
+// draws again at the same scroll position and gives the focus back
+function flKeep(sel){const y=scrollY;renderMain();scrollTo(0,y);const e=sel&&document.querySelector(sel);if(e)e.focus({preventScroll:true})}
+function flStart(){if(fl.on)flPark();$('toast').classList.remove('show','act');if(isPhone()&&side.open)openSide(false);flCache.clear();flFamCache.clear();flVKey='';ui.view='flow';
+  Object.assign(ui.rand,{preset:'none',temp:'any',spread:'auto',sat:'auto',mood:'auto',nStrength:'auto',nTint:'auto',count:16,cvd:false,proj:false,uss:flUss0(),fams:'auto',legible:'off',legAim:'balanced',legHues:false,ramps:true,shift:15,sortL:true,neutral:true,srcGroups:null,monoHue:'auto',emissive:true,locks:[],baseHue:'auto',baseLock:false,seeds:'',seed:flSeed()});
+  Object.assign(fl,{purpose:null,subject:null,name:'',topic:'',otherName:'',otherHue:100});flReset();flGo(0)}
+// new purpose, subject or style: the tweaks start again
+function flReset(){Object.assign(fl,{adj:flNoAdj(),hist:[],snap:null,part:flGen()?'rules':'feel'})}
+// opens the workflow at Tweaks with one style (from the collection, or a palette's Generate tab)
+function flFrom(preset,srcGroups=null){flStart();fl.purpose='general';ui.rand.preset=preset;ui.rand.srcGroups=srcGroups;flReset();flGo(2)}
+function flSkip(){if(!fl.purpose||fl.purpose==='blank')fl.purpose='general';if(!flGen()&&!fl.subject)fl.subject='biology';
+  if(fl.step<1&&ui.rand.preset==='none'){const ks=flGen()?Object.keys(PRESETS).slice(1):flSubj(fl.subject)[3];ui.rand.preset=ks[Math.floor(Math.random()*ks.length)]}flGo(3)}
+function flShuffle(){ui.rand.seed=flSeed();flKeep('[data-fa=shuffle]')}
+/* an unfinished palette is kept in memory until a new one replaces it or the page closes */
+function flPark(){if(!fl.purpose||fl.purpose==='blank')return false;const{left,hover,...f}=fl;fl.left={o:flCopy(ui.rand),f,cols:flMake().cols,name:fl.name||flStyle(ui.rand.preset)};return true}
+function flResume(){const L=fl.left;if(!L)return;flCache.clear();Object.assign(ui.rand,flCopy(L.o));Object.assign(fl,L.f,{left:null});$('toast').classList.remove('show','act');ui.view='flow';flGo(fl.step)}
+// called by renderMain: any way out of the workflow without Save keeps the palette
+function flLeave(){if(!fl.on)return;fl.on=false;if(flPark())toast('Palette not saved',{undoable:true,undo:flResume})}
+const flSnap=()=>({t:fl.hist.length?fl.lastT:'Start',o:flCopy(ui.rand),adj:fl.adj,cols:flMake().cols});
+function flPart(p){if(p===fl.part)return;fl.hover=null;
+  if(p==='feel'&&fl.snap&&fl.snap.cols.join()!==flMake().cols.join()){fl.hist=[...fl.hist,fl.snap];fl.lastT=fl.part==='rules'?'New rules':'Fine-tuned'}
+  if(p!=='feel')fl.snap=flSnap();
+  // the wheel needs real hues, so a number of families becomes its own set of hues
+  if(p==='fine'&&flGen()&&flFamOn(ui.rand))Object.assign(ui.rand,{customHues:flEff(ui.rand).customHues.slice(),fams:'auto',spread:'custom'});
+  fl.part=p;renderMain();const e=document.querySelector(`.ptabs [data-part="${p}"]`);e.focus({preventScroll:true});const y=e.closest('.frow').getBoundingClientRect().top;if(y<0||y>innerHeight*.6)scrollBy(0,y-flTopH()-8)}
+function flPickOption(id){const i=id.indexOf(':'),t=id.slice(0,i),k=id.slice(i+1),o=ui.rand;fl.hover=null;
+  if(t==='v'||t==='b'){const q=t==='v'?flVariants().find(v=>v.id===k):fl.hist[+k];if(!q)return;fl.hist=t==='v'?[...fl.hist,flSnap()]:fl.hist.slice(0,+k);fl.lastT=q.t;Object.assign(o,q.o);o.uss={...o.uss};fl.adj=q.adj;return flKeep('.vs .fcard')}
+  if(t==='y'){Object.assign(o,{preset:k,srcGroups:null,locks:[],neutral:presetOf(k).neutral!==false});o.uss.source='gen';fl.name='';flReset();return flGo(2)}
+  if(t==='s'){fl.subject=k;fl.name='';o.preset=flSubj(k)[3][0];flReset();if(k!=='other')return flGo(1)}
+  if(t==='p'){fl.purpose=k;if(k!=='school')fl.subject=null;Object.assign(o,{sat:'auto',mood:'auto',temp:'any',nStrength:'auto',cvd:false,proj:false,legible:'off',fams:'auto',spread:'auto',locks:[],seeds:'',srcGroups:null,uss:flUss0()});flReset();if(k==='general'||k==='uss')return flGo(1)}
+  flKeep(`.fcard[data-fo="${id}"]`);const s=k==='school'&&$('fSubj');if(s&&s.getBoundingClientRect().bottom>innerHeight)s.scrollIntoView({block:'center'})}
+/* ----- ways to finish ----- */
+// the saved palette: focus on its name, and on a phone a message with its colours
+function flLanded(m,n){toast('Saved '+n);flTop();const h=document.querySelector('#main #ussName,#main h2');if(h){if(h.tagName==='H2')h.tabIndex=-1;h.focus({preventScroll:true})}
+  if(isPhone()){const el=$('toast');el.innerHTML=`<span>Saved ${esc(n)}</span>${flStrip(m.cols)}`;el.classList.add('sv');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600)}}
+const flDone=()=>{fl.on=false;fl.left=null};
+function flSave(){const m=flMake(),n=$('fName').value.trim()||flFreeName(m);flDone();
+  if(m.U){const b=ussNew(n);b.file=n.replace(/[^A-Za-z0-9_]/g,'')||'MySwatches';b.gen={...b.gen,...m.o.uss};b.groups=m.U.map(g=>({...g,swatches:g.swatches.map(s=>({...s}))}));(state.uss=state.uss||[]).push(b);state.ussOpen=b.id;ui.ussTab='arrange';ui.view='uss'}
+  else{const np=m.R?newUnitPal(n,m.R):{id:uid(),name:n,updated:Date.now(),groups:m.res.map(g=>({id:uid(),name:flShade(g.name),colors:g.colors.slice()}))};state.palettes.push(np);state.open=np.id;ui.view=m.R?'theme':'swatches'}
+  ui.sel.clear();save();render();flLanded(m,n)}
+function flAddToSet(){const b=ussCur(),m=flMake();flDone();snapshot();b.groups=b.groups.concat(m.U.map(g=>({...g,id:uid(),swatches:g.swatches.map(s=>({...s,id:uid()}))})));ui.ussTab='arrange';ui.view='uss';save();render();toast('Added '+m.pairs.length+' swatches to '+b.name,{undoable:true});flTop()}
+function flAddToSource(){const p=flSrc(),ng=flMake().res.map(g=>({id:uid(),name:flShade(g.name)+' (generated)',colors:g.colors.slice()}));flDone();snapshot();p.groups.push(...ng);ui.landedG=ng.map(g=>g.id);state.open=p.id;ui.view='swatches';ui.sw.view='groups';touch(p);toast('Added '+ng.length+' sub-palettes to '+p.name,{undoable:true});flTop()}
+function newBlank(){flDone();ui.view='swatches';const np={id:uid(),name:'Untitled palette',updated:Date.now(),groups:[{id:uid(),name:'Main',colors:[]}]};state.palettes.push(np);state.open=np.id;ui.sel.clear();save();render();inlineRename(np.name,v=>{np.name=v;touch(np)});revealMain()}
+/* ----- events ----- */
+const FLACT={skip:flSkip,shuffle:flShuffle,save:flSave,blank:newBlank,resume:flResume,addset:flAddToSet,addsrc:flAddToSource,close(){ui.view='swatches';renderMain()},fresh(){fl.left=null;flKeep('.fcard')},
+  useother(){ui.rand.preset=flSubj('other')[3][0];flGo(1)},unkeep(){if(flGen())ui.rand.locks=[];else fl.adj={...fl.adj,keep:{}};flKeep('.keepb')},
+  exptheme(){const n=$('fName').value.trim()||flFreeName(flMake());saveText(slug(n)+'-colours.css',unitCSS({name:n,unit:{roles:flMake().R}}))}};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='newPal'){flStart();return}if(ui.view!=='flow')return;const d=t.dataset,o=ui.rand;
+  if(d.fa)FLACT[d.fa]();else if(d.fo)flPickOption(d.fo);else if(d.fstep)flGo(+d.fstep);else if(d.part)flPart(d.part);
+  else if(d.fgroup){const s=$('fg'+d.fgroup);s.scrollIntoView({block:'start'});s.querySelector('.fcard').focus({preventScroll:true});fl.hover=null;flPaint()}
+  else if(d.topic!=null){fl.topic=d.topic;flKeep(d.topic?`.tlist [data-topic="${d.topic}"]`:'.tlist button');if(isPhone()){const y=document.querySelector('.ftune').getBoundingClientRect().top-flTopH()-8;if(y<0)scrollBy(0,y);const b=d.topic&&document.querySelector('.tback button');if(b)b.focus({preventScroll:true})}}
+  else if(d.kslot){const i=+d.kslot,at=flMake().res.lockAt.get(i);o.locks=at!=null?o.locks.filter((_,j)=>j!==at):[...o.locks,{slot:i,c:d.kc}];flKeep(`[data-kslot="${i}"]`)}
+  else if(d.krole){const k={...(fl.adj.keep||{})};if(k[d.krole])delete k[d.krole];else k[d.krole]=flMake().R[d.krole];fl.adj={...fl.adj,keep:k};flKeep(`[data-krole="${d.krole}"]`)}});
+const FLTOGGLE={fCvd:'cvd',fProj:'proj',fNeutral:'neutral',fRamps:'ramps',fSortL:'sortL',fEmissive:'emissive',fLegHues:'legHues'},FLUSSTOG={uBal:['balance','on','off'],uExact:['source','pal','gen'],uOne:['grouping','one','groups'],uSnap:['snap','on','off'],uFixed:['nval','fixed','gap']};
+document.addEventListener('change',e=>{if(ui.view!=='flow')return;const t=e.target,id=t.id,o=ui.rand;
+  if(FLTOGGLE[id]){o[FLTOGGLE[id]]=t.checked;if(id==='fNeutral')o.nTint='auto';flKeep('#'+id)}
+  else if(FLUSSTOG[id]){const[k,on,off]=FLUSSTOG[id];o.uss[k]=t.checked?on:off;flKeep('#'+id)}
+  else if(id==='hwRand'){o.baseHue=flDeg(hwState().base);o.baseSeed=o.seed;o.baseLock=!t.checked;flKeep('#hwRand')}
+  else if(id==='fSeeds')flKeep();
+  else if(t.classList.contains('fsrc')){const bs=[...document.querySelectorAll('.fsrc')],on=bs.filter(b=>b.checked).map(b=>b.dataset.g);if(!on.length){t.checked=true;toast('Keep at least one sub-palette');return}o.srcGroups=on.length===bs.length?null:on;o.nTint='auto';flKeep(`.fsrc[data-g="${t.dataset.g}"]`)}});
+const FLRANGE={fCount:v=>ui.rand.count=v,fShift:v=>ui.rand.shift=v,uCount:v=>ui.rand.uss.count=String(v),uOff:v=>ui.rand.uss.offset=v,uDark:v=>ui.rand.uss.ndark=v,uLight:v=>ui.rand.uss.nlight=v,hMain:v=>fl.adj={...fl.adj,main:v},hSec:v=>fl.adj={...fl.adj,second:v},oHue:v=>fl.otherHue=v};
+document.addEventListener('input',e=>{if(ui.view!=='flow')return;const t=e.target,id=t.id;
+  if(FLRANGE[id]){FLRANGE[id](+t.value);$(id+'o').textContent=t.closest('.huec')?flHueName(+t.value):t.value+(id==='fShift'?'°':'');flPaint();if(id==='oHue')document.querySelector('[data-fo="s:other"] .strip').outerHTML=flStrip(flMake().cols)}
+  else if(id==='fSeeds'){ui.rand.seeds=t.value;updateRandom();flPaint()}
+  else if(id==='fName')fl.name=t.value;
+  else if(id==='oName'){fl.otherName=t.value.trim();flPaint()}});
+// previews: pointer, keyboard focus, and on touch the option nearest the middle of the free space while the page scrolls
+const flHover=h=>{if((h&&h.join(':'))===(fl.hover&&fl.hover.join(':')))return;fl.hover=h;flPaint()},flOption=c=>{const s=c.dataset.fo,i=s.indexOf(':');return c.classList.contains('on')?null:[s.slice(0,i),s.slice(i+1)]};
+document.addEventListener('pointerover',e=>{if(ui.view!=='flow'||e.pointerType==='touch')return;const c=e.target.closest('[data-fo]');flHover(c&&flOption(c))});
+document.addEventListener('focusin',e=>{if(ui.view!=='flow')return;const c=e.target.closest('[data-fo]');if(c&&c.matches(':focus-visible'))flHover(flOption(c))});
+let flFrame=0;
+document.addEventListener('scroll',()=>{if(ui.view!=='flow'||!flTouch()||fl.step>2||fl.step===2&&fl.part!=='feel')return;cancelAnimationFrame(flFrame);flFrame=requestAnimationFrame(()=>{const pv=$('fpv');if(!pv)return;
+  const y=(Math.max(pv.getBoundingClientRect().bottom,0)+innerHeight)/2-40;let best=null,bd=200;document.querySelectorAll('.fcard[data-fo]').forEach(c=>{const r=c.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-y);if(d<bd){bd=d;best=c}});if(best)flHover(flOption(best))})},true);
 document.addEventListener('click',e=>{
   const jl=e.target.closest('a[data-jump]');if(jl){e.preventDefault();const h=$(jl.dataset.jump);if(h)h.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   const t=e.target.closest('button');if(!t)return;const p=cur();
-  if(t.id==='undoBtn'){$('toast').classList.remove('show','act');doUndo();return}
+  if(t.id==='undoBtn'){if(!doUndo())$('toast').classList.remove('show','act');return}
   if(t.id==='sbFold'){openSide(!side.open);return}
   if(t.dataset.sbtab){unfoldTo(t.dataset.sbtab==='find'?'secFind':'secBackup');return}
   if(t.dataset.set){if(nameFirst(t))return;state.ussOpen=t.dataset.set;ui.view='uss';ui.ussTab='arrange';ui.ussSel=null;save();render();revealMain();return}
-  if(t.dataset.open){if(nameFirst(t))return;state.open=t.dataset.open;ui.sel.clear();ui.edit=null;ui.tg={a:null,b:null};if(ui.view==='random'||ui.view==='uss'||ui.view==='collection')ui.view='swatches';save();render();revealMain();return}
+  if(t.dataset.open){if(nameFirst(t))return;state.open=t.dataset.open;ui.sel.clear();ui.edit=null;ui.tg={a:null,b:null};if(['random','uss','flow','collection'].includes(ui.view))ui.view='swatches';save();render();revealMain();return}
   if(t.id==='expFile'||t.id==='expFile2'){saveText('palette-shelf-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'palette-shelf',version:SCHEMA,palettes:state.palettes,uss:state.uss||[]},null,1));return}
   if(t.dataset.rest){const d=ui.pendingRestore;ui.pendingRestore=null;$('restAsk').innerHTML='';if(!d||t.dataset.rest==='no')return;restoreBackup(d,t.dataset.rest==='replace');return}
   if(t.id==='openUss'){ui.view='uss';ui.ussTab=null;ui.ussSel=null;renderMain();revealMain();return}
@@ -1904,11 +2236,11 @@ document.addEventListener('click',e=>{
   if(t.id==='rClose'){ui.view='swatches';renderMain();return}
   if(t.id==='rShuffle'){ui.rand.seed=Math.floor(Math.random()*1e9);ui.rand.name='';renderMain();return}
   if(t.id==='rAddSrc'){const sp=state.palettes.find(x=>x.id===presetOf(ui.rand.preset).fromPalette);if(!sp)return;const ng=lastRand.map(g=>({id:uid(),name:g.name+' (generated)',colors:g.colors.slice()}));sp.groups.push(...ng);ui.landedG=ng.map(g=>g.id);state.open=sp.id;ui.view='swatches';ui.sw.view='groups';ui.rand.seed=Math.floor(Math.random()*1e9);ui.rand.locks=[];touch(sp);toast('Added '+lastRand.length+' sub-palettes to '+sp.name);return}
-  if(t.id==='genToRand'&&p){ui.rand.preset='pal:'+p.id;ui.rand.srcGroups=ui.scope==='all'||!p.groups.some(g=>g.id===ui.scope)?null:[ui.scope];ui.rand.spread='auto';ui.rand.nTint='auto';ui.rand.neutral=true;ui.view='random';renderMain();return}
+  if(t.id==='genToRand'&&p){flFrom('pal:'+p.id,ui.scope==='all'||!p.groups.some(g=>g.id===ui.scope)?null:[ui.scope]);return}
   if(t.id==='rSave'&&ui.rand.make==='unit'&&lastUnit){readRand();const np=newUnitPal($('rName').value.trim()||defName(ui.rand),lastUnit);state.palettes.push(np);state.open=np.id;ui.view='theme';ui.tg={a:null,b:null};ui.rand.name='';ui.rand.locks=[];ui.rand.seed=Math.floor(Math.random()*1e9);save();render();toast('Saved '+np.name);return}
   if(t.id==='rExport'&&lastUnit){readRand();const n=$('rName').value.trim()||defName(ui.rand);saveText(slug(n)+'-colours.css',unitCSS({name:n,unit:{roles:lastUnit}}));return}
   if(t.id==='rSave'){readRand();const np={id:uid(),name:$('rName').value.trim()||defName(ui.rand),updated:Date.now(),groups:lastRand.map(g=>({id:uid(),name:g.name,colors:g.colors.slice()}))};state.palettes.push(np);state.open=np.id;ui.view='swatches';ui.fresh=true;ui.rand.name='';ui.rand.locks=[];ui.rand.seed=Math.floor(Math.random()*1e9);save();render();toast('Saved '+np.name);return}
-  const stp=t.closest('[data-step]');if(stp&&t.dataset.v!=null){if(t.disabled)return;const k=stp.dataset.step;if(k.includes('.')){const[a,b]=k.split('.');ui[a][b]=t.dataset.v;if(a==='ussg')save()}else ui.rand[k]=t.dataset.v;if(k==='monoHue'&&t.dataset.v!=='custom'&&t.dataset.v!=='auto')ui.rand.monoDeg=+t.dataset.v;renderMain();const nb=document.querySelector(`[data-step="${k}"] .st.on`);if(nb)nb.focus();return}
+  const stp=t.closest('[data-step]');if(stp&&t.dataset.v!=null){if(t.disabled)return;const k=stp.dataset.step;if(k.includes('.')){const[a,b]=k.split('.');ui[a][b]=t.dataset.v;if(a==='ussg')save()}else ui.rand[k]=t.dataset.v;if(k==='monoHue'&&t.dataset.v!=='custom'&&t.dataset.v!=='auto')ui.rand.monoDeg=+t.dataset.v;renderMain();const nb=document.querySelector(`[data-step="${k}"] .on`);if(nb)nb.focus({preventScroll:true});return}
   if(t.dataset.chue){const d=t.dataset.chue,c=ui.rand.customHues=(ui.rand.customHues||[]).slice();const i=c.indexOf(d);i<0?c.push(d):c.splice(i,1);ui.rand.nTint='auto';renderMain();const nb=document.querySelector(`[data-chue="${d}"]`);if(nb)nb.focus();return}
   if(t.dataset.view){ui.view=t.dataset.view;renderMain();return}
   if(t.dataset.lock!=null){const s=+t.dataset.lock,o=ui.rand,at=lastRand.lockAt?.get(s);
@@ -1937,7 +2269,7 @@ document.addEventListener('click',e=>{
   if(t.id==='selMoveTo'&&p&&ui.sel.size){const g=p.groups.find(g=>g.id===$('selTarget').value);if(!g)return;const cs=[...ui.sel];snapshot();p.groups.forEach(x=>{if(x!==g)x.colors=x.colors.filter(c=>!ui.sel.has(c))});cs.forEach(c=>{if(!g.colors.includes(c))g.colors.push(c)});ui.sel.clear();touch(p);toast('Moved '+cs.length+' colours to '+g.name,{undoable:true});return}
   if(t.id==='genNew'&&p){const np={id:uid(),name:p.name+' · '+GEN[ui.gen.mode][0],updated:Date.now(),groups:lastGen.map(g=>({id:uid(),name:g.name,colors:g.colors.slice()}))};state.palettes.push(np);state.open=np.id;ui.view='swatches';ui.fresh=true;ui.scope='all';save();render();toast('Saved as a new palette');return}
   if(t.id==='genAdd'&&p){const tag=GEN[ui.gen.mode][0].toLowerCase(),ng=lastGen.map(g=>({id:uid(),name:g.name+' ('+tag+')',colors:g.colors.slice()}));p.groups.push(...ng);ui.landedG=ng.map(g=>g.id);ui.view='swatches';ui.sw.view='groups';touch(p);toast('Added '+lastGen.length+' sub-palette'+(lastGen.length>1?'s':''));return}
-  if(t.id==='addPal'){ui.view='swatches';const np={id:uid(),name:'Untitled palette',updated:Date.now(),groups:[{id:uid(),name:'Main',colors:[]}]};state.palettes.push(np);state.open=np.id;ui.sel.clear();save();render();inlineRename(np.name,v=>{np.name=v;touch(np)});revealMain();return}
+  if(t.id==='addPal'){newBlank();return}
   if(t.id==='exp'){const s=JSON.stringify({palettes:state.palettes,uss:state.uss||[]});$('io').value=s;navigator.clipboard.writeText(s).then(()=>toast('Backup copied'),()=>{$('io').select();toast('Select and copy the text')});return}
   if(t.id==='imp'){const d=readBackup($('io').value);if(!d){toast('That text is not a Palette Shelf backup');return}askRestore(d);return}
   if(!p)return;
@@ -2040,7 +2372,7 @@ document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length)importFiles(e.dataTransfer.files)});
 document.addEventListener('change',e=>{if(e.target.id==='expGroup'){ui.exp.group=e.target.value;renderMain();return}if(e.target.id==='swSelect'){ui.sw.select=e.target.checked;renderMain();return}if(e.target.closest&&e.target.closest('#randPanel'))return;if(e.target.id==='scope'){ui.scope=e.target.value;renderMain();return}if(e.target.id==='gMode'){ui.gen.mode=e.target.value;renderMain();return}if(e.target.id==='gShBase'){ui.gen.shBase=e.target.value;renderMain();return}if(e.target.id==='gpl'){importFiles(e.target.files);e.target.value='';return}if(e.target.id==='sortPal'){ui.sortPal=e.target.value;renderList()}});
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#randPanel')){if(e.target.classList.contains('srcg')){const bs=[...document.querySelectorAll('.srcg')],on=bs.filter(b=>b.checked).map(b=>b.dataset.g);if(!on.length){e.target.checked=true;toast('Keep at least one sub-palette');return}ui.rand.srcGroups=on.length===bs.length?null:on;ui.rand.nTint='auto';renderMain();return}if(e.target.id==='rPreset'){ui.rand.preset=e.target.value;ui.rand.srcGroups=null;ui.rand.neutral=presetOf(e.target.value).neutral;ui.rand.nTint='auto';ui.rand.emissive=e.target.value==='monoscreen'||ui.rand.emissive;renderMain();return}readRand();if(['rRamps','rNeutral','rLegHues','hwRand'].includes(e.target.id)){renderMain();return}if(e.target.id!=='rName')updateRandom();return}const gk={gSteps:'steps',gExt:'ext',gRamp:'ramp',gShift:'shift',gRot:'rot',gChroma:'chroma'}[e.target.id];if(gk){ui.gen[gk]=+e.target.value;$(e.target.id+'o').textContent=e.target.value+e.target.dataset.unit;updateGen();return}if(e.target.id==='search'){ui.q=e.target.value;renderList()}if(e.target.id==='cSearch'){ui.coll.q=e.target.value;updateColl()}});
-document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('st')&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const bs=[...e.target.parentNode.children].filter(b=>!b.disabled),i=bs.indexOf(e.target),d=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1,n=bs[i+d];if(n)n.click();return}if(e.key!=='Enter')return;const id=e.target.id;if(id==='rName'){e.preventDefault();e.target.blur();return}else if(id==='newGroup')$('addGroup').click();else if(id==='renIn')$('okRen').click();else if(id.startsWith('hex-'))document.querySelector(`[data-add="${id.slice(4)}"]`).click()});
+document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('st')&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const bs=[...e.target.parentNode.children].filter(b=>!b.disabled),i=bs.indexOf(e.target),d=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1,n=bs[i+d];if(n)n.click();return}if(e.key!=='Enter')return;const id=e.target.id;if(id==='rName'||id==='fName'||id==='oName'){e.preventDefault();e.target.blur();return}else if(id==='newGroup')$('addGroup').click();else if(id==='renIn')$('okRen').click();else if(id.startsWith('hex-'))document.querySelector(`[data-add="${id.slice(4)}"]`).click()});
 // colour editor fields
 document.addEventListener('input',e=>{const t=e.target,ed=ui.edit;if(!ed||!t.id||!t.id.startsWith('ced'))return;
   if(t.id==='cedPick')cedSet(norm(t.value),'pick');
@@ -2060,17 +2392,18 @@ document.addEventListener('keydown',e=>{const t=e.target;
   const k=e.key;
   if(k==='/'){e.preventDefault();if(!side.open)unfoldTo('secFind');$('search').focus();$('search').select();return}
   if(k==='b'||k==='B'){e.preventDefault();openSide(!side.open);return}
-  if(k==='n'||k==='N'){e.preventDefault();$('addPal').click();return}
-  if(k==='r'||k==='R'){e.preventDefault();if(ui.view==='random')$('rShuffle')?.click();else $('openRandom').click();return}
+  if(k==='n'||k==='N'){e.preventDefault();$('newPal').click();return}
+  if(k==='r'||k==='R'){e.preventDefault();if(ui.view!=='flow')flStart();if(fl.step&&flReady(1))flShuffle();else flSkip();return}
   if(k==='c'||k==='C'){e.preventDefault();$('openColl').click();return}
   if((k==='e'||k==='E')&&$('exportBtn')){e.preventDefault();$('exportBtn').click();return}
-  if(k==='?'){e.preventDefault();toast('Keys: / search · B fold the side bar · N new palette · R random or shuffle · C collection · E export · Ctrl+Z undo · Esc close · Alt+arrows move a swatch');return}});
+  if(k==='?'){e.preventDefault();toast('Keys: / search · B fold the side bar · N new palette · R random palette or shuffle · C collection · E export · Ctrl+Z undo · Esc close · Alt+arrows move a swatch');return}});
 // Esc, and the Back button in the Android build: close the top-most open thing. Returns false when nothing was open.
 function closeTop(t){
   if(theme.open){themeMenu(false,true);return true}
   if(ui.edit){const c=ui.edit.c;ui.edit=null;renderMain();document.querySelector(`.sw[data-c="${c}"] .chip`)?.focus();return true}
   if(ui.pendingRestore){ui.pendingRestore=null;$('restAsk').innerHTML='';return true}
   if($('confirm')&&$('confirm').innerHTML){$('confirm').innerHTML='';return true}
+  if(ui.view==='flow'){if(t&&typing(t))t.blur();else{ui.view='swatches';renderMain()}return true}
   if(ui.exp.open&&ui.view!=='random'&&ui.view!=='uss'&&ui.view!=='collection'){ui.exp.open=false;renderMain();$('exportBtn')?.focus();return true}
   if(t&&t.id==='cSearch'&&t.value){t.value='';ui.coll.q='';updateColl();return true}
   if(ui.view==='random'||ui.view==='uss'||ui.view==='collection'){if(t&&typing(t)&&t.id!=='rName'&&t.id!=='cSearch')return false;ui.view='swatches';renderMain();return true}
