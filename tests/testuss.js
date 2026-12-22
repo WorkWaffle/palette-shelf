@@ -5,8 +5,8 @@ app.whenReady().then(async () => {
   const errs=[];w.webContents.on('console-message',(e)=>errs.push(String(e.message||e)));
   await w.loadFile(require('path').join(__dirname,'..','app','index.html'));await wait(800);
   const js=c=>w.webContents.executeJavaScript(c);const shot=async n=>fs.writeFileSync(require('os').tmpdir()+'/'+n+'.png',(await w.webContents.capturePage()).toPNG());
-  await js("localStorage.clear();location.reload()");await wait(1200);await js("document.getElementById('openUss').click()");await wait(300);await shot('u1');
-  await js("const n=document.getElementById('ussCountN');n.value=40;n.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('ussGo').click()");await wait(400);await shot('u2');
+  await js("localStorage.clear();location.reload()");await wait(1200);await js("document.getElementById('newPal').click();document.querySelector('[data-fo=\"p:uss\"]').click();document.querySelector('[data-fo=\"y:bauhaus\"]').click();");await wait(300);await shot('u1');
+  await js("const n=document.getElementById('uCount');n.value=40;n.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('.fact [data-fa=skip]').click();document.querySelector('[data-fa=save]').click();");await wait(400);await shot('u2');
   // drag swatch 1 to after swatch 3 in same group
   const res=await js(`(()=>{const tiles=[...document.querySelectorAll('.utile')];const a=tiles[0],c=tiles[2];const id=a.dataset.usw;const dt=new DataTransfer();
     a.dispatchEvent(new DragEvent('dragstart',{bubbles:true,dataTransfer:dt}));const r=c.getBoundingClientRect();
@@ -24,7 +24,5 @@ app.whenReady().then(async () => {
   await js("document.querySelector('[data-utab=analysis]').click()");await wait(400);await shot('u4');
   await js("document.querySelector('[data-utab=export]').click()");await wait(300);await shot('u5');
   const ok=await js("JSON.parse(document.getElementById('ussText').value)[0].Groups.reduce((s,g)=>s+g.Swatches.length,0)");
-  await js("document.querySelector('[data-utab=gen]').click()");await wait(300);
-  await js("document.getElementById('ussSrc').click()");await wait(300);await shot('u6');
   console.log('swatch moved to index',res,'| groups',res2,'|',res3,'| export swatches',ok,'| console',JSON.stringify(errs));app.quit();
 });

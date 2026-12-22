@@ -90,15 +90,6 @@ figcaption{font-size:12px;color:var(--muted)}
 .bar i{display:block;height:100%;background:var(--muted)}
 .gstrip{display:flex;flex-wrap:wrap;gap:4px}
 .gs{width:44px;height:44px;padding:0;border-radius:4px;border:1px solid var(--line);position:relative;cursor:copy}
-.gsw{position:relative;display:inline-flex}
-.gslock{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;padding:3px;border-radius:50%;display:grid;place-items:center;color:var(--fg);background:var(--panel);opacity:0;transition:opacity 120ms var(--ease-out)}
-.gslock svg{width:12px;height:12px}
-.gsw:hover .gslock,.gslock:focus-visible{opacity:.85}
-.gsw.lk .gslock{opacity:1;background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.gsw.lk .gs{outline:2px solid var(--accent);outline-offset:1px}
-@media (hover:none){.gslock{opacity:.6}}
-@media (prefers-reduced-motion:reduce){.gslock{transition:none}}
-.lockall{padding:2px 8px;font-size:12px;margin-left:6px}
 .gs.lbl{font-size:10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .ccard{border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--bg)}
@@ -110,7 +101,6 @@ figcaption{font-size:12px;color:var(--muted)}
 .ctls{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px 20px}
 .ctl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}
 .ctl input{grid-column:1/-1;padding:0;border:0;background:none;accent-color:var(--accent)}
-.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .sign{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:6px;border:1px solid var(--line)}
 .sign b{font-family:var(--display);font-size:22px;font-weight:700}
 .sign span{font-family:var(--mono);font-size:11px}
@@ -141,9 +131,7 @@ figcaption{font-size:12px;color:var(--muted)}
 .titlein{width:100%;box-sizing:border-box;font-family:var(--display);font-size:26px;font-weight:700;color:var(--fg);background:transparent;border:1px dashed transparent;border-radius:6px;padding:2px 6px;margin:0 0 4px -7px}
 .titlein:hover{border-color:var(--line)}
 .titlein:focus{border-color:var(--accent);border-style:solid;background:var(--panel)}
-.numin{width:80px;justify-self:end;border-color:var(--muted)!important;text-align:right;font-variant-numeric:tabular-nums}
 .warnline{margin:0;padding:8px 10px;border:1px solid var(--danger);border-radius:6px;color:var(--danger);font-size:12px}
-.ussgen label.ctl:has(#rCount){display:none}
 .ughead{gap:8px}
 .handle{cursor:grab;font-size:18px;color:var(--muted);padding:0 4px;user-select:none}
 .gname{font-family:var(--display);font-weight:700;font-size:15px;background:transparent;border:1px dashed transparent;min-width:0;max-width:260px}
@@ -227,15 +215,11 @@ textarea{tab-size:2;-moz-tab-size:2;white-space:pre;overflow:auto}
 #main{container-type:inline-size}
 @container (max-width:620px){.urow{grid-template-columns:1fr}.urowc{grid-template-columns:1fr}}
 @media (max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:20px}}
-.relprev{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.relprev .note{margin:0;flex-basis:100%}
-.rdot{width:22px;height:22px;border-radius:50%;border:2px solid var(--panel);outline:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}
 .chues{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
 .chue{display:flex;align-items:center;gap:6px;padding:5px 8px;font-size:12px;text-align:left;border-radius:16px}
 .chue span{width:14px;height:14px;border-radius:50%;flex:none;outline:1px solid var(--line)}
 .chue.on{border-color:var(--accent);background:var(--accent);color:var(--bg);font-weight:600}
 .chue.on span{outline-color:var(--bg)}
-.relchips{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .hwrap{grid-column:1/-1;display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:18px 24px;align-items:center}
 .hwheel{position:relative;width:100%;aspect-ratio:1;touch-action:none}
 .hwheel>*{position:absolute;inset:0;width:100%;height:100%}
@@ -251,8 +235,7 @@ textarea{tab-size:2;-moz-tab-size:2;white-space:pre;overflow:auto}
 .hwread{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}.hwread .label{grid-column:1/-1}
 .hwread output{font-variant-numeric:tabular-nums}.hwbig{font-size:26px;font-weight:700;line-height:1.1}
 .hwread button{grid-column:1/-1;justify-self:start;margin-top:4px}
-@container (max-width:620px){.hwrap{grid-template-columns:1fr}.hwheel{max-width:300px;justify-self:center}.relchips{grid-template-columns:1fr 1fr}.relchips .chue{font-size:11px;padding:5px 6px;border-radius:12px}}
-.peek{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:4px;border-bottom:1px solid var(--line)}.peek .note{margin:0}.relchips .chue{justify-content:center;text-align:center}
+@container (max-width:620px){.hwrap{grid-template-columns:1fr}.hwheel{max-width:300px;justify-self:center}}
 .acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .acard{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 .acard b{font-size:13px;min-width:0}.acard .strip{height:22px}
@@ -429,10 +412,6 @@ input[type=range]{height:24px}.tog{min-height:24px}.stepctl{align-content:start}
     <div class="sbhead"><button id="sbFold" class="ghost"><svg class="ic" aria-hidden="true"><use href="#i-fold"/></svg></button><h1>Palette Shelf</h1></div>
     <nav class="sbnav" aria-label="Shelf actions">
       <button class="primary" id="newPal" aria-label="New palette" title="New palette (N)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lb">New palette</span></button>
-      <button id="addPal" aria-label="Add palette" title="New palette (N)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lb">Add palette</span></button>
-      <button id="openRandom" aria-label="Random palette" title="Random palette (R)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lb">Random palette</span></button>
-      <button id="openUss" aria-label="Satisfactory swatches"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lb">Satisfactory swatches</span></button>
-      <button id="addUnit" aria-label="New unit theme"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lb">New unit theme</span></button>
       <button class="sbtab" data-sbtab="find" aria-label="Search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="lb">Search</span></button>
       <button id="openColl" aria-label="Collection"><svg class="ic" aria-hidden="true"><use href="#i-coll"/></svg><span class="lb">Collection</span></button>
       <label class="ibl" title="Opens GIMP .gpl, Paint.NET .txt, .hex, Adobe .ase and PNG palettes, Satisfactory .json files and backups. Other images and screenshots give their 16 main colours. You can also drop or paste files anywhere."><input type="file" id="gpl" aria-label="Import palette files" accept=".gpl,.txt,.hex,.json,.ase,.css,.part,.png,.gif,.jpg,.jpeg,.webp,.bmp,text/plain,application/json,image/*" multiple><svg class="ic" aria-hidden="true"><use href="#i-imp"/></svg><span class="lb">Import</span></label>
@@ -524,7 +503,7 @@ function renderList(){
   $('setList').innerHTML=ss.length?ss.map(b=>{const a=ussAll(b);return `<button class="item set" data-set="${b.id}">
     <span class="name">${esc(b.name)}</span>
     <span class="strip">${a.slice(0,14).map(s=>`<span style="background:linear-gradient(135deg,${s.p} 0 50%,${s.s} 50%)"></span>`).join('')||'<span style="background:var(--line)"></span>'}</span>
-    <span class="meta">${a.length} swatches · ${b.groups.length} group${b.groups.length===1?'':'s'}</span></button>`}).join(''):`<p class="empty">${q?'No swatch sets match.':'No swatch sets yet.'}</p>`;
+    <span class="meta">${a.length} swatches · ${b.groups.length} group${b.groups.length===1?'':'s'}</span></button>`}).join(''):`<p class="empty">${q?'No swatch sets match.':'No swatch sets yet. Make one with New palette.'}</p>`;
   markSide();
 }
 /* ---------- Side bar ----------
@@ -536,7 +515,7 @@ function paintSide(){const w=document.querySelector('.wrap'),f=$('sbFold'),t=sid
   w.classList.toggle('sbopen',side.open);w.classList.toggle('sbfold',!side.open);
   f.setAttribute('aria-label',t);f.dataset.tip=t+' (B)';f.setAttribute('aria-expanded',side.open);f.setAttribute('aria-controls','sbPanel');markSide()}
 // marks the open palette, swatch set or view; a folded tile needs its name as a label
-function markSide(){const v=ui.view;document.querySelectorAll('#side .item').forEach(b=>{const n=b.querySelector('.name').textContent,on=b.dataset.set?v==='uss'&&state.ussOpen===b.dataset.set:!['uss','flow','random','collection'].includes(v)&&state.open===b.dataset.open;
+function markSide(){const v=ui.view;document.querySelectorAll('#side .item').forEach(b=>{const n=b.querySelector('.name').textContent,on=b.dataset.set?v==='uss'&&state.ussOpen===b.dataset.set:!['uss','flow','collection'].includes(v)&&state.open===b.dataset.open;
     b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.dataset.tip=n;if(side.open)b.removeAttribute('aria-label');else b.setAttribute('aria-label',n)});
   [['openColl','collection'],['newPal','flow']].forEach(([id,view])=>{const b=$(id);if(b)b.classList.toggle('on',v===view)})}
 function openSide(v){side.open=v;hideTip();paintSide()}
@@ -559,13 +538,13 @@ function sortColors(cs,mode){const c=cs.slice();if(mode==='hue')c.sort((a,b)=>hs
 // Draws the main area for the open view, then marks the open item in the side bar
 function renderMain(){if(ui.view!=='flow')flLeave();drawMain();markSide()}
 function drawMain(){
+  if(ui.view==='uss'&&!ussCur())ui.view='swatches';
   if(ui.view==='flow'){fl.on=true;$('main').innerHTML=flowHTML();updateRandom();return}
-  if(ui.view==='uss'){$('main').innerHTML=ussHTML();if($('randPanel'))updateRandom();
+  if(ui.view==='uss'){$('main').innerHTML=ussHTML();
     if(ui.landed){const el=document.querySelector(`.utile[data-usw="${ui.landed}"]`);if(el)el.classList.add('landed');ui.landed=null}return}
-  if(ui.view==='random'){$('main').innerHTML=randomHTML();updateRandom();return}
   if(ui.view==='collection'){$('main').innerHTML=collHTML();updateColl();return}
   const p=cur();
-  if(!p){$('main').innerHTML='<p class="empty">Create a palette on the left to start collecting colours.</p>';return}
+  if(!p){$('main').innerHTML='<p class="empty">Use New palette to start collecting colours.</p>';return}
   if(ui.view==='theme'&&!p.unit)ui.view='swatches';
   $('main').innerHTML=`
   <div class="row" style="justify-content:space-between">
@@ -814,7 +793,7 @@ function genHTML(p){const g=ui.gen;
   return `<div class="row"><span class="label">Source</span><select id="scope" aria-label="Source colours"><option value="all">All sub-palettes</option>${p.groups.map(x=>`<option value="${x.id}" ${ui.scope===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
     <span class="label">Method</span><select id="gMode" aria-label="Method">${Object.entries(GEN).map(([k,v])=>`<option value="${k}" ${k===g.mode?'selected':''}>${v[0]}</option>`).join('')}</select></div>
   <p class="note">${GEN[g.mode][1]}</p>
-  <div class="row callout"><span class="note" style="flex:1;min-width:200px">Want looser variations? Use this palette's sub-palettes as a style in the random generator, then add the results back here.</span><button id="genToRand">Open in random generator</button></div>
+  <div class="row callout"><span class="note" style="flex:1;min-width:200px">Want looser variations? Use this palette's sub-palettes as a style in New palette, then add the result back here.</span><button id="genToRand">Open in New palette</button></div>
   ${g.mode==='shades'?(()=>{const cs=[...new Set(genSource(p).flatMap(x=>x.colors))],b=twBase(genSource(p));return `<div class="ctls"><label class="ctl" style="grid-column:1/-1"><span class="label">Start colour</span><span></span><select id="gShBase" style="grid-column:1/-1">${cs.length>1?`<option value="all" ${b==='all'?'selected':''}>Every colour (one scale each, up to 24)</option>`:''}${cs.map(c=>`<option value="${c}" ${c===b?'selected':''}>${c} · ${esc(colorName(c))}</option>`).join('')}</select></label>
     ${steps('gen.shMode','Mode',TWMODE,g.shMode)}</div>`})():''}
   <div class="ctls">${opt('gSteps','Steps between',1,5,g.steps,'',['between'])}${opt('gExt','Colours added each end',1,4,g.ext,'',['extend'])}${opt('gRamp','Ramp length',3,12,g.ramp,'',['ramps'])}${opt('gShift','Hue shift',0,40,g.shift,'°',['ramps','extend'])}${opt('gRot','Rotate hues',0,359,g.rot,'°',['restyle'])}${opt('gChroma','Saturation',0,200,g.chroma,'%',['restyle','ramps'])}</div>
@@ -885,7 +864,6 @@ const SAT={muted:[.02,.06],balanced:[.05,.12],vivid:[.11,.26]},SATMUL={auto:1,mu
 const MOOD={dark:[.08,.6],full:[.12,.96],light:[.55,.97]},MOODSHIFT={auto:0,dark:-.15,full:0,light:.15};
 const MONOHUES=[['auto','Style default'],['140','Green phosphor'],['118','Handheld pea green'],['72','Amber'],['50','Orange plasma'],['200','Cyan'],['255','Blue'],['custom','Custom hue']];
 const NSTR={auto:null,none:0,subtle:.012,tinted:.028,strong:.05};
-const LEG={off:0,'3':3,'4.5':4.5,'7':7},LEGNAME={'3':'AA lg (3:1)','4.5':'AA (4.5:1)','7':'AAA (7:1)'};
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 /* ---------- saved palettes as generator styles ---------- */
 function circHue(list){let x=0,y=0;list.forEach(o=>{const w=Math.max(o.C,.001);x+=w*Math.cos(o.H*Math.PI/180);y+=w*Math.sin(o.H*Math.PI/180)});return(Math.atan2(y,x)*180/Math.PI+360)%360}
@@ -918,9 +896,8 @@ function presetOf(key){
 // Lightness where a hue reaches its strongest in-gamut chroma (the gamut cusp), cached per whole degree
 const cuspL=memo(h=>{h=(Math.round(h)%360+360)%360;let best=.5,bc=-1;for(let L=.3;L<=.95;L+=.01){const c=oklch(safe(L,.5,h)).C;if(c>bc){bc=c;best=L}}return best});
 const REL={mono:[0],analogous:[-30,0,30],accent:[-30,0,30,180],comp:[0,180],near:[0,165],split:[0,150,210],dcomp:[0,60,180,240],compound:[0,30,180,210],triad:[0,120,240],tetrad:[0,90,180,270],penta:[0,72,144,216,288],golden:[0,137.5,275]};
-const RELS=[['auto','Style'],['mono','Mono'],['analogous','Analogous'],['accent','Analogous + accent'],['comp','Complementary'],['near','Near-complementary'],['split','Split complementary'],['dcomp','Double complementary'],['compound','Compound'],['triad','Triadic'],['tetrad','Tetradic (square)'],['penta','Pentadic'],['golden','Golden ratio'],['custom','Custom']],REL_UI=RELS.map(r=>r[0]);
+const RELS=[['auto','Style'],['mono','One hue'],['analogous','Neighbours'],['accent','Neighbours + accent'],['comp','Opposites'],['near','Near opposites'],['split','Split opposites'],['dcomp','Two pairs'],['compound','Compound'],['triad','Three even'],['tetrad','Four even'],['penta','Five even'],['golden','Golden ratio'],['custom','My own']],REL_UI=RELS.map(r=>r[0]);
 const WHEEL12=[['25','Red'],['55','Orange'],['75','Amber'],['100','Yellow'],['125','Lime'],['145','Green'],['175','Teal'],['200','Cyan'],['235','Azure'],['265','Blue'],['295','Violet'],['330','Magenta']];
-const RELNOTE={style:'Uses the style’s own choice of families.',draw:'Each colour is drawn from the style’s weighted hue ranges.',mono:'One family.',analogous:'Three neighbouring families, 30° apart.',comp:'Two opposite families.',split:'A base family and the two either side of its opposite.',triad:'Three families evenly spaced around the wheel.',accent:'Three neighbouring families plus one opposite accent.',near:'Two families slightly off opposite (165°), for softer contrast.',dcomp:'Four families: two complementary pairs forming a rectangle.',compound:'Two neighbouring families and their two opposites.',tetrad:'Four families evenly spaced, 90° apart.',penta:'Five families evenly spaced, 72° apart.',golden:'Three families spaced by the golden angle (137.5°).',custom:'Exactly the families you place on the wheel or pick below.'};
 // The base hue in force: a locked one always, one set by dragging only until the next shuffle
 const baseOf=o=>o.baseHue!=null&&o.baseHue!=='auto'&&(o.baseLock||o.baseSeed===o.seed)?o.baseHue:'auto';
 const satMul=o=>o.sat==='custom'?o.satC/.11:SATMUL[o.sat];
@@ -1022,7 +999,7 @@ function genRandom(o){
   res.fams=fams.map(f=>f.tpl||f.drawn?f.name:hueName(f.h));res.famH=fams.map(f=>f.h);res.baseH=relBase==null?null:(relBase%360+360)%360;res.styleNH=pre.tpl?pre.tpl.neut[0].h:(pre.nh??(fams[0]?.h||0));return res;
 }
 // Legibility: pick the anchor colours (palette extremes or the neutrals), push them apart, then move other colours until they reach the target against them
-const LEGAIM=[['dark','Dark mode'],['balanced','Balanced'],['light','Light mode'],['none','No target']];
+const LEG={off:0,'3':3,'4.5':4.5,'7':7};
 const legAimOf=o=>o.legAim||'balanced';
 const legHuesOf=o=>!o.neutral||!!o.legHues;
 // The two backgrounds: the darkest and lightest neutral, or the darkest and lightest colour of any family
@@ -1048,18 +1025,6 @@ function makeLegible(out,t,keep,aim,hues){
     for(let k=0;k<22;k++){const m=(lo+hi)/2,ok=ratio(safe(m,o.C,o.H),ref)>=t;if(up)ok?hi=m:lo=m;else ok?lo=m:hi=m}
     return safe(up?hi:lo,o.C,o.H)}));
 }
-function legReport(groups,t,o){const aim=legAimOf(o),A=legAnchors(groups,legHuesOf(o));if(!A.dk)return'';
-  const targets=legTargets(groups,A),side=legSides(targets,aim,A),grade=v=>v>=7?'AAA':v>=4.5?'AA':v>=3?'AA lg':'below 3:1';
-  const okOn=c=>ratio(c,side.get(c)==='dk'?A.dk:A.lt)>=t,pass=targets.filter(okOn).length,nd=targets.filter(c=>side.get(c)==='dk').length;
-  const what=A.hues?'the darkest and lightest colours':'the darkest and lightest neutrals';
-  const sum={dark:`${pass} of ${targets.length} colours read as light text on the dark background.`,light:`${pass} of ${targets.length} colours read as dark text on the light background.`,
-    balanced:`${pass} of ${targets.length} colours reach the target: ${nd} on the dark background and ${targets.length-nd} on the light one.`,none:`${pass} of ${targets.length} colours reach the target on whichever background suits them.`}[aim];
-  const picks=groups.filter(g=>!g.neutral||A.hues).map(g=>g.colors.filter(c=>side.has(c)).reduce((a,b)=>!a||oklch(b).C>oklch(a).C?b:a,null)).filter(Boolean).slice(0,8);
-  const bgs=aim==='dark'?[A.dk]:aim==='light'?[A.lt]:null;
-  return `<section class="group"><div class="row"><h3>Legibility</h3><span class="label">target ${LEGNAME[o.legible]} · ${LEGAIM.find(x=>x[0]===aim)[1]}</span></div>
-  <p class="note">${sum} Backgrounds are ${what}${!o.neutral?' (neutrals are off)':''}.</p>
-  <div class="signs">${picks.map(c=>{const bg=bgs?bgs[0]:(side.get(c)==='dk'?A.dk:A.lt),v=ratio(c,bg);return `<div class="sign" style="background:${bg};color:${c}"><b>Platform 4</b><span>${v.toFixed(1)}:1 · ${grade(v)}</span></div>`}).join('')}</div></section>`;
-}
 // Stepped slider: a rail of stops. dis = unavailable stops, implied = what "Style" resolves to, colors = optional dot colours
 function steps(key,label,opts,val,{dis=[],implied=null,off=false,shown=null,note='',dots=false}={}){
   const cur=shown??val,curLabel=(opts.find(o=>o[0]===cur)||opts[0])[1];
@@ -1072,34 +1037,9 @@ const classify={
   sat:p=>{const m=(p.C[0]+p.C[1])/2;return m<.06?'muted':m<.12?'balanced':'vivid'},
   mood:p=>p.L[0]>.5?'light':p.L[1]<.65?'dark':'full',
   nStrength:p=>{const c=p.nc??.014;return c<.006?'none':c<.02?'subtle':c<.04?'tinted':'strong'}};
-const LEGNOTE={dark:'Built like a dark theme: the darkest background becomes properly dark and every colour lightens until it reads on it.',balanced:'Half the colours are aimed at the dark background and half at the light one, so the palette works for both.',light:'Built like a light theme: the lightest background becomes properly light and every colour darkens until it reads on it.',none:'Each colour only has to read on whichever background it is already closest to.'};
-const defName=o=>presetOf(o.preset).name+' '+(o.seed%10000);
 // On narrow screens the sidebar sits above the main area, so bring the newly opened screen into view
 function revealMain(){try{if(isPhone()){if(side.open)openSide(false);const m=$('main');if(m)m.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}catch(e){}}
 function tog(id,label,on,{dis=false,note=''}={}){return `<div class="togw"><label class="tog${dis?' off':''}"><input type="checkbox" role="switch" id="${id}" ${on?'checked':''} ${dis?'disabled':''}><span class="tk" aria-hidden="true"></span><span>${label}</span></label>${note?`<p class="note">${note}</p>`:''}</div>`}
-function randomHTML(){const o=ui.rand,sp=resolvedSpread(o),pre=presetOf(o.preset),tpl=!!pre.tpl,srcP=pre.fromPalette?state.palettes.find(x=>x.id===pre.fromPalette):null;
-  const chk=(id,label,on,dis)=>tog(id,label,on,{dis});
-  const rng=(id,label,min,max,val,unit,extra='',off=false)=>`<label class="ctl${off?' off':''}"><span class="label">${label}</span><output id="${id}o">${val}${unit}</output><input type="range" id="${id}" min="${min}" max="${max}" value="${val}" ${extra} ${off?'disabled':''}></label>`;
-  const legOn=o.legible!=='off';
-  const styleHue=pre.win?pre.win[0][0]:140;
-  return `<div id="randPanel" style="display:flex;flex-direction:column;gap:16px">
-  <div class="rhead"><div style="min-width:0;flex:1"><input id="rName" class="titlein" value="${esc(o.name||defName(o))}" aria-label="Palette name" title="Click to rename"><p class="note">Controls left on “Style” follow the chosen style; a dashed ring shows what the style is using. Shuffle for another variation with the same settings.</p></div>
-  <div class="row"><button id="rShuffle" title="Shuffle (R)">Shuffle</button><button class="primary" id="rSave">${o.make==='unit'?'Save unit theme':'Save palette'}</button>${o.make==='unit'?'<button id="rExport">Export theme</button>':''}${srcP?`<button id="rAddSrc">Add to “${esc(srcP.name)}”</button>`:''}<button class="ghost" id="rClose">Close</button></div></div>
-  <div id="randPeek" class="peek" aria-live="polite"></div>
-  ${randSettingsHTML()}
-  <div id="randOut" style="display:flex;flex-direction:column;gap:14px"></div></div>`}
-function relHTML(o,sp,pre,tpl,styleHue){const cur=REL_UI.includes(o.spread)?o.spread:'auto',S=hwState();
-  return `<div class="ctl" style="grid-column:1/-1"><span class="label">Colour relation</span><span></span>
-    <div class="chues relchips" data-step="spread" role="radiogroup" aria-label="Colour relation" style="grid-column:1/-1">${RELS.map(([v,t])=>`<button type="button" class="chue${v===cur?' on':''}" data-v="${v}" role="radio" aria-checked="${v===cur}">${t}</button>`).join('')}</div>
-    <p class="note" style="grid-column:1/-1">${cur==='auto'?RELNOTE.style+(pre.spread&&RELNOTE[pre.spread]?' Here: '+RELNOTE[pre.spread].toLowerCase():''):RELNOTE[cur]}${pre.draw&&S.kind!=='style'?' This style has fixed hue ranges, so each hue is pulled into the nearest range.':tpl&&S.kind!=='style'?' This style has fixed families, so the nearest ones are used.':''}</p></div>
-  <div class="hwrap"><div class="hwheel"><canvas id="hwPlane" aria-hidden="true"></canvas><svg id="hwOver" viewBox="-1 -1 2 2" aria-hidden="true"></svg>
-    <div id="hwCtl" class="hwctl${S.kind==='style'?' ro':''}" role="slider" tabindex="0" aria-label="${S.kind==='mono'?'Screen hue':S.kind==='custom'?'Turn all families':'Base hue'}" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div></div>
-    <div id="hwSide" class="hwside"></div></div>
-  ${sp==='custom'?`<div class="ctl" style="grid-column:1/-1"><span class="label">Quick picks</span><span class="note" style="justify-self:end">${(o.customHues||[]).length} chosen</span>
-    <div class="chues" style="grid-column:1/-1">${WHEEL12.map(([d,n])=>`<button type="button" class="chue${(o.customHues||[]).includes(d)?' on':''}" data-chue="${d}" aria-pressed="${(o.customHues||[]).includes(d)}" title="${n}"><span style="background:${safe(.72,.14,+d)}"></span>${n}</button>`).join('')}</div></div>`:''}
-  ${sp==='mono'?`<div class="sub"><span class="label">Mono-hue options</span>
-    ${steps('monoHue','Screen hue',[['auto','Style default',safe(.72,.14,styleHue)],...MONOHUES.slice(1,-1).map(([v,t])=>[v,t,safe(.72,.14,+v)]),['custom','Wheel',safe(.72,.14,o.monoDeg)]],o.monoHue,{dots:true})}
-    ${tog('rEmissive','Emissive display (CRT, VFD, LED): mostly dark shades, few bright ones',o.emissive)}</div>`:''}`}
 /* ---------- harmony wheel, after Harmony Genny from delphitools (0BSD licence) ----------
    An OKLCH plane at the palette's middle lightness, hue around and chroma outwards, with a hue ring.
    Large dots are the families the relation asks for; small dots are the colours actually generated. */
@@ -1173,53 +1113,7 @@ const hwEnd=e=>{if(!hwDrag)return;const o=ui.rand;if(hwDrag.out){o.customHues=o.
 document.addEventListener('pointerup',hwEnd);document.addEventListener('pointercancel',hwEnd);
 document.addEventListener('keydown',e=>{if(e.target.id!=='hwCtl')return;const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:15,PageDown:-15}[e.key];if(!d)return;e.preventDefault();hwTurn(d);updateRandom()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hw]');if(!b)return;if(b.dataset.hw==='chroma'){ui.rand.sat='auto';renderMain()}});
-function randSettingsHTML(){const o=ui.rand,sp=resolvedSpread(o),pre=presetOf(o.preset),tpl=!!(pre.tpl||pre.draw),srcP=pre.fromPalette?state.palettes.find(x=>x.id===pre.fromPalette):null;
-  const chk=(id,label,on,dis)=>tog(id,label,on,{dis});
-  const rng=(id,label,min,max,val,unit,extra='',off=false)=>`<label class="ctl${off?' off':''}"><span class="label">${label}</span><output id="${id}o">${val}${unit}</output><input type="range" id="${id}" min="${min}" max="${max}" value="${val}" ${extra} ${off?'disabled':''}></label>`;
-  const legOn=o.legible!=='off',styleHue=pre.win?pre.win[0][0]:140;
-  return `<fieldset class="pnl wide">
-    <div class="urows">
-      <div class="urow"><div class="urowh"><span class="label sect">Make</span><p class="note">What Save makes from these colours.</p></div><div class="urowc">
-        ${steps('make','Make',[['palette','Palette'],['unit','Unit theme']],o.make==='unit'?'unit':'palette',{note:o.make==='unit'?'The colours below fill the 16 roles of a unit style file. The first family gives the main accents, the family farthest from it gives the contrast accents, other families give the fills, and the neutrals give text and lines. Every setting here changes the theme.':'A plain palette. Pick Unit theme to build slide and booklet colours from the same settings.'})}</div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Style</span><p class="note">Sets the starting hues, saturation and lightness for every control left on “Style”.</p></div><div class="urowc">
-        <label class="ctl"><span class="label">Style</span><span></span><select id="rPreset" style="grid-column:1/-1">${[['Built-in styles',null],...DRAWGROUPS.map(g=>[g,g])].map(([lab,g])=>`<optgroup label="${lab}">${Object.entries(PRESETS).filter(([,v])=>(v.grp||null)===g).map(([k,v])=>`<option value="${k}" ${k===o.preset?'selected':''}>${v.name}</option>`).join('')}</optgroup>`).join('')}${o.preset.startsWith('coll:')&&collById(o.preset.slice(5))?`<optgroup label="From the collection"><option value="${o.preset}" selected>${esc(collById(o.preset.slice(5)).name)}</option></optgroup>`:''}${state.palettes.length?`<optgroup label="From your palettes">${state.palettes.map(p=>`<option value="pal:${p.id}" ${'pal:'+p.id===o.preset?'selected':''}>${esc(p.name)}</option>`).join('')}</optgroup>`:''}</select></label>
-        ${pre.draw?`<p class="note">${pre.desc}. Each colour is drawn from weighted hue ranges (after delphitools, 0BSD).</p>`:''}
-        ${srcP?`<div class="sub"><span class="label">Source sub-palettes</span><p class="note">Each becomes a family with its own hue drift and saturation curve. Sub-palettes that are mostly grey become neutrals; ones that span many hues are split.</p>${srcP.groups.filter(g=>g.colors.length).map(g=>`<label class="tog"><input type="checkbox" role="switch" class="srcg" data-g="${g.id}" ${!o.srcGroups||o.srcGroups.includes(g.id)?'checked':''}><span class="tk" aria-hidden="true"></span><span style="flex:1;min-width:0">${esc(g.name)}<span class="strip" style="margin-top:3px">${g.colors.map(c=>`<span style="background:${c}"></span>`).join('')}</span></span></label>`).join('')}</div>`:''}
-        <label class="ctl"><span class="label">Seed colours</span><span></span><input id="rSeeds" value="${esc(o.seeds)}" placeholder="#c4551f #1f6f78" style="grid-column:1/-1"></label>
-        <p class="note">Seeds are kept exactly and pull the nearest hue family onto them.</p></div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Hue families</span><p class="note">Which colour families appear and how they relate.</p></div><div class="urowc">
-
-          ${relHTML(o,sp,pre,tpl,styleHue)}
-          ${steps('temp','Temperature',[['cool','Cool'],['any','Neutral'],['warm','Warm']],o.temp)}
-          ${steps('sat','Saturation',[['auto','Style'],['muted','Muted'],['balanced','Balanced'],['vivid','Vivid'],...(o.sat==='custom'?[['custom','Wheel']]:[])],o.sat,{implied:classify.sat(pre),note:o.sat==='custom'?'Set by dragging a dot on the wheel. Pick another stop to go back.':''})}
-        </div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Within each family</span><p class="note">How each family runs from dark to light.</p></div><div class="urowc">
-          ${steps('mood','Lightness',[['auto','Style'],['dark','Dark'],['full','Full range'],['light','Light']],o.mood,{implied:classify.mood(pre)})}
-          ${rng('rCount','Colours in total (about)',4,48,o.count,'')}
-          ${chk('rRamps','Build as ramps',o.ramps)}
-          ${rng('rShift','Hue shift along ramps',0,40,o.shift,'°','',!o.ramps)}
-          ${chk('rSortL','Sort by lightness'+(o.ramps?' (always on for ramps)':''),o.sortL||o.ramps,o.ramps)}
-        </div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Neutrals</span><p class="note">Greys and near-greys. They can also act as the backgrounds for legibility.</p></div><div class="urowc">
-        ${chk('rNeutral','Include neutrals',o.neutral)}
-        <div id="nTintWrap"></div>
-        ${steps('nStrength','Tint strength',[['auto','Style'],['none','Grey'],['subtle','Subtle'],['tinted','Tinted'],['strong','Strong']],o.nStrength,{implied:classify.nStrength(pre),off:!o.neutral})}</div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Legibility &amp; access</span><p class="note">Adjusts colours so they read clearly for everyone and on any screen. Leave off for freer, more artistic palettes.</p></div><div class="urowc">
-        ${steps('legible','Target',[['off','Off'],['3','AA lg 3:1'],['4.5','AA 4.5:1'],['7','AAA 7:1']],o.legible)}
-        ${steps('legAim','Aim for dark or light mode',LEGAIM,legAimOf(o),{off:!legOn,note:legOn?LEGNOTE[legAimOf(o)]:'Pick a target to turn legibility on.'})}
-        ${tog('rLegHues','Measure against hues instead of neutrals',legHuesOf(o),{dis:!legOn||!o.neutral,note:!o.neutral?'Neutrals are off, so the darkest and lightest hues act as the backgrounds.':legHuesOf(o)?'The darkest and lightest colours of any family act as the backgrounds.':'The darkest and lightest neutrals act as the backgrounds, like the page colours of a theme.'})}
-        ${tog('rCvd','Colour-blind safe',o.cvd,{note:'Keeps every colour distinguishable for red-, green- and blue-blind viewers by spreading out any that would merge. Works fully up to about 16–20 colours.'})}
-        ${tog('rProj','Projector and smart board',o.proj,{note:'Stronger colours, no faint tints or near-blacks, and colours kept apart after a projector washes them out. With colour-blind safe on too, aim for about 12 colours.'})}</div></div>
-      </div></fieldset>`}
-let lastRand=[],lastUnit=null;
-function unitPrevHTML(R){const iss=unitIssues(R);
-  return `<section class="group" id="unitPrev"><div class="row" style="justify-content:space-between"><h3>Unit theme</h3><span class="note">Accent for booklets: --leaf, ${ratio('#ffffff',R.leaf).toFixed(1)}:1 for white text on it</span></div>
-  <div class="strip big">${ROLES.map(([k])=>`<span style="background:${R[k]}" title="--${k} ${R[k]}"></span>`).join('')}</div>
-  <div class="troles">${ROLES.map(([k,use])=>{const c=unitCheck(R,k);return `<div class="trole"><span class="tsw" style="background:${R[k]}"></span><div class="tname"><code>--${k}</code><span class="note">${esc(use)}</span></div><code class="thex">${R[k]}</code><span class="tcheck">${c.kind==='fill'?'':`<b>${c.r.toFixed(1)}:1</b>`}<span class="pill ${c.kind==='fill'?'':c.ok?'ok':'bad'}">${c.tag}</span></span></div>`}).join('')}</div>
-  ${iss.length?iss.map(x=>`<p class="warnline">${esc(x)}</p>`).join(''):'<p class="note">Every role passes its contrast check, and the meaning pairs stay apart for colour-blind viewers and on a projector.</p>'}</section>`}
-/* Slot lock (like `dt palette --lock 0:#hex`): generate as usual, then put each locked colour back in its slot.
-   A slot is a colour's place counted through all groups in order. Locks past the end of a smaller palette take the last
-   free slots; locks that still do not fit wait until the palette is big enough. With no locks the output is unchanged. */
+let lastRand=[];
 function applyLocks(res,locks){res.lockAt=new Map();res.lockOut=0;if(!locks||!locks.length)return res;
   const slots=[];res.forEach((g,gi)=>g.colors.forEach((_,ci)=>slots.push([gi,ci])));const T=slots.length;
   const L=locks.map((l,i)=>({...l,i})).sort((a,b)=>a.slot-b.slot),taken=new Set(L.filter(l=>l.slot<T).map(l=>l.slot));let free=T-1;
@@ -1227,27 +1121,11 @@ function applyLocks(res,locks){res.lockAt=new Map();res.lockOut=0;if(!locks||!lo
     const[gi,ci]=slots[s];res[gi].colors[ci]=l.c;res.lockAt.set(s,l.i)});
   return res}
 const LOCKSVG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/></svg>';
-function readRand(){const o=ui.rand,v=id=>$(id)?$(id).value:'';
-  Object.assign(o,{count:+v('rCount'),shift:+v('rShift'),ramps:$('rRamps').checked,neutral:$('rNeutral').checked,seeds:v('rSeeds'),name:$('rName')?(v('rName').trim()===defName(o)?'':v('rName')):o.name});
-  if(!o.ramps)o.sortL=$('rSortL').checked;
-  if($('rEmissive'))o.emissive=$('rEmissive').checked;if($('rCvd'))o.cvd=$('rCvd').checked;if($('rLegHues')&&!$('rLegHues').disabled)o.legHues=$('rLegHues').checked;if($('rProj'))o.proj=$('rProj').checked;if($('hwRand')){o.baseHue=String(Math.round(hwWrap(hwState().base)));o.baseSeed=o.seed;o.baseLock=!$('hwRand').checked}
-  if($('rMonoDeg')){o.monoDeg=+v('rMonoDeg');$('rMonoDego').textContent=o.monoDeg+'°';$('rMonoDeg').style.accentColor=safe(.7,.13,o.monoDeg)}
-  $('rCounto').textContent=o.count;$('rShifto').textContent=o.shift+'°'}
-function updateRandom(){if(!$('randOut')&&!$('nTintWrap')&&!$('hwOver'))return;const o=ui.rand;
-  lastRand=genRandom(o);
+// the generator output behind the wheel and the tint choices of Fine-tune
+function updateRandom(){if(!$('nTintWrap')&&!$('hwOver'))return;const o=ui.rand;lastRand=genRandom(o);
   if($('nTintWrap')){if(o.nTint!=='auto'&&+o.nTint>=lastRand.fams.length){o.nTint='auto';lastRand=genRandom(o)}
-    $('nTintWrap').innerHTML=steps('nTint','Tint from',[['auto','Style default',safe(.72,.1,lastRand.styleNH)],...lastRand.fams.map((n,i)=>[String(i),n+' family',safe(.72,.14,lastRand.famH[i])])],o.nTint,{dots:true,off:!o.neutral});}
-  if($('randOut'))applyLocks(lastRand,o.locks);
-  hwRefresh();if(ui.view==='flow')flPaint();
-  if(!$('randOut'))return;
-  const seeds=new Set(o.seeds.split(/[\s,;]+/).map(norm).filter(Boolean)),flat=lastRand.flatMap(g=>g.colors);
-  if(o.ramps||o.sortL)flat.sort((a,b)=>oklch(a).L-oklch(b).L);
-  if($('randPeek'))$('randPeek').innerHTML=`<div class="strip big">${flat.map(c=>`<span style="background:${c}" title="${c}"></span>`).join('')}</div><span class="note">${flat.length} colours · ${lastRand.length} group${lastRand.length===1?'':'s'}${o.locks.length?` · ${o.locks.length} locked${lastRand.lockOut?` (${lastRand.lockOut} wait for more colours)`:''} <button type="button" class="ghost lockall" data-unlockall>Unlock all</button>`:''}</span>`;
-  lastUnit=o.make==='unit'?unitFromRandom(lastRand):null;
-  $('randOut').innerHTML=(lastUnit?unitPrevHTML(lastUnit):'')+(LEG[o.legible]?legReport(lastRand,LEG[o.legible],o):'')
-    +(o.cvd||o.proj?`<section class="group"><h3>Accessibility check</h3><p class="note">How this palette holds up. Each strip shows the palette as that viewer or screen sees it.</p>${accessHTML(flat,{compact:true,hint:true,keys:[...(o.cvd?['p','d','t']:[]),...(o.proj?['proj']:[])]})}</section>`:'')
-    +(()=>{let slot=0;return lastRand.map(g=>`<div class="group"><div class="row"><h3>${esc(g.name)}</h3><span class="label">${g.colors.length}</span></div><div class="gstrip">${g.colors.map(c=>{const s=slot++,lk=lastRand.lockAt.has(s);
-      return `<span class="gsw${lk?' lk':''}"><button class="gs${seeds.has(c)?' orig':''}" style="background:${c}" data-copy="${c}" title="${esc(colorName(c))} · ${c}" aria-label="Copy ${c}"></button><button type="button" class="gslock" data-lock="${s}" aria-pressed="${lk}" aria-label="${lk?'Unlock':'Lock'} ${c}" title="${lk?'Locked: kept when you shuffle. Click to unlock.':'Lock this colour so a shuffle keeps it'}">${LOCKSVG}</button></span>`}).join('')}</div></div>`).join('')})()}
+    $('nTintWrap').innerHTML=steps('nTint','Tint from',[['auto','Style default',safe(.72,.1,lastRand.styleNH)],...lastRand.fams.map((n,i)=>[String(i),n+' family',safe(.72,.14,lastRand.famH[i])])],o.nTint,{dots:true,off:!o.neutral})}
+  hwRefresh();flPaint()}
 /* ---------- colour names: CSS named colours plus common art and design names ---------- */
 const NAMEDATA="f0f8ffAlice blue;faebd7Antique white;00ffffAqua;7fffd4Aquamarine;f0ffffAzure mist;f5f5dcBeige;ffe4c4Bisque;000000Black;ffebcdBlanched almond;0000ffBlue;8a2be2Blue violet;a52a2aBrown;deb887Burlywood;5f9ea0Cadet blue;7fff00Chartreuse;d2691eChocolate;ff7f50Coral;6495edCornflower blue;fff8dcCornsilk;dc143cCrimson;00008bDark blue;008b8bDark cyan;b8860bDark goldenrod;a9a9a9Dark grey;006400Dark green;bdb76bDark khaki;8b008bDark magenta;556b2fDark olive green;ff8c00Dark orange;9932ccDark orchid;8b0000Dark red;e9967aDark salmon;8fbc8fDark sea green;483d8bDark slate blue;2f4f4fDark slate grey;00ced1Dark turquoise;9400d3Dark violet;ff1493Deep pink;00bfffDeep sky blue;696969Dim grey;1e90ffDodger blue;b22222Firebrick;fffaf0Floral white;228b22Forest green;ff00ffFuchsia;dcdcdcGainsboro;f8f8ffGhost white;ffd700Gold;daa520Goldenrod;808080Grey;008000Green;adff2fGreen yellow;f0fff0Honeydew;ff69b4Hot pink;cd5c5cIndian red;4b0082Indigo;fffff0Ivory;f0e68cKhaki;e6e6faLavender;fff0f5Lavender blush;7cfc00Lawn green;fffacdLemon chiffon;add8e6Light blue;f08080Light coral;e0ffffLight cyan;fafad2Light goldenrod;d3d3d3Light grey;90ee90Light green;ffb6c1Light pink;ffa07aLight salmon;20b2aaLight sea green;87cefaLight sky blue;778899Light slate grey;b0c4deLight steel blue;ffffe0Light yellow;00ff00Lime;32cd32Lime green;faf0e6Linen;800000Maroon;66cdaaMedium aquamarine;0000cdMedium blue;ba55d3Medium orchid;9370dbMedium purple;3cb371Medium sea green;7b68eeMedium slate blue;00fa9aSpring green;48d1ccMedium turquoise;c71585Medium violet red;191970Midnight blue;f5fffaMint cream;ffe4e1Misty rose;ffe4b5Moccasin;ffdeadNavajo white;000080Navy;fdf5e6Old lace;808000Olive;6b8e23Olive drab;ffa500Orange;ff4500Orange red;da70d6Orchid;eee8aaPale goldenrod;98fb98Pale green;afeeeePale turquoise;db7093Pale violet red;ffefd5Papaya whip;ffdab9Peach puff;cd853fPeru;ffc0cbPink;dda0ddPlum;b0e0e6Powder blue;800080Purple;663399Rebecca purple;ff0000Red;bc8f8fRosy brown;4169e1Royal blue;8b4513Saddle brown;fa8072Salmon;f4a460Sandy brown;2e8b57Sea green;fff5eeSeashell;a0522dSienna;c0c0c0Silver;87ceebSky blue;6a5acdSlate blue;708090Slate grey;fffafaSnow;4682b4Steel blue;d2b48cTan;008080Teal;d8bfd8Thistle;ff6347Tomato;40e0d0Turquoise;ee82eeViolet;f5deb3Wheat;ffffffWhite;f5f5f5White smoke;ffff00Yellow;9acd32Yellow green;36454fCharcoal;343434Jet;353839Onyx;483c32Taupe;e0b0ffMauve;800020Burgundy;722f37Wine;b7410eRust;e2725bTerracotta;cc7722Ochre;ffdb58Mustard;bcb88aSage;8a9a5bMoss;3eb489Mint;00a86bJade;50c878Emerald;007ba7Cerulean;0047abCobalt;3f00ffUltramarine;003153Prussian blue;1560bdDenim;ccccffPeriwinkle;c8a2c8Lilac;3d0734Aubergine;c04000Mahogany;635147Umber;704214Sepia;fffdd0Cream;c2b280Ecru;f0dc82Buff;ffe5b4Peach;fbceb1Apricot;e34234Vermilion;ff2400Scarlet;ffbf00Amber;f4c430Saffron;93c572Pistachio;ace1afCeladon;005f6aPetrol;614051Eggplant;c54b8cMulberry;ff007fRose;de5d83Blush;c19a6bCamel;6f4e37Coffee;954535Chestnut;cd7f32Bronze;b87333Copper;b5a642Brass;899499Pewter;2a3439Gunmetal;b2beb5Ash;e3dac9Bone;f1e9d2Parchment;93e9beSea foam;c0808aDusty rose;4f5d6aSlate;738276Smoke;928e85Stone;b66a50Clay;9c4a3aBrick;4a0000Oxblood;1b1f3bInk;4e3a3aPlum brown;a89a8bDriftwood;bba99aMushroom;d6c8b0Oatmeal;c9b99aPutty;6f6d55Olive grey;4e5481Dusk;9c8aa5Heather;d4d6dbFog;41424cGraphite;2a2627Soot;2e2428Raisin;645452Wenge;01796fPine;006a4eBottle green;568203Avocado;da9100Harvest gold;cc5500Burnt orange;f28500Tangerine;33ff66Phosphor green;ffb000Amber phosphor;0048baAbsolute Zero;b0bf1aAcid green;7cb9e8Aero;b284beAfrican violet;72a0c1Air superiority blue;db2d43Alizarin;c46210Alloy orange;eed9c4Almond;9f2b68Amaranth deep purple;f19cbbAmaranth pink;ab274fAmaranth purple;3b7a57Amazon;9966ccAmethyst;3ddc84Android green;c88a65Antique brass;665d1eAntique bronze;915c83Antique fuchsia;841b2dAntique ruby;d0ff14Arctic lime;4b6f44Artichoke green;e9d66bArylide yellow;ff9966Atomic tangerine;fdee00Aureolin;007fffAzure;89cff0Baby blue;a1caf1Baby blue eyes;f4c2c2Baby pink;fefefaBaby powder;ff91afBaker-Miller pink;fae7b5Banana Mania;da1884Barbie Pink;7c0a02Barn red;848482Battleship grey;bcd4e6Beau blue;9f8170Beaver;2e5894B'dazzled blue;9c2542Big dip o'ruby;3d2b1fBistre;967117Bistre brown;cae00dBitter lemon;fe6f5eBittersweet;3d0c02Black bean;54626fBlack coral;3b3c36Black olive;bfafb2Black Shadows;a57164Blast-off bronze;318ce7Bleu de France;ace5eeBlizzard blue;660000Blood red;1f75feBlue (Crayola);0093afBlue (Munsell);0087bdBlue (NCS);0018a8Blue (Pantone);333399Blue (pigment);a2a2d0Blue bell;6699ccBlue-gray (Crayola);5dadecBlue jeans;126180Blue sapphire;5072a7Blue yonder;3c69e7Bluetiful;79443bBole;cb4154Brick red;d891efBright lilac;ffaa1dBright yellow (Crayola);004225British racing green;af6e4dBrown sugar;7bb661Bud green;a17a74Burnished brown;e97451Burnt sienna;8a3324Burnt umber;bd33a4Byzantine;702963Byzantium;91a3b0Cadet grey;006b3cCadmium green;ed872dCadmium orange;a67b5bCafé au lait;4b3621Café noir;a3c1adCambridge blue;efbbccCameo pink;ffff99Canary;ffef00Canary yellow;e4717aCandy pink;c41e3aCardinal;00cc99Caribbean green;960018Carmine;d70040Carmine (M&P);ffa6c9Carnation pink;b31b1bCarnelian;56a0d3Carolina blue;ed9121Carrot orange;703642Catawba;c95a49Cedar Chest;b2ffffCeleste;de3163Cerise;2a52beCerulean blue;6d9bc3Cerulean frost;1dacd6Cerulean (Crayola);0040ffCerulean (RGB);f7e7ceChampagne;f1ddcfChampagne pink;e68facCharm pink;80ff00Chartreuse (web);ffb7c5Cherry blossom pink;e23d28Chili red;de6fa1China pink;aa381eChinese red;856088Chinese violet;ffb200Chinese yellow;7b3f00Chocolate (traditional);98817bCinereous;cd607eCinnamon Satin;e4d00aCitrine;9fa91fCitron;7f1734Claret;b9d9ebColumbia Blue;f88379Congo pink;175a6cConnor's Lakefront;8c92acCool grey;da8a67Copper (Crayola);ad6f69Copper penny;cb6d51Copper red;996666Copper rose;ff3800Coquelicot;893f45Cordovan;fbec5dCorn;2e2d88Cosmic cobalt;fff8e7Cosmic latte;81613cCoyote brown;ffbcd9Cotton candy;9e1b32Crimson (UA);00b7ebCyan (process);58427cCyber grape;ffd300Cyber yellow;f56fa1Cyclamen;fed85dDandelion;654321Dark brown;5d3954Dark byzantium;536878Dark electric blue;1a2421Dark jungle green;543d37Dark liver (horses);301934Dark purple;3c1414Dark sienna;8cbed6Dark sky blue;177245Dark spring green;555555Davy's grey;da3287Deep cerise;fad6a5Deep champagne;b94e48Deep chestnut;004b49Deep jungle green;ff9933Deep saffron;4a646cDeep Space Sparkle;7e5e60Deep taupe;2243b6Denim blue;edc9afDesert sand;4a412aDrab dark brown;00009cDuke blue;efdfbbDutch white;555d50Ebony;1b1b1bEerie black;f0ead6Eggshell;ccff00Electric lime;bf00ffElectric purple;8f00ffElectric violet;6c3082Eminence;b48395English lavender;ab4b52English red;cc474bEnglish vermillion;563c5cEnglish violet;00ff40Erin;96c8a2Eton blue;801818Falu red;b53389Fandango;de5285Fandango pink;e5aa70Fawn;4f7942Fern green;6c541eField drab;ff5470Fiery rose;683068Finn;ce2029Fire engine red;e25822Flame;eedc82Flax;a2006dFlirt;856d4dFrench bistre;0072bbFrench blue;fd3f92French fuchsia;86608eFrench lilac;9efd38French lime;d473d4French mauve;fd6c9eFrench pink;c72c48French raspberry;77b5feFrench sky blue;8806ceFrench violet;e936a7Frostbite;c154c1Fuchsia (Crayola);e48400Fulvous;87421fFuzzy Wuzzy;e49b0fGamboge;007f66Generic viridian;6082b6Glaucous;ab92b3Glossy grape;00ab66GO green;d4af37Gold (metallic);e6be8aGold (Crayola);85754eGold Fusion;996515Golden brown;fcc200Golden poppy;ffdf00Golden yellow;00573fGotham green;676767Granite gray;a8e4a0Granny Smith apple;bebebeGray (X11 gray);1cac78Green (Crayola);00a877Green (Munsell);009f6bGreen (NCS);00ad43Green (Pantone);00a550Green (pigment);1164b4Green-blue;a7f432Green Lizard;6eaea1Green Sheen;3fff00Harlequin;ff7a00Heat Wave;df73ffHeliotrope;aa98a9Heliotrope gray;f400a1Hollywood cerise;006db0Honolulu blue;49796bHooker's green;ff1dceHot magenta;355e3bHunter green;71a6d2Iceberg;319177Illuminating emerald;ed2939Imperial red;b2ec5dInchworm;4c516dIndependence;138808India green;e3a857Indian yellow;00416aIndigo dye;130a8fInternational Klein Blue;ba160cInternational orange (engineering);c0362cInternational orange (Golden Gate Bridge);b3446cIrresistible;f4f0ecIsabelline;9d2933Japanese carmine;5b3256Japanese violet;f8de7eJasmine;a50b5eJazzberry jam;f4ca16Jonquil;bdda57June bud;29ab87Jungle green;4cbb17Kelly green;3ab09eKeppel;e8f48cKey lime;c3b091Khaki (web);882d17Kobe;e79fc4Kobi;6b4423Kobicha;512888KSU purple;d6caddLanguid lavender;26619cLapis lazuli;ffff66Laser lemon;a9ba9dLaurel green;cf1020Lava;b57edcLavender (floral);c4c3d0Lavender gray;fff700Lemon;cca01dLemon curry;fdff00Lemon glacier;f6eabeLemon meringue;fff44fLemon yellow;ffff9fLemon yellow (Crayola);545aa7Liberty;93cceaLight cornflower blue;c8ad7fLight French beige;fed8b1Light orange;c5cbe1Light periwinkle;ae98aaLilac Luster;bfff00Lime (color wheel);195905Lincoln green;decc9cLion;6ca0dcLittle boy blue;674c47Liver;b86d29Liver (dogs);6c2e1fLiver (organ);987456Liver chestnut;ffbd88Macaroni and Cheese;cc3336Madder Lake;f653a6Magenta (Crayola);ca1f7bMagenta (dye);d0417eMagenta (Pantone);ff0090Magenta (process);9f4576Magenta haze;aaf0d1Magic mint;f2e8d7Magnolia;f2c649Maize (Crayola);6050dcMajorelle blue;0bda51Malachite;979aaaManatee;f37a48Mandarin;fdbe02Mango;ff8243Mango Tango;74c365Mantis;880085Mardi Gras;eaa221Marigold;00488bMarian blue;c32148Maroon (Crayola);b03060Maroon (X11);915f6dMauve taupe;ef98aaMauvelous;47abccMaximum blue;30bfbfMaximum blue green;acace6Maximum blue purple;5e8c31Maximum green;d9e650Maximum green yellow;733380Maximum purple;d92121Maximum red;a63a79Maximum red purple;fafa37Maximum yellow;f2ba49Maximum yellow red;4c9141May green;73c2fbMaya blue;e2062cMedium candy apple red;af4035Medium carmine;f3e5abMedium champagne;f8b878Mellow apricot;febaadMelon;d3af37Metallic gold;0a7e8cMetallic Seaweed;9c7c38Metallic Sunburst;e4007cMexican pink;7ed4e6Middle blue;8dd9ccMiddle blue green;8b72beMiddle blue purple;8b8680Middle grey;4d8c57Middle green;acbf60Middle green yellow;d982b5Middle purple;e58e73Middle red;a55353Middle red purple;ffeb00Middle yellow;ecb176Middle yellow red;702670Midnight;004953Midnight green (eagle green);ffc40cMikado yellow;ffdae9Mimi pink;e3f988Mindaro;36747dMing;f5e050Minion yellow;98ff98Mint green;bbb477Misty moss;ff948eMona Lisa;8da399Morning blue;30ba8fMountain Meadow;997a8dMountbatten pink;18453bMSU green;c8509bMulberry (Crayola);317873Myrtle green;d65282Mystic;ad4379Mystic maroon;f6adc6Nadeshiko pink;fada5eNaples yellow;1974d2Navy blue (Crayola);4666ffNeon blue;39ff14Neon green;fe4164Neon fuchsia;214fc6New Car;d7837fNew York pink;727472Nickel;a4ddedNon-photo blue;e9ffdbNyanza;43302eOld burgundy;cfb53bOld gold;796878Old lavender;673147Old mauve;c08081Old rose;3c341fOlive Drab #7;b5b35cOlive green;9ab973Olivine;a8c3bcOpal;b784a7Opera mauve;ff7538Orange (Crayola);ff5800Orange (Pantone);ff9f00Orange peel;ff681fOrange-red;ff5349Orange-red (Crayola);fa5b3dOrange soda;f5bd1fOrange-yellow;f8d568Orange-yellow (Crayola);f2bdcdOrchid pink;e29cd2Orchid (Crayola);2d383aOuter space (Crayola);ff6e4aOutrageous Orange;002147Oxford blue;841617OU Crimson red;1ca9c9Pacific blue;006600Pakistan green;682860Palatinate purple;bed3e5Pale aqua;9bc4e2Pale cerulean;ed7a9bPale Dogwood;fadaddPale pink;fae6faPale purple (Pantone);ecebbdPale spring bud;78184aPansy purple;009b7dPaolo Veronese green;e63e62Paradise pink;dea5a4Pastel pink;1f005ePaua;ffcba4Peach (Crayola);d1e231Pear;b768a2Pearly purple;c3cde6Periwinkle (Crayola);e12c2cPermanent Geranium Lake;1c39bbPersian blue;00a693Persian green;32127aPersian indigo;d99058Persian orange;f77fbePersian pink;701c1cPersian plum;cc3333Persian red;fe28a2Persian rose;ec5800Persimmon;470659Petunia;8ba8b7Pewter Blue;df00ffPhlox;000f89Phthalo blue;123524Phthalo green;2e2787Picotee blue;c30b4ePictorial carmine;fddde6Piggy pink;2a2f23Pine green (dark);d74894Pink (Pantone);ffddf4Pink lace;d8b2d1Pink lavender;f78fa7Pink Sherbet;e5e4e2Platinum;5946b2Plump Purple;5da493Polished Pine;be4f62Popstar;ff5a36Portland Orange;e1ca7aPrairie gold;f58025Princeton orange;00b9f2Process Cyan;cc8899Puce;644117Pullman Brown (UPS Brown);ff7518Pumpkin;9f00c5Purple (Munsell);a020f0Purple (X11);9678b6Purple mountain majesty;4e5180Purple navy;fe4edaPurple pizzazz;9c51b6Purple Plum;436b95Queen blue;e8ccd7Queen pink;a6a6a6Quick Silver;8e3a59Quinacridone magenta;ff355eRadical Red;242124Raisin black;fbab60Rajah;e30b5dRaspberry;d68a59Raw sienna;826644Raw umber;ff33ccRazzle dazzle rose;e3256bRazzmatazz;8d4e85Razzmic Berry;ee204dRed (Crayola);f2003cRed (Munsell);c40233Red (NCS);ed1c24Red (pigment);fe2712Red (RYB);913831Red ocher (Red ochre);e40078Red-purple;fd3a4aRed Salsa;c0448fRed-violet (Crayola);922b3eRed-violet (Color wheel);a45a52Redwood;002387Resolution blue;777696Rhythm;004040Rich black;010b13Rich black (FOGRA29);010203Rich black (FOGRA39);444c38Rifle green;00ccccRobin egg blue;8a7f80Rocket metallic;a91101Rojo Spanish red;838996Roman silver;f9429eRose bonbon;9e5e6fRose Dust;674846Rose ebony;e32636Rose madder;ff66ccRose pink;c21e56Rose red;905d5dRose taupe;ab4e52Rose vale;65000bRosewood;d40000Rosso corsa;002366Royal blue (dark);7851a9Royal purple;ce4676Ruber;d10056Rubine red;e0115fRuby;9b111eRuby red;a81c07Rufous;80461bRusset;679267Russian green;32174dRussian violet;da2c43Rusty red;043927Sacramento State green;ff7800Safety orange;ff6700Safety orange (blaze orange);eed202Safety yellow;23297aSt. Patrick's blue;ff91a4Salmon pink;507d2aSap green;0f52baSapphire;0067a5Sapphire blue;2d5da1Sapphire (Crayola);cba135Satin sheen gold;ffd800School bus yellow;66ff66Screamin' Green;00ffcdSea green (Crayola);612086Seance;59260bSeal brown;764374Secret;ffba00Selective yellow;8a795dShadow;778ba5Shadow blue;009e60Shamrock green;8fd400Sheen green;d98695Shimmering Blush;5fa778Shiny Shamrock;fc0fc0Shocking pink;ff6fffShocking pink (Crayola);c9c0bbSilver (Crayola);aaa9adSilver (Metallic);acacacSilver chalice;c4aeadSilver pink;bfc1c2Silver sand;cb410bSinopia;ff3855Sizzling Red;ffdb00Sizzling Sunrise;007474Skobeloff;76d7eaSky blue (Crayola);cf71afSky magenta;299617Slimy green;c84186Smitten;100c08Smoky black;893843Solid pink;757575Sonic silver;1d2951Space cadet;807532Spanish bistre;0070b8Spanish blue;d10047Spanish carmine;989898Spanish gray;009150Spanish green;e86100Spanish orange;f7bfbeSpanish pink;e60026Spanish red;00fffeSpanish sky blue;4c2882Spanish violet;007f5cSpanish viridian;a7fc00Spring bud;87ff2aSpring Frost;007bb8Star command blue;cc33ccSteel pink;e4d96fStraw;fa5053Strawberry;ff9361Strawberry Blonde;33cc33Strong Lime Green;914e75Sugar Plum;ffcc33Sunglow;e3ab57Sunray;cf6ba9Super pink;a83731Sweet Brown;d44500Syracuse Orange;d99a6cTan (Crayola);fb4d46Tart Orange;8b8589Taupe gray;d0f0c0Tea green;367588Teal blue;00ffbfTechnobotanica;cf3476Telemagenta;cd5700Tenné (tawny);fc89acTickle Me Pink;0abab5Tiffany Blue;dbd7d2Timberwolf;eee600Titanium yellow;86a1a9Tourmaline;00755eTropical rainforest;2d68c4True Blue;1c05b3Trypan Blue;3e8edeTufts blue;deaa88Tumbleweed;00ffefTurquoise blue;a0d6b4Turquoise green;7c4848Tuscan red;c09999Tuscany;8a496bTwilight lavender;66023cTyrian purple;0033aaUA blue;d9004cUA red;4166f5Ultramarine blue;fc6c85Ultra red;ffddcaUnbleached silk;009edbUnited Nations blue;a50021University of Pennsylvania red;014421UP Forest green;7b1113UP maroon;ae2029Upsdell red;afdbf5Uranian blue;004f98USAFA blue;664228Van Dyke brown;f38fa9Vanilla ice;5271ffVantg blue;c5b358Vegas gold;c80815Venetian red;43b3aeVerdigris;d9381eVermilion (Plochere);963d7fViolet (crayola);8601afViolet (RYB);324ab2Violet-blue;766ec8Violet-blue (Crayola);f75394Violet-red;f0599cViolet-red (PerBang);40826dViridian;009698Viridian green;9f1d35Vivid burgundy;00ccffVivid sky blue;ffa089Vivid tangerine;9f00ffVivid violet;ceff00Volt;004242Warm black;189bccWeezy Blue;a2add0Wild blue yonder;d470a2Wild orchid;ff43a4Wild Strawberry;fd5800Willpower orange;a75502Windsor tan;b11226Wine Red;ff007cWinter Sky;56887dWintergreen Dream;c9a0dcWisteria;738678Xanadu;44500cXander;eeed09Xanthic;f1b42fXanthous;0e7a0dXbox green;fd4900Xiaomi orange;413639Xumo;00356bYale Blue;fce883Yellow (Crayola);efcc00Yellow (Munsell);fedf00Yellow (Pantone);fefe33Yellow (RYB);c5e384Yellow-green (Crayola);30b21aYellow-green (Color Wheel);ffae42Yellow Orange;ff9505Yellow Orange (Color Wheel);fff000Yellow Rose;2e5090YInMn Blue;0014a8Zaffer (Zaffre);91e0b7Zeal;655b55Zinc gray;fdf8ffZinc white;2c1608Zinnwaldite brown;6c0277Zinzolin;807473Zircon gray;39a78eZomp;20483fZydeco".split(';').map(x=>[x.slice(6),x.slice(0,6)]);
 // @collection-begin
@@ -1282,7 +1160,7 @@ function collFiltered(){const U=ui.coll,q=U.q.trim().toLowerCase();
 function collHTML(){const C=collection(),U=ui.coll,cat=C.cats.find(c=>c.key===U.cat),inCat=C.pals.filter(p=>U.cat==='all'||p.cat===U.cat);
   const chip=(attr,v,label,on,{dot=null,title='',n=null}={})=>`<button type="button" class="chue${on?' on':''}" ${attr}="${v}" aria-pressed="${on}" ${title?`title="${esc(title)}"`:''}>${dot?`<span style="background:${dot}"></span>`:''}${label}${n!=null?` <small>${n}</small>`:''}</button>`;
   return `<div id="collPanel" style="display:flex;flex-direction:column;gap:16px">
-  <div class="rhead"><div style="min-width:0;flex:1"><h2>Palette collection</h2><p class="note">${C.pals.length} curated palettes to start from. Add one to your shelf, or use it as a style in the random generator.</p></div>
+  <div class="rhead"><div style="min-width:0;flex:1"><h2>Palette collection</h2><p class="note">${C.pals.length} curated palettes to start from. Add one to your shelf, or use it as a style in New palette.</p></div>
   <div class="row"><button class="ghost" id="cClose">Close</button></div></div>
   <fieldset class="pnl wide"><div class="urows">
     <div class="urow"><div class="urowh"><span class="label sect">Category</span><p class="note">${cat?esc(cat.desc)+'.':'All ten categories.'}</p></div><div class="urowc">
@@ -1303,7 +1181,7 @@ function updateColl(){if(!$('collOut'))return;const list=collFiltered(),C=collec
     return `<article class="ccard" aria-label="${esc(p.name)}"><div class="strip big">${p.raw.map(c=>`<span style="background:${c}" title="${c}"></span>`).join('')}</div>
     <div class="ctitle"><b>${esc(p.name)}</b><span class="note">${esc(cat.label)} · ${p.colors.length} colour${p.colors.length===1?'':'s'} · ${p.fam}${n?` · on your shelf${n>1?' ×'+n:''}`:''}</span>
     ${p.alpha||p.dups?`<span class="note">${p.alpha?'Transparent colours are added opaque. ':''}${p.dups?'Repeated colours are added once.':''}</span>`:''}</div>
-    <div class="row"><button type="button" data-cadd="${p.id}">Add to shelf</button><button type="button" data-cseed="${p.id}">Use as generator seed</button></div></article>`}).join('')
+    <div class="row"><button type="button" data-cadd="${p.id}">Add to shelf</button><button type="button" data-cseed="${p.id}">Use as a style</button></div></article>`}).join('')
     :'<p class="empty">No palettes match. Clear the search or pick another hue or category.</p>'}
 // a name not yet on the shelf: "Name", then "Name 2", "Name 3"...
 function freeName(n,list=state.palettes){const used=new Set(list.map(p=>p.name));if(!used.has(n))return n;let i=2;while(used.has(n+' '+i))i++;return n+' '+i}
@@ -1312,7 +1190,7 @@ function collAdd(id){const c=collById(id);if(!c)return;snapshot();
   state.palettes.push(np);save();renderList();updateColl();toast('Added '+np.name+' to your shelf',{undoable:true})}
 function collSeed(id){const c=collById(id);if(!c)return;
   flFrom('coll:'+c.id);
-  if(!presetOf('coll:'+c.id).fromColl)toast(c.name+' has no clear hue families, so the generator uses its open style')}
+  if(!presetOf('coll:'+c.id).fromColl)toast(c.name+' has no clear hue families, so New palette uses any colours')}
 const NAMES=NAMEDATA.map(([n,h])=>[n,oklab('#'+h)]),NAMEV=new Float64Array(NAMES.flatMap(x=>x[1]));
 const nameCache=new Map();
 function colorName(c){if(nameCache.has(c))return nameCache.get(c);const o=oklab(c);let best='',bd=9;
@@ -1730,49 +1608,16 @@ async function saveText(filename,data){
 /* ----- views ----- */
 const pairBg=(p,s)=>`--p:${p};--s:${s}`;
 function ussHTML(){
-  let b=ussCur();if(!b){b=ussNew();state.uss.push(b);state.ussOpen=b.id;save()}
-  ui.ussg=b.gen;const n=ussAll(b).length,tab=ui.ussTab||(n?'arrange':'gen');ui.ussTab=tab;
-  const tabs=[['gen','Generate'],['arrange','Arrange'+(n?' ('+n+')':'')],['analysis','Analysis'],['export','Export']];
+  const b=ussCur(),n=ussAll(b).length,tab=ui.ussTab||'arrange',tabs=[['arrange','Arrange'+(n?' ('+n+')':'')],['analysis','Analysis'],['export','Export']];
   return `<div class="rhead"><div style="min-width:0;flex:1"><input id="ussName" class="titlein" value="${esc(b.name)}" aria-label="Swatch set name" title="Click to rename">
     <p class="note">Swatch sets for the Universal Swatch Slots mod in Satisfactory. Each swatch is a pair: a primary and a secondary colour.</p></div>
     <div class="row">${state.uss.length>1?`<select id="ussPick" aria-label="Open swatch set">${state.uss.map(x=>`<option value="${x.id}" ${x.id===b.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}
-    <button id="ussNewSet">New set</button>${ui.ussDelSet===b.id?`<button class="danger" id="ussDelYes">Delete “${esc(b.name)}”</button><button id="ussDelNo">Keep</button>`:`<button class="ghost danger" id="ussDelSet">Delete set</button>`}<button class="ghost" id="ussClose">Close</button></div></div>
+    ${ui.ussDelSet===b.id?`<button class="danger" id="ussDelYes">Delete “${esc(b.name)}”</button><button id="ussDelNo">Keep</button>`:`<button class="ghost danger" id="ussDelSet">Delete set</button>`}<button class="ghost" id="ussClose">Close</button></div></div>
   <div class="row tabs" role="tablist">${tabs.map(([k,t])=>`<button class="tab ${tab===k?'on':''}" data-utab="${k}" role="tab">${t}</button>`).join('')}</div>
-  ${tab==='gen'?ussGenHTML(b):tab==='arrange'?ussArrangeHTML(b):tab==='analysis'?ussAnalysisHTML(b):ussExportHTML(b)}`}
+  ${tab==='arrange'?ussArrangeHTML(b):tab==='analysis'?ussAnalysisHTML(b):ussExportHTML(b)}`}
 function ussCountWarn(n){return n>USS_SAFE?`<p class="warnline">${n} swatches is over the ${USS_SAFE} slots the mod's page lists as available (the game keeps slots 1–28 and 255). The extra swatches may not load.</p>`:''}
-function ussGenHTML(b){const G=b.gen,n=ussAll(b).length,pals=state.palettes;
-  let genSettings='';
-  if(G.source==='gen')genSettings=`<h3 style="margin:4px 0 -4px">Generator settings</h3><div id="randPanel" class="ussgen">${randSettingsHTML()}</div>`
-  if(G.source==='pal'&&!pals.some(p=>p.id===G.pal))G.pal=(cur()||pals[0]||{}).id||null;
-  return `<fieldset class="pnl wide">
-    <div class="urows">
-      <div class="urow"><div class="urowh"><span class="label sect">Source</span><p class="note">Where the primary colours come from.</p></div><div class="urowc">
-        ${tog('ussSrc','Use a saved palette’s exact colours',G.source==='pal')}
-        ${G.source==='pal'?`<label class="ctl"><span class="label">Palette</span><span></span><select id="ussPal" style="grid-column:1/-1">${pals.map(p=>`<option value="${p.id}" ${p.id===G.pal?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
-          <p class="note">Uses the palette's own colours. Sub-palettes become groups. If you ask for more swatches than it has colours, in-between shades are added.</p>`
-          :`<p class="note">Off: uses the generator settings below, the same ones as the Random palette screen. Pick one of your palettes under Style to generate in its style.</p>`}</div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Swatches</span><p class="note">How many slots to fill, and how they are grouped and named.</p></div><div class="urowc">
-        <label class="ctl"><span class="label">Number of swatches</span><input type="number" id="ussCountN" min="1" max="${USS_MAX}" value="${G.count}" class="numin"><input type="range" id="ussCount" min="1" max="${USS_MAX}" value="${G.count}"></label>
-        <div id="ussCountWarn">${ussCountWarn(+G.count)}</div>
-        ${tog('ussOne','Put every swatch in one group',G.grouping==='one',{note:G.grouping==='one'?'All swatches go into a single group named after the set.':'Each source group (or colour family) becomes its own group.'})}
-        ${G.source==='gen'?steps('ussg.band','Primary values',[['mid','Mid tones'],['dark','Darker'],['light','Lighter'],['full','Full range']],G.band||'mid',{note:{mid:'Primaries come from the middle of each ramp, where colours are strongest.',dark:'Primaries lean dark: deep, rich colours.',light:'Primaries lean light: soft, bright colours.',full:'Primaries can be anywhere from near-black to near-white, which can look muddy or washed out.'}[G.band||'mid']}):''}
-        ${steps('ussg.naming','Names',[['colours','Both colours'],['primary','Primary colour'],['group','Group + number']],G.naming)}</div></div>
-      <div class="urow"><div class="urowh"><span class="label sect">Pairing</span><p class="note">How each primary gets its secondary colour.</p></div><div class="urowc">
-        ${steps('ussg.pairing','Secondary is',[['tonal','Same hue'],['complement','Opposite hue'],['analogous','Next hue'],['neutral','Neutral'],['same','Same colour']],G.pairing)}
-        ${G.pairing==='neutral'?tog('ussBal','Even split: half darker, half lighter',G.balance==='on',{note:G.balance==='on'?'Within every group, half the pairs get a darker neutral and half a lighter one. A group with an odd count has one swatch over; those alternate between groups so the whole set stays even. The darker half of each group gets the lighter neutrals, so pairs keep their contrast. Each group header shows its split.':'Each secondary goes darker or lighter by the setting below.'}):''}
-        ${steps('ussg.dir','Secondary is',[['dark','Darker'],['auto','Auto'],['light','Lighter']],G.dir,{off:G.pairing==='same'||(G.pairing==='neutral'&&G.balance==='on')})}
-        ${G.pairing==='neutral'?steps('ussg.ntint','Neutral tint',[['grey','Pure grey'],['subtle','Subtle'],['tinted','Tinted'],['style','From the style']],G.ntint||'subtle',{note:(G.ntint||'subtle')==='style'?'Uses the style’s own neutrals, such as the beige greys of ’90s computing. These can look muddy beside cool colours.':(G.ntint||'subtle')==='grey'?'Neutral grey with no tint.':'Each neutral takes a hint of its primary’s hue, so blues get cool greys and reds get warm greys.'}):''}
-        ${G.pairing==='neutral'?tog('ussFixed','Set neutral values directly',(G.nval||'fixed')==='fixed',{note:(G.nval||'fixed')==='fixed'?'Darker neutrals use the dark value and lighter neutrals the light value, as long as that keeps them on the right side of their primary.':'Neutrals sit a set value gap away from each primary.'}):''}
-        ${G.pairing==='neutral'&&(G.nval||'fixed')==='fixed'?`<label class="ctl"><span class="label">Dark neutral value</span><output id="ussNDarko">${G.ndark??22}</output><input type="range" id="ussNDark" min="2" max="55" value="${G.ndark??22}" style="accent-color:${safe((G.ndark??22)/100,0,0)}"></label>
-        <label class="ctl"><span class="label">Light neutral value</span><output id="ussNLighto">${G.nlight??86}</output><input type="range" id="ussNLight" min="45" max="98" value="${G.nlight??86}" style="accent-color:${safe((G.nlight??86)/100,0,0)}"></label>`:''}
-        ${G.pairing==='neutral'&&(G.nval||'fixed')==='fixed'?'':`<label class="ctl${G.pairing==='same'?' off':''}"><span class="label">Value gap</span><output id="ussOffo">${G.offset}</output><input type="range" id="ussOff" min="0" max="70" value="${G.offset}" ${G.pairing==='same'?'disabled':''}></label>`}
-        ${steps('ussg.contrast','Minimum contrast in each pair',[['off','Off'],['3','3:1'],['4.5','4.5:1'],['7','7:1']],G.contrast,{off:G.pairing==='same',note:G.contrast==='7'?'Mid-value primaries cannot reach 7:1 against any colour. Those pairs get the most contrast possible, and Analysis flags them.':''})}
-        ${tog('ussSnap','Keep secondaries inside the source',G.snap==='on',{dis:G.pairing==='same'||(G.pairing==='neutral'&&(G.ntint||'subtle')!=='style'),note:G.pairing==='neutral'&&(G.ntint||'subtle')!=='style'?'Only used when Neutral tint is set to From the style; the other tints calculate each neutral.':G.snap==='on'?'Each secondary is the closest source colour to the calculated one, so the set stays inside the palette. If nothing in the source is close, the calculated colour is used.':'Secondaries are calculated exactly, so they can be colours the source does not have.'})}</div>
-    </div></div></div></fieldset>
-  ${genSettings}
-  <div class="row"><button class="primary" id="ussGo">${n?'Generate (replaces '+n+' swatches)':'Generate'}</button><button id="ussShuffle">Shuffle and generate</button>${n?'<button id="ussAppend">Add to the existing swatches</button>':''}</div>`}
 function ussArrangeHTML(b){const all=ussAll(b);let k=0;const sel=ui.ussSel&&ussFind(b,ui.ussSel);
-  if(!all.length&&!b.groups.length)return `<p class="empty">No swatches yet. Use Generate, or add a group and build them by hand.</p><div class="row"><button id="ussAddGroup">Add group</button></div>`;
+  if(!all.length&&!b.groups.length)return `<p class="empty">No swatches yet. Add a group to build them by hand, or make a set with New palette.</p><div class="row"><button id="ussAddGroup">Add group</button></div>`;
   return `<div class="row" style="justify-content:space-between"><span class="note">${all.length} swatches in ${b.groups.length} group${b.groups.length===1?'':'s'}. Drag swatches to reorder them or move them between groups; drag a group by its ⠿ handle. With a swatch selected, Alt+← / Alt+→ also moves it.</span>
     <div class="row"><button id="ussAddGroup">Add group</button><button id="ussRenameAll">Rename all (${{colours:'both colours',primary:'primary colour',group:'group + number'}[b.gen.naming]})</button></div></div>
   ${ussCountWarn(all.length)}
@@ -1856,13 +1701,9 @@ document.addEventListener('click',e=>{if(ui.view!=='uss')return;const t=e.target
   if(d.utab){ui.ussTab=d.utab;renderMain();return}
   const id=t.id;
   if(id==='ussClose'){ui.view='swatches';render();return}
-  if(id==='ussNewSet'){const nb=ussNew('Swatch set '+(state.uss.length+1));nb.gen={...b.gen};state.uss.push(nb);state.ussOpen=nb.id;ui.ussTab='gen';ui.ussSel=null;ussCommit(nb);const n=$('ussName');if(n){n.focus();n.select()}return}
   if(id==='ussDelSet'){ui.ussDelSet=b.id;renderMain();return}
   if(id==='ussDelNo'){ui.ussDelSet=null;renderMain();return}
   if(id==='ussDelYes'){snapshot();toast('Deleted '+b.name,{undoable:true});state.uss=state.uss.filter(x=>x!==b);state.ussOpen=state.uss[0]?.id||null;ui.ussDelSet=null;ui.ussSel=null;ussCommit(b);return}
-  if(id==='ussGo'||id==='ussShuffle'||id==='ussAppend'){if(id==='ussShuffle')ui.rand.seed=Math.floor(Math.random()*1e9);
-    if(b.gen.source==='pal'&&!state.palettes.some(p=>p.id===b.gen.pal)){toast('Choose a palette first');return}
-    const had=ussAll(b).length;snapshot();const n=ussGenerate(b,id==='ussAppend');if(!n){undo.snap=null;toast('The source has no colours to work from');return}ui.ussTab='arrange';ussCommit(b);toast((id==='ussAppend'?'Added ':'Generated ')+n+' swatches',{undoable:had>0});return}
   if(id==='ussAddGroup'){b.groups.push({id:uid(),name:'Group '+(b.groups.length+1),swatches:[]});ussCommit(b);return}
   if(id==='ussRenameAll'){b.groups.forEach(g=>g.swatches.forEach((s,i)=>s.name=ussName(s,g.name,i,b.gen.naming)));ussCommit(b);toast('Renamed all swatches');return}
   if(d.usort){const g=b.groups.find(x=>x.id===d.usort);g.swatches.sort((x,y)=>oklch(x.p).L-oklch(y.p).L);ussCommit(b);return}
@@ -1884,9 +1725,6 @@ document.addEventListener('click',e=>{if(ui.view!=='uss')return;const t=e.target
 });
 document.addEventListener('input',e=>{if(ui.view!=='uss')return;const t=e.target,b=ussCur();if(!b)return;
   if(t.id==='ussName'){b.name=t.value;save();renderList();return}
-  if(t.id==='ussCount'||t.id==='ussCountN'){let v=Math.round(+t.value);if(!v)return;v=Math.max(1,Math.min(USS_MAX,v));b.gen.count=String(v);(t.id==='ussCount'?$('ussCountN'):$('ussCount')).value=v;$('ussCountWarn').innerHTML=ussCountWarn(v);save();return}
-  if(t.id==='ussOff'){b.gen.offset=+t.value;$('ussOffo').textContent=t.value;save();return}
-  if(t.id==='ussNDark'||t.id==='ussNLight'){const k=t.id==='ussNDark'?'ndark':'nlight';b.gen[k]=+t.value;$(t.id+'o').textContent=t.value;t.style.accentColor=safe(+t.value/100,0,0);save();return}
   if(t.id==='ussFile'){b.file=t.value;save();return}
   if(t.dataset.gname){const g=b.groups.find(x=>x.id===t.dataset.gname);if(g){g.name=t.value;save()}return}
   if(t.dataset.sf){const f=ussFind(b,t.dataset.sid);if(!f)return;const k=t.dataset.sf;
@@ -1896,13 +1734,8 @@ document.addEventListener('input',e=>{if(ui.view!=='uss')return;const t=e.target
     save();return}});
 document.addEventListener('change',e=>{if(ui.view!=='uss')return;const t=e.target,b=ussCur();if(!b)return;
   if(t.id==='ussPick'){state.ussOpen=t.value;ui.ussSel=null;ui.ussTab=null;save();renderMain();return}
-  if(t.id==='ussPal'){b.gen.pal=t.value;save();return}
   if(t.id==='ussName'){renderMain();return}
   if(t.id==='ussFile'){b.file=t.value.replace(/[^A-Za-z0-9_]/g,'');save();renderMain();return}
-  if(t.id==='ussFixed'){b.gen.nval=t.checked?'fixed':'gap';save();renderMain();const el=$(t.id);if(el)el.focus();return}
-  if(t.id==='ussSrc'){b.gen.source=t.checked?'pal':'gen';save();renderMain();const el=$(t.id);if(el)el.focus();return}
-  if(t.id==='ussOne'){b.gen.grouping=t.checked?'one':'groups';save();renderMain();const el=$(t.id);if(el)el.focus();return}
-  if(t.id==='ussBal'||t.id==='ussSnap'){b.gen[t.id==='ussBal'?'balance':'snap']=t.checked?'on':'off';save();renderMain();const el=$(t.id);if(el)el.focus();return}
   const fl={ussActive:'active',ussAddP:'addP',ussAddS:'addS',ussRemP:'remP',ussRemS:'remS'}[t.id];if(fl){b[fl]=t.checked;save();renderMain();return}
   if(t.dataset.umove){ussMoveTo(b,t.dataset.umove,t.value);ussCommit(b);return}
   if(t.dataset.sf){const f=ussFind(b,t.dataset.sid);if(!f)return;const k=t.dataset.sf;
@@ -2084,12 +1917,11 @@ const flFeelHTML=()=>`<div class="split"><div class="fsec"><h3>Pick one that is 
   <div class="fcards vs">${flVariants().map(v=>flCard('v',v.id,v.t,'',false,v.cols)).join('')}</div></div>
   <div class="fside">${flLive()}${fl.hist.length?`<div class="fsec"><h3>Go back to</h3><div class="hist">${fl.hist.map((q,i)=>`<button data-fo="b:${i}" aria-label="Go back to version ${i+1}: ${q.t}"><span>${i+1}. ${q.t}</span>${flStrip(q.cols)}</button>`).join('')}</div></div>`:''}</div></div>`;
 /* Fine-tune: [id, title, value now, controls] for each topic */
-const FLRELS=[['auto','Style'],['mono','One hue'],['analogous','Neighbours'],['accent','Neighbours + accent'],['comp','Opposites'],['near','Near opposites'],['split','Split opposites'],['dcomp','Two pairs'],['compound','Compound'],['triad','Three even'],['tetrad','Four even'],['penta','Five even'],['golden','Golden ratio'],['custom','My own']];
 const flCap=s=>s[0].toUpperCase()+s.slice(1),flPick=(v,L)=>(L.find(x=>x[0]===v)||L[0])[1],flRel=()=>REL_UI.includes(ui.rand.spread)?ui.rand.spread:'auto';
 const flRelIcon=v=>{const cross='<path d="M-3 0h6M0-3v6" stroke="currentColor" stroke-width="1.6"',dots=v==='auto'||v==='custom'?[]:REL[v]||[0];
   return `<svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="8" fill="none" stroke="currentColor" stroke-opacity=".45" ${v==='custom'?'stroke-dasharray="3 3"':''}/>${dots.map((a,i)=>{const[x,y]=hwPt(a,8);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i&&a?2.6:3.4}" fill="currentColor"/>`}).join('')}${v==='auto'?cross+' transform="rotate(45)"/>':v==='custom'?cross+'/>':''}</svg>`};
 function flHueTopic(){const o=ui.rand,S=hwState(),sp=resolvedSpread(o),pre=presetOf(o.preset),mine=o.customHues||[];
-  return `<div class="ctl full"><span class="label">How the hues relate</span><span></span><div class="rels full" data-step="spread" role="radiogroup" aria-label="How the hues relate">${FLRELS.map(([v,t])=>`<button type="button" class="rel${v===flRel()?' on':''}" data-v="${v}" role="radio" aria-checked="${v===flRel()}">${flRelIcon(v)}<span>${t}</span></button>`).join('')}</div></div>
+  return `<div class="ctl full"><span class="label">How the hues relate</span><span></span><div class="rels full" data-step="spread" role="radiogroup" aria-label="How the hues relate">${RELS.map(([v,t])=>`<button type="button" class="rel${v===flRel()?' on':''}" data-v="${v}" role="radio" aria-checked="${v===flRel()}">${flRelIcon(v)}<span>${t}</span></button>`).join('')}</div></div>
   <div class="hwrap"><div class="hwheel"><canvas id="hwPlane" aria-hidden="true"></canvas><svg id="hwOver" viewBox="-1 -1 2 2" aria-hidden="true"></svg><div id="hwCtl" class="hwctl${S.kind==='style'?' ro':''}" role="slider" tabindex="0" aria-label="${S.kind==='mono'?'Screen hue':S.kind==='custom'?'Turn all families':'Base hue'}" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div></div><div id="hwSide" class="hwside"></div></div>
   ${sp==='custom'?`<div class="ctl full"><span class="label">Add or remove a hue</span><span></span><div class="chues full">${WHEEL12.map(([d,n])=>`<button type="button" class="chue${mine.includes(d)?' on':''}" data-chue="${d}" aria-pressed="${mine.includes(d)}"><span style="background:${safe(.72,.14,+d)}"></span>${n}</button>`).join('')}</div></div>`:''}
   ${sp==='mono'?steps('monoHue','Screen hue',[['auto','Style default',safe(.72,.14,pre.win?pre.win[0][0]:140)],...MONOHUES.slice(1,-1).map(([v,t])=>[v,t,safe(.72,.14,+v)]),['custom','Wheel',safe(.72,.14,o.monoDeg)]],o.monoHue,{dots:true})+tog('fEmissive','Glowing display look',o.emissive):''}`}
@@ -2114,7 +1946,7 @@ function flTopics(){const o=ui.rand,src=flSrc(),exact=flExact(),sat=o.sat==='aut
     return [['cols','Colours',flHueName(a)+', '+flHueName(b),()=>flHueCtl('hMain','Main colour',a,sub[2])+`<p class="note">The mark shows the usual colour for ${esc(sub[1])}.</p>`+flHueCtl('hSec','Second colour, for warnings and highlights',b)],
       ['str','Strength',sat+', '+mood,()=>flSat()+flMood('Colour blocks')],['grey','Greys',tint,flTint],['keep','Kept colours',n?String(n):'None',flKeepTopic]]}
   const T=[];if(flUss())T.push(['pair','Pairs',flPick(o.uss.pairing,PAIROPTS),flPairTopic]);
-  if(!exact)T.push(['hue','Hues',flPick(flRel(),FLRELS),flHueTopic],['str','Strength',sat+', '+(o.temp==='any'?'neutral':o.temp),()=>flSat()+steps('temp','Temperature',[['cool','Cool'],['any','Neutral'],['warm','Warm']],o.temp)],
+  if(!exact)T.push(['hue','Hues',flPick(flRel(),RELS),flHueTopic],['str','Strength',sat+', '+(o.temp==='any'?'neutral':o.temp),()=>flSat()+steps('temp','Temperature',[['cool','Cool'],['any','Neutral'],['warm','Warm']],o.temp)],
     ['light','Dark to light',mood+(o.ramps?', even steps':''),()=>flMood('Lightness')+tog('fRamps','Even steps from dark to light',o.ramps)+(o.ramps?flRng('fShift','Hue shift along the steps',0,40,o.shift,'°'):tog('fSortL','Sort by lightness',o.sortL))],
     ['grey','Greys',o.neutral?tint:'Off',()=>o.neutral?'<div id="nTintWrap"></div>'+flTint():'<p class="note full">Greys are off in your rules.</p>']);
   if(src)T.push(['src','Source palette',src.name,flSrcTopic]);
@@ -2223,36 +2055,23 @@ document.addEventListener('click',e=>{
   if(t.id==='sbFold'){openSide(!side.open);return}
   if(t.dataset.sbtab){unfoldTo(t.dataset.sbtab==='find'?'secFind':'secBackup');return}
   if(t.dataset.set){if(nameFirst(t))return;state.ussOpen=t.dataset.set;ui.view='uss';ui.ussTab='arrange';ui.ussSel=null;save();render();revealMain();return}
-  if(t.dataset.open){if(nameFirst(t))return;state.open=t.dataset.open;ui.sel.clear();ui.edit=null;ui.tg={a:null,b:null};if(['random','uss','flow','collection'].includes(ui.view))ui.view='swatches';save();render();revealMain();return}
+  if(t.dataset.open){if(nameFirst(t))return;state.open=t.dataset.open;ui.sel.clear();ui.edit=null;ui.tg={a:null,b:null};if(['uss','flow','collection'].includes(ui.view))ui.view='swatches';save();render();revealMain();return}
   if(t.id==='expFile'||t.id==='expFile2'){saveText('palette-shelf-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'palette-shelf',version:SCHEMA,palettes:state.palettes,uss:state.uss||[]},null,1));return}
   if(t.dataset.rest){const d=ui.pendingRestore;ui.pendingRestore=null;$('restAsk').innerHTML='';if(!d||t.dataset.rest==='no')return;restoreBackup(d,t.dataset.rest==='replace');return}
-  if(t.id==='openUss'){ui.view='uss';ui.ussTab=null;ui.ussSel=null;renderMain();revealMain();return}
   if(t.id==='openColl'){ui.view='collection';renderMain();revealMain();return}
   if(t.id==='cClose'){ui.view='swatches';renderMain();return}
   if(t.dataset.cadd){collAdd(t.dataset.cadd);document.querySelector(`[data-cadd="${t.dataset.cadd}"]`)?.focus({preventScroll:true});return}
   if(t.dataset.cseed){collSeed(t.dataset.cseed);return}
   if(t.dataset.ccat||t.dataset.chue2){const k=t.dataset.ccat?'ccat':'chue2',v=t.dataset[k];if(k==='ccat')ui.coll.cat=v;else ui.coll.hue=v;renderMain();document.querySelector(`[data-${k}="${v}"]`)?.focus({preventScroll:true});return}
-  if(t.id==='openRandom'){ui.view='random';ui.rand.name='';renderMain();const n=$('rName');if(n){n.focus({preventScroll:true});n.select()}revealMain();return}
-  if(t.id==='rClose'){ui.view='swatches';renderMain();return}
-  if(t.id==='rShuffle'){ui.rand.seed=Math.floor(Math.random()*1e9);ui.rand.name='';renderMain();return}
-  if(t.id==='rAddSrc'){const sp=state.palettes.find(x=>x.id===presetOf(ui.rand.preset).fromPalette);if(!sp)return;const ng=lastRand.map(g=>({id:uid(),name:g.name+' (generated)',colors:g.colors.slice()}));sp.groups.push(...ng);ui.landedG=ng.map(g=>g.id);state.open=sp.id;ui.view='swatches';ui.sw.view='groups';ui.rand.seed=Math.floor(Math.random()*1e9);ui.rand.locks=[];touch(sp);toast('Added '+lastRand.length+' sub-palettes to '+sp.name);return}
   if(t.id==='genToRand'&&p){flFrom('pal:'+p.id,ui.scope==='all'||!p.groups.some(g=>g.id===ui.scope)?null:[ui.scope]);return}
-  if(t.id==='rSave'&&ui.rand.make==='unit'&&lastUnit){readRand();const np=newUnitPal($('rName').value.trim()||defName(ui.rand),lastUnit);state.palettes.push(np);state.open=np.id;ui.view='theme';ui.tg={a:null,b:null};ui.rand.name='';ui.rand.locks=[];ui.rand.seed=Math.floor(Math.random()*1e9);save();render();toast('Saved '+np.name);return}
-  if(t.id==='rExport'&&lastUnit){readRand();const n=$('rName').value.trim()||defName(ui.rand);saveText(slug(n)+'-colours.css',unitCSS({name:n,unit:{roles:lastUnit}}));return}
-  if(t.id==='rSave'){readRand();const np={id:uid(),name:$('rName').value.trim()||defName(ui.rand),updated:Date.now(),groups:lastRand.map(g=>({id:uid(),name:g.name,colors:g.colors.slice()}))};state.palettes.push(np);state.open=np.id;ui.view='swatches';ui.fresh=true;ui.rand.name='';ui.rand.locks=[];ui.rand.seed=Math.floor(Math.random()*1e9);save();render();toast('Saved '+np.name);return}
-  const stp=t.closest('[data-step]');if(stp&&t.dataset.v!=null){if(t.disabled)return;const k=stp.dataset.step;if(k.includes('.')){const[a,b]=k.split('.');ui[a][b]=t.dataset.v;if(a==='ussg')save()}else ui.rand[k]=t.dataset.v;if(k==='monoHue'&&t.dataset.v!=='custom'&&t.dataset.v!=='auto')ui.rand.monoDeg=+t.dataset.v;renderMain();const nb=document.querySelector(`[data-step="${k}"] .on`);if(nb)nb.focus({preventScroll:true});return}
+  const stp=t.closest('[data-step]');if(stp&&t.dataset.v!=null){if(t.disabled)return;const k=stp.dataset.step;if(k.includes('.')){const[a,b]=k.split('.');ui[a][b]=t.dataset.v}else ui.rand[k]=t.dataset.v;if(k==='monoHue'&&t.dataset.v!=='custom'&&t.dataset.v!=='auto')ui.rand.monoDeg=+t.dataset.v;renderMain();const nb=document.querySelector(`[data-step="${k}"] .on`);if(nb)nb.focus({preventScroll:true});return}
   if(t.dataset.chue){const d=t.dataset.chue,c=ui.rand.customHues=(ui.rand.customHues||[]).slice();const i=c.indexOf(d);i<0?c.push(d):c.splice(i,1);ui.rand.nTint='auto';renderMain();const nb=document.querySelector(`[data-chue="${d}"]`);if(nb)nb.focus();return}
   if(t.dataset.view){ui.view=t.dataset.view;renderMain();return}
-  if(t.dataset.lock!=null){const s=+t.dataset.lock,o=ui.rand,at=lastRand.lockAt?.get(s);
-    if(at!=null)o.locks=o.locks.filter((_,i)=>i!==at);else{const c=lastRand.flatMap(g=>g.colors)[s];if(c)o.locks=[...o.locks,{slot:s,c}]}
-    updateRandom();document.querySelector(`[data-lock="${s}"]`)?.focus({preventScroll:true});return}
-  if(t.dataset.unlockall!=null){ui.rand.locks=[];updateRandom();$('rShuffle')?.focus({preventScroll:true});return}
   if(t.dataset.copy){copy(t.dataset.copy);return}
   if((t.id==='accFixCvd'||t.id==='accFixProj')&&p){const proj=t.id==='accFixProj',keys=['p','d','t',...(proj?['proj']:[])],lo=proj?.16:.02,hi=proj?.9:.99;
     const groups=p.groups.filter(g=>g.colors.length).map(g=>({name:g.name,colors:g.colors.slice()}));if(proj)accBoost(groups,lo,hi);const left=accRepair(groups,keys,{lo,hi});
     const np={id:uid(),name:p.name+(proj?' (projector-ready)':' (colour-blind safe)'),updated:Date.now(),groups:groups.map(g=>({id:uid(),name:g.name,colors:[...new Set(g.colors)]}))};state.palettes.push(np);state.open=np.id;ui.view='analysis';ui.scope='all';save();render();
     toast(left?'Saved '+np.name+'. '+left+' pair'+(left>1?'s':'')+' could not be separated':'Saved '+np.name);return}
-  if(t.id==='addUnit'){ui.rand.make='unit';ui.view='random';ui.rand.name='';renderMain();revealMain();return}
   if((t.id==='unitExport'||t.id==='tExport')&&p&&p.unit){saveText(slug(p.name)+'-colours.css',unitCSS(p));return}
   if(t.id==='tCopy'&&p&&p.unit){const tx=unitCSS(p);navigator.clipboard.writeText(tx).then(()=>toast('Copied the theme colours'),()=>toast('Select the text and copy it'));return}
   if(t.id==='tShuffle'){const a=Math.floor(Math.random()*360),b=(a+140+Math.floor(Math.random()*81))%360;ui.tg={a,b};[['tHueA',a],['tHueB',b]].forEach(([id,v])=>{$(id).value=v;$(id+'o').textContent=v+'°'});updateTheme();return}
@@ -2269,7 +2088,6 @@ document.addEventListener('click',e=>{
   if(t.id==='selMoveTo'&&p&&ui.sel.size){const g=p.groups.find(g=>g.id===$('selTarget').value);if(!g)return;const cs=[...ui.sel];snapshot();p.groups.forEach(x=>{if(x!==g)x.colors=x.colors.filter(c=>!ui.sel.has(c))});cs.forEach(c=>{if(!g.colors.includes(c))g.colors.push(c)});ui.sel.clear();touch(p);toast('Moved '+cs.length+' colours to '+g.name,{undoable:true});return}
   if(t.id==='genNew'&&p){const np={id:uid(),name:p.name+' · '+GEN[ui.gen.mode][0],updated:Date.now(),groups:lastGen.map(g=>({id:uid(),name:g.name,colors:g.colors.slice()}))};state.palettes.push(np);state.open=np.id;ui.view='swatches';ui.fresh=true;ui.scope='all';save();render();toast('Saved as a new palette');return}
   if(t.id==='genAdd'&&p){const tag=GEN[ui.gen.mode][0].toLowerCase(),ng=lastGen.map(g=>({id:uid(),name:g.name+' ('+tag+')',colors:g.colors.slice()}));p.groups.push(...ng);ui.landedG=ng.map(g=>g.id);ui.view='swatches';ui.sw.view='groups';touch(p);toast('Added '+lastGen.length+' sub-palette'+(lastGen.length>1?'s':''));return}
-  if(t.id==='addPal'){newBlank();return}
   if(t.id==='exp'){const s=JSON.stringify({palettes:state.palettes,uss:state.uss||[]});$('io').value=s;navigator.clipboard.writeText(s).then(()=>toast('Backup copied'),()=>{$('io').select();toast('Select and copy the text')});return}
   if(t.id==='imp'){const d=readBackup($('io').value);if(!d){toast('That text is not a Palette Shelf backup');return}askRestore(d);return}
   if(!p)return;
@@ -2370,9 +2188,9 @@ document.addEventListener('change',e=>{const t=e.target,p=cur();if(!p||!p.unit)r
 document.addEventListener('paste',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;const fs=[...(e.clipboardData?.files||[])].filter(isImage);if(fs.length){e.preventDefault();importFiles(fs)}});
 document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length)importFiles(e.dataTransfer.files)});
-document.addEventListener('change',e=>{if(e.target.id==='expGroup'){ui.exp.group=e.target.value;renderMain();return}if(e.target.id==='swSelect'){ui.sw.select=e.target.checked;renderMain();return}if(e.target.closest&&e.target.closest('#randPanel'))return;if(e.target.id==='scope'){ui.scope=e.target.value;renderMain();return}if(e.target.id==='gMode'){ui.gen.mode=e.target.value;renderMain();return}if(e.target.id==='gShBase'){ui.gen.shBase=e.target.value;renderMain();return}if(e.target.id==='gpl'){importFiles(e.target.files);e.target.value='';return}if(e.target.id==='sortPal'){ui.sortPal=e.target.value;renderList()}});
-document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#randPanel')){if(e.target.classList.contains('srcg')){const bs=[...document.querySelectorAll('.srcg')],on=bs.filter(b=>b.checked).map(b=>b.dataset.g);if(!on.length){e.target.checked=true;toast('Keep at least one sub-palette');return}ui.rand.srcGroups=on.length===bs.length?null:on;ui.rand.nTint='auto';renderMain();return}if(e.target.id==='rPreset'){ui.rand.preset=e.target.value;ui.rand.srcGroups=null;ui.rand.neutral=presetOf(e.target.value).neutral;ui.rand.nTint='auto';ui.rand.emissive=e.target.value==='monoscreen'||ui.rand.emissive;renderMain();return}readRand();if(['rRamps','rNeutral','rLegHues','hwRand'].includes(e.target.id)){renderMain();return}if(e.target.id!=='rName')updateRandom();return}const gk={gSteps:'steps',gExt:'ext',gRamp:'ramp',gShift:'shift',gRot:'rot',gChroma:'chroma'}[e.target.id];if(gk){ui.gen[gk]=+e.target.value;$(e.target.id+'o').textContent=e.target.value+e.target.dataset.unit;updateGen();return}if(e.target.id==='search'){ui.q=e.target.value;renderList()}if(e.target.id==='cSearch'){ui.coll.q=e.target.value;updateColl()}});
-document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('st')&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const bs=[...e.target.parentNode.children].filter(b=>!b.disabled),i=bs.indexOf(e.target),d=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1,n=bs[i+d];if(n)n.click();return}if(e.key!=='Enter')return;const id=e.target.id;if(id==='rName'||id==='fName'||id==='oName'){e.preventDefault();e.target.blur();return}else if(id==='newGroup')$('addGroup').click();else if(id==='renIn')$('okRen').click();else if(id.startsWith('hex-'))document.querySelector(`[data-add="${id.slice(4)}"]`).click()});
+document.addEventListener('change',e=>{if(e.target.id==='expGroup'){ui.exp.group=e.target.value;renderMain();return}if(e.target.id==='swSelect'){ui.sw.select=e.target.checked;renderMain();return}if(e.target.id==='scope'){ui.scope=e.target.value;renderMain();return}if(e.target.id==='gMode'){ui.gen.mode=e.target.value;renderMain();return}if(e.target.id==='gShBase'){ui.gen.shBase=e.target.value;renderMain();return}if(e.target.id==='gpl'){importFiles(e.target.files);e.target.value='';return}if(e.target.id==='sortPal'){ui.sortPal=e.target.value;renderList()}});
+document.addEventListener('input',e=>{const gk={gSteps:'steps',gExt:'ext',gRamp:'ramp',gShift:'shift',gRot:'rot',gChroma:'chroma'}[e.target.id];if(gk){ui.gen[gk]=+e.target.value;$(e.target.id+'o').textContent=e.target.value+e.target.dataset.unit;updateGen();return}if(e.target.id==='search'){ui.q=e.target.value;renderList()}if(e.target.id==='cSearch'){ui.coll.q=e.target.value;updateColl()}});
+document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('st')&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const bs=[...e.target.parentNode.children].filter(b=>!b.disabled),i=bs.indexOf(e.target),d=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1,n=bs[i+d];if(n)n.click();return}if(e.key!=='Enter')return;const id=e.target.id;if(id==='fName'||id==='oName'){e.preventDefault();e.target.blur();return}else if(id==='newGroup')$('addGroup').click();else if(id==='renIn')$('okRen').click();else if(id.startsWith('hex-'))document.querySelector(`[data-add="${id.slice(4)}"]`).click()});
 // colour editor fields
 document.addEventListener('input',e=>{const t=e.target,ed=ui.edit;if(!ed||!t.id||!t.id.startsWith('ced'))return;
   if(t.id==='cedPick')cedSet(norm(t.value),'pick');
@@ -2404,9 +2222,9 @@ function closeTop(t){
   if(ui.pendingRestore){ui.pendingRestore=null;$('restAsk').innerHTML='';return true}
   if($('confirm')&&$('confirm').innerHTML){$('confirm').innerHTML='';return true}
   if(ui.view==='flow'){if(t&&typing(t))t.blur();else{ui.view='swatches';renderMain()}return true}
-  if(ui.exp.open&&ui.view!=='random'&&ui.view!=='uss'&&ui.view!=='collection'){ui.exp.open=false;renderMain();$('exportBtn')?.focus();return true}
+  if(ui.exp.open&&ui.view!=='uss'&&ui.view!=='collection'){ui.exp.open=false;renderMain();$('exportBtn')?.focus();return true}
   if(t&&t.id==='cSearch'&&t.value){t.value='';ui.coll.q='';updateColl();return true}
-  if(ui.view==='random'||ui.view==='uss'||ui.view==='collection'){if(t&&typing(t)&&t.id!=='rName'&&t.id!=='cSearch')return false;ui.view='swatches';renderMain();return true}
+  if(ui.view==='uss'||ui.view==='collection'){if(t&&typing(t)&&t.id!=='cSearch')return false;ui.view='swatches';renderMain();return true}
   if(t&&t.id==='search'){t.blur();return true}
   return false}
 function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}

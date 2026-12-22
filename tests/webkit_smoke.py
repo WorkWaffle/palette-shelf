@@ -22,8 +22,8 @@ q('[data-edit]').click();await W(50);const L=q('#cedL');L.value=40;L.dispatchEve
 q('[data-view=analysis]').click();await W(300);R.analysisCanvases=[...document.querySelectorAll('canvas')].filter(c=>c.width>0).length;R.jump=document.querySelectorAll('.jump a').length;
 q('[data-view=swatches]').click();q('#exportBtn').click();await W(30);q('[data-step="exp.kind"] [data-v=image]').click();await W(30);q('[data-step="exp.fmt"] [data-v=sheet]').click();await W(100);
 const f=exportFiles(cur())[0];const b=await pngBytes(f);R.pngBytes=b.length;R.zip=(await makeZip([{name:'a.txt',text:'x'},{name:'b.png',bytes:b}]).arrayBuffer()).byteLength;
-q('#openRandom').click();await W(200);R.random=lastRand.length;q('#rClose').click();
-q('#openUss').click();await W(100);q('#ussGo')?.click();await W(400);R.uss=ussAll(ussCur()).length;q('#ussClose')?.click();
+q('#newPal').click();q('[data-fo="p:general"]').click();q('[data-fo="y:ocean"]').click();await W(200);R.random=flMake().cols.length;q('[data-fa=close]').click();
+q('#newPal').click();q('[data-fo="p:uss"]').click();q('[data-fo="y:bauhaus"]').click();q('.fact [data-fa=skip]').click();q('[data-fa=save]').click();await W(400);R.uss=ussAll(ussCur()).length;q('#ussClose')?.click();
 R.errors=window.__errs;window.__R=JSON.stringify(R)})().catch(e=>window.__R="THROW "+e+" "+e.stack);1"""
 def done(wv_,res):
     GLib.timeout_add(5000,lambda:(wv.evaluate_javascript('String(window.__R)',-1,None,None,None,fin),False)[1])

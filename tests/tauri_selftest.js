@@ -10,7 +10,7 @@
   q('[data-view=analysis]').click();await W(300);R.analysisCanvases=[...document.querySelectorAll('canvas')].filter(c=>c.width>0).length;
   q('[data-view=swatches]').click();q('#exportBtn').click();await W(30);q('[data-step="exp.kind"] [data-v=image]').click();await W(80);
   const f=exportFiles(cur())[0];R.png=(await pngBytes(f)).length;q('#expClose').click();
-  q('#openRandom').click();await W(200);R.random=lastRand.length;q('#rClose').click();
+  q('#newPal').click();q('[data-fo="p:general"]').click();q('[data-fo="y:ocean"]').click();await W(200);R.random=flMake().cols.length;q('[data-fa=close]').click();
   // the save command exists and rejects bad arguments without opening a dialog
   try{await window.__TAURI__.core.invoke('save_file',{});R.saveCmd='no error?'}catch(e){R.saveCmd='reachable: '+String(e).slice(0,60)}
   R.errors=window.__errs||[];
