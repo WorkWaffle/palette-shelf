@@ -38,7 +38,7 @@ app.whenReady().then(async()=>{const res={};
    ['uss-editor',"document.querySelectorAll('.utile')[2].click()"],
    ['uss-analysis',"document.querySelector('[data-utab=analysis]').click()"],
    ['uss-export',"document.querySelector('[data-utab=export]').click()"],
-   ['backup-open',"document.querySelector('details summary').click()"],
+   ['backup-open',"if(!side.open)document.querySelector('[data-sbtab=backup]').click()"],
   ];
   for(const [name,code] of steps){try{if(code)await js(code);}catch(e){res[W+' '+name]=['STEP-ERROR '+e.message];continue}await wait(350);
    const r=await js(AUDIT);if(r.length)res[W+' '+name]=r.slice(0,25);
