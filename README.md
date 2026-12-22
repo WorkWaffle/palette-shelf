@@ -12,15 +12,19 @@ A personal colour-palette manager for Linux and Android. Collect, analyse and ge
 - **Analyse:**
   - Contrast grid, and colour-blind and projector checks.
   - Dither test, hue/lightness and chroma maps in the style of Lospec and DawnBringer, and near-duplicate detection.
+- **New palette:** one button and four steps: purpose, style, tweaks and result. The purpose is a school subject, a general palette, Satisfactory swatches or a blank palette. The palette stays at the top and previews every option before you pick it. *Skip to result* gives a palette at once, and an unfinished palette is kept until you come back.
+  - Rules: number of colour families, colour-blind and projector safety, and readability.
+  - *Find the feel* shows sets that are close to the current one. *Fine-tune* has the colour wheel, hue relations, strength, greys and the colours you want to keep.
 - **Generate:**
   - A seeded random generator with a harmony wheel. Styles include '90s computing, Gruvbox, '60s, '70s, '80s neon, Vaporwave, Cyberpunk, Pastel, Earthy, Autumn, Ocean and Mono screen, plus 16 Mood, Era, Nature and Cultural styles ported from delphi.tools. Your own palettes and collection palettes can be used as styles too.
-  - Lock any slot, and Shuffle rerolls only the unlocked colours.
+  - Keep any colour, and Shuffle changes only the others.
   - It can also fill in between colours, extend ramps, restyle a palette, and make an 11-step Tailwind shade scale (50–950) from any colour.
-- **Palette collection:** 284 premade palettes from delphi.tools in 10 categories, with search. Copy one to your shelf, or use it as a generator style.
+- **Palette collection:** 284 premade palettes from delphi.tools in 10 categories, with search. Copy one to your shelf, or use it as a style.
 - **Import:** GIMP `.gpl`, Paint.NET `.txt`, `.hex`, Adobe `.ase` and PNG palette strips. An image or screenshot gives its 16 main colours. You can drop or paste files.
 - **Export:** GIMP/Paint.NET/HEX files, a PNG strip for Aseprite and game engines (1, 8 or 32 px), a labelled PNG swatch sheet for slides, CSS variables, JSON, or a names-and-hex text list.
-- **Unit themes:** a palette type for classroom slide kits. It holds 16 fixed colour roles (`--ink`, `--leaf`, `--rust`, `--white` and the rest) and checks each one: text roles 4.5:1 on the background (7:1 for a projector), lines 3:1, a dark frame, white text on the main accent for booklets, and colour-blind and projector checks on the pairs that carry meaning. *New unit theme* opens the random generator set to make a unit theme: every style and setting there builds the 16 roles automatically, from the first hue family (main accents), the family that stays most apart from it for colour-blind viewers (contrast accents), the other families (fills) and the neutrals (text and lines). In the Theme tab, *New theme from this one* turns the hues and keeps each role's lightness, so every unit gets the same structure. *Export theme* saves the role block, ready to paste into a unit style file, with the booklet accent line. Import a unit style file (`.css`) to start from it.
+- **Unit themes:** a palette type for classroom slide kits. It holds 16 fixed colour roles (`--ink`, `--leaf`, `--rust`, `--white` and the rest) and checks each one: text roles 4.5:1 on the background (7:1 for a projector), lines 3:1, a dark frame, white text on the main accent for booklets, and colour-blind and projector checks on the pairs that carry meaning. The *School subject* purpose in New palette makes one: pick a subject and a style, and it builds the 16 roles automatically, from the first hue family (main accents), the family that stays most apart from it for colour-blind viewers (contrast accents), the other families (fills) and the neutrals (text and lines). In the Theme tab, *New theme from this one* turns the hues and keeps each role's lightness, so every unit gets the same structure. *Export theme* saves the role block, ready to paste into a unit style file, with the booklet accent line. Import a unit style file (`.css`) to start from it.
 - **Satisfactory:** builds Universal Swatch Slots sets (primary and secondary pairs) and exports the mod's `.json`.
+- **Side bar and theme:** the side bar folds to icons (B). The Theme button sets light, dark or system mode and one of five colour sets for the app.
 - **Backups:** saves and restores a backup file, with Add or Replace.
 
 ## Download
@@ -89,6 +93,7 @@ python3 build.py && cd android && ./gradlew assembleDebug
 | Script | What it checks |
 |---|---|
 | `tests/baseline.js` | Snapshot of about 600 generator, export, parse and colour-maths results. The same seed must give the same output. |
+| `tests/newpalette.js` | Clicks through the New palette workflow and the side bar at desktop and phone width: every step, preview, save, undo, layout and motion. |
 | `tests/unittheme.js` | Unit themes: the starter passes every check, generated themes keep their contrast, every generator style makes a passing unit theme, the export reads back, and saved data keeps or drops the `unit` field correctly. |
 | `tests/variety.js` | How varied each generator style is across shuffles. |
 | `tests/uishots.js`, `actions.js`, `audit.js`, `motion.js`, `perf.js`, `testuss.js` | Screenshots, scripted click-through, layout across widths, animation and timing (Electron). |
