@@ -2,7 +2,7 @@
 
 A personal colour-palette manager for Linux and Android. Collect, analyse and generate palettes, then export them for pixel art, slides, code or Satisfactory.
 
-**[Website](https://workwaffle.github.io/palette-shelf/)** · **[Download 2.1.0](https://github.com/WorkWaffle/palette-shelf/releases/tag/v2.1.0)** · **[Android APK](https://github.com/WorkWaffle/palette-shelf/releases/download/android-latest/Palette-Shelf-android.apk)** · **[Try it in your browser](https://workwaffle.github.io/palette-shelf/app/)**
+**[Website](https://workwaffle.github.io/palette-shelf/)** · **[Download 2.6.0](https://github.com/WorkWaffle/palette-shelf/releases/tag/v2.6.0)** · **[Android APK](https://github.com/WorkWaffle/palette-shelf/releases/download/android-latest/Palette-Shelf-android.apk)** · **[Try it in your browser](https://workwaffle.github.io/palette-shelf/app/)**
 
 ![Palette Shelf showing a palette as swatches grouped into sub-palettes](docs/img/hero.webp)
 
@@ -31,17 +31,17 @@ A personal colour-palette manager for Linux and Android. Collect, analyse and ge
 
 | File | For |
 |---|---|
-| `palette-shelf_2.1.0_amd64.deb` | Ubuntu, Mint, Debian. Small (1.6 MB); uses the system WebKitGTK. |
-| `palette-shelf-2.1.0-1.x86_64.rpm` | Fedora, openSUSE. |
-| `Palette-Shelf-2.1.0-tauri-x86_64.AppImage` | Any distro, no install (80 MB). |
-| `Palette-Shelf-2.1.0-electron-x86_64.AppImage` | Any distro (120 MB). The only build with the screen eyedropper. |
+| `palette-shelf_2.6.0_amd64.deb` | Ubuntu, Mint, Debian. Small (1.6 MB); uses the system WebKitGTK. |
+| `palette-shelf-2.6.0-1.x86_64.rpm` | Fedora, openSUSE. |
+| `Palette-Shelf-2.6.0-tauri-x86_64.AppImage` | Any distro, no install (80 MB). |
+| `Palette-Shelf-2.6.0-electron-x86_64.AppImage` | Any distro (120 MB). The only build with the screen eyedropper. |
 | [`Palette-Shelf-android.apk`](https://github.com/WorkWaffle/palette-shelf/releases/download/android-latest/Palette-Shelf-android.apk) | Android 11 or newer (0.2 MB). From the [android-latest](https://github.com/WorkWaffle/palette-shelf/releases/tag/android-latest) pre-release, rebuilt on every change to `master`. |
-| `palette-shelf-2.1.0-standalone.html` | Any OS with a browser, including Windows and macOS. Works offline. |
+| `palette-shelf-2.6.0-standalone.html` | Any OS with a browser, including Windows and macOS. Works offline. |
 
-The [release page](https://github.com/WorkWaffle/palette-shelf/releases/tag/v2.1.0) lists `SHA256SUMS.txt` for checking downloads.
+The [release page](https://github.com/WorkWaffle/palette-shelf/releases/tag/v2.6.0) lists `SHA256SUMS.txt` for checking downloads.
 
 ```bash
-sudo apt install ./palette-shelf_2.1.0_amd64.deb
+sudo apt install ./palette-shelf_2.6.0_amd64.deb
 ```
 
 **Android:** download the APK on your phone and open it. Android asks once to allow "Install unknown apps" for your browser or Files app. Later APKs install over it and keep your palettes. Exports and backups use the system Save dialog; imports use the system file picker. The screen eyedropper is not available on Android.
